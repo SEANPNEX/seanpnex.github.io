@@ -37,11 +37,11 @@ layout: page
 
 <div class="scroll-link-container">
     <div class="scroll-link-box">
-        <a href="/docs/projects" class="scroll-link">Projects</a>
+        <a href="/projects/NCCP" class="scroll-link">Projects</a>
     </div>
     <span class="separator">|</span>
     <div class="scroll-link-box">
-        <a href="/docs/blog" class="scroll-link">Blog</a>
+        <a href="/blogs/start" class="scroll-link">Blog</a>
     </div>
     <span class="separator">|</span>
     <div class="scroll-link-box">
