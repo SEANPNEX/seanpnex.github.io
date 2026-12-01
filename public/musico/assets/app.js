@@ -2,7 +2,7 @@
   'use strict';
 
   var BASE = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
-  var ASSET_V = '20261201a';
+  var ASSET_V = '20261201b';
   var KAOMOJI_POOL = [
     '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
     '♪(´▽｀)',
@@ -122,7 +122,11 @@
       mouth = '<path d="M44 59 Q50 66 56 59 Z" fill="#FF7866" stroke="#1F1B24" stroke-width="1.8"/>';
       extras = '<text x="76" y="22" font-size="13" font-weight="800" fill="#FF7866" font-family="sans-serif">♪</text><text x="15" y="24" font-size="11" font-weight="800" fill="#73E3BE" font-family="sans-serif">✦</text>';
     } else {
-      eyes = '<circle cx="40" cy="52" r="3.6" fill="#1F1B24"/><circle cx="60" cy="52" r="3.6" fill="#1F1B24"/><circle cx="41.2" cy="50.7" r="1.2" fill="#FFF"/><circle cx="61.2" cy="50.7" r="1.2" fill="#FFF"/>';
+      eyes =
+        '<g data-mimi-pupils>' +
+        '<circle cx="40" cy="52" r="3.6" fill="#1F1B24"/><circle cx="60" cy="52" r="3.6" fill="#1F1B24"/>' +
+        '<circle cx="41.2" cy="50.7" r="1.2" fill="#FFF"/><circle cx="61.2" cy="50.7" r="1.2" fill="#FFF"/>' +
+        '</g>';
       mouth = '<path d="M45 59 Q50 64 55 59" fill="none" stroke="#1F1B24" stroke-width="2.4" stroke-linecap="round"/>';
     }
 
@@ -142,12 +146,28 @@
     );
   }
 
+  function initFloatingBackground() {
+    if (document.querySelector('.floating-bg')) return;
+    var layer = document.createElement('div');
+    layer.className = 'floating-bg';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML =
+      '<div class="bg-mesh">' +
+      '<div class="color-block color-block--1"></div>' +
+      '<div class="color-block color-block--2"></div>' +
+      '<div class="color-block color-block--3"></div>' +
+      '<div class="color-block color-block--4"></div>' +
+      '<div class="color-block color-block--5"></div>' +
+      '</div>';
+    document.body.insertBefore(layer, document.body.firstChild);
+  }
+
   function updateMascots(moodOverride) {
     var dark = document.documentElement.dataset.theme === 'dark';
     document.querySelectorAll('[data-mascot]').forEach(function (slot) {
       var baseMood = slot.getAttribute('data-mascot') || 'happy';
-      var mood = moodOverride || (baseMood === 'lost' ? 'lost' : dark ? 'sleepy' : baseMood);
-      slot.classList.toggle('is-jamming', mood === 'jamming');
+      var mood = moodOverride || (baseMood === 'lost' ? 'lost' : dark ? 'sleepy' : 'jamming');
+      slot.classList.toggle('is-jamming', mood === 'jamming' && !dark);
       var existingSvg = slot.querySelector('svg');
       var tmp = document.createElement('div');
       tmp.innerHTML = mascotSvg(mood);
@@ -163,28 +183,55 @@
       slot.addEventListener('click', function (e) {
         var bubble = slot.querySelector('.mascot-bubble');
         var pick = KAOMOJI_POOL[Math.floor(Math.random() * KAOMOJI_POOL.length)];
-        if (bubble) bubble.textContent = pick;
+        if (bubble) {
+          bubble.textContent = pick;
+          if (!isReducedMotion() && typeof bubble.animate === 'function') {
+            bubble.animate(
+              [
+                { opacity: 0.7, transform: 'scale(0.9)' },
+                { opacity: 1, transform: 'scale(1)' }
+              ],
+              { duration: 180, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+            );
+          }
+        }
         var rect = slot.getBoundingClientRect();
         burstSparklesAt(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2);
         showToast(t('toast.mimi', 'Mimi says {k}').replace('{k}', pick));
       });
     });
+
+    // Subtle pointer eye-tracking on fine pointers
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !isReducedMotion()) {
+      var targetX = 0;
+      var targetY = 0;
+      var curX = 0;
+      var curY = 0;
+      window.addEventListener('pointermove', function (e) {
+        var slot = document.querySelector('[data-mascot]');
+        if (!slot) return;
+        var r = slot.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width * 0.5)) / 280;
+        var dy = (e.clientY - (r.top + r.height * 0.5)) / 280;
+        targetX = Math.max(-3.2, Math.min(3.2, dx * 3.2));
+        targetY = Math.max(-2.2, Math.min(2.2, dy * 2.2));
+      }, { passive: true });
+      var tickEyes = function () {
+        curX += (targetX - curX) * 0.18;
+        curY += (targetY - curY) * 0.18;
+        document.querySelectorAll('[data-mimi-pupils]').forEach(function (g) {
+          g.setAttribute('transform', 'translate(' + curX.toFixed(2) + ' ' + curY.toFixed(2) + ')');
+        });
+        requestAnimationFrame(tickEyes);
+      };
+      requestAnimationFrame(tickEyes);
+    }
   }
 
-  /* ── Theme Toggle (Night Shift) + Real Captures Swap ─────────────────── */
+  /* ── Theme Toggle (Night Shift) ──────────────────────────────────────── */
   var themeChangeCallbacks = [];
   function onThemeChange(fn) {
     if (typeof fn === 'function') themeChangeCallbacks.push(fn);
-  }
-
-  function syncCaptureTheme(theme) {
-    var suffix = theme === 'dark' ? 'dark' : 'light';
-    document.querySelectorAll('[data-screen-desktop]').forEach(function (img) {
-      img.setAttribute('src', BASE + 'assets/screens/apple-desktop-' + suffix + '.webp');
-    });
-    document.querySelectorAll('[data-screen-ios]').forEach(function (img) {
-      img.setAttribute('src', BASE + 'assets/screens/apple-ios-' + suffix + '.webp');
-    });
   }
 
   function applyTheme(theme, persist) {
@@ -195,7 +242,6 @@
     }
     var btn = document.getElementById('theme-toggle');
     if (btn) btn.setAttribute('aria-pressed', String(theme === 'dark'));
-    syncCaptureTheme(theme);
     var stage = document.querySelector('.cassette-shell.playing');
     updateMascots(stage ? 'jamming' : null);
     themeChangeCallbacks.forEach(function (fn) {
@@ -496,9 +542,8 @@
         titleKey: 'cassette.t1.title',
         titleFallback: '01 · Rainy Folder Waltz (FLAC 24-bit)',
         duration: 184,
-        tempoMs: 520,
-        notes: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 293.66, 349.23, 440.0, 523.25],
-        wave: 'triangle',
+        tempoMs: 540,
+        transpose: 0,
         lyrics: [
           { t: 0,   key: 'cassette.t1.l1', fallback: '[00:00] Mounted ~/Music/RainyAfternoon · hierarchy intact' },
           { t: 45,  key: 'cassette.t1.l2', fallback: '[00:45] Imported .lrc matched locally (zero web lookups!)' },
@@ -510,9 +555,8 @@
         titleKey: 'cassette.t2.title',
         titleFallback: "02 · Aria's Cozy Hangout (ALAC)",
         duration: 210,
-        tempoMs: 460,
-        notes: [349.23, 440.0, 523.25, 659.25, 587.33, 523.25, 440.0, 392.0],
-        wave: 'sine',
+        tempoMs: 490,
+        transpose: 2,
         lyrics: [
           { t: 0,   key: 'cassette.t2.l1', fallback: '[00:00] Open Musico and pick up right where yesterday left off' },
           { t: 52,  key: 'cassette.t2.l2', fallback: '[00:52] Google Drive & JS extensions inside Folders' },
@@ -524,9 +568,8 @@
         titleKey: 'cassette.t3.title',
         titleFallback: '03 · Extension Tape Mix (.musicoext)',
         duration: 162,
-        tempoMs: 380,
-        notes: [220.0, 261.63, 329.63, 392.0, 329.63, 440.0, 392.0, 293.66],
-        wave: 'sawtooth',
+        tempoMs: 440,
+        transpose: -3,
         lyrics: [
           { t: 0,   key: 'cassette.t3.l1', fallback: '[00:00] One CommonJS script on JavaScriptCore, QuickJS & Jint' },
           { t: 40,  key: 'cassette.t3.l2', fallback: '[00:40] Strict permissions.hosts allowlist checked per hop' },
@@ -534,6 +577,80 @@
           { t: 125, key: 'cassette.t3.l4', fallback: '[02:05] 10-Band ISO EQ tuned just right (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧' }
         ]
       }
+    ];
+
+    function midiHz(m) {
+      return 440 * Math.pow(2, (m - 69) / 12);
+    }
+
+    var SONG_STEPS = [
+      { part: 'Part A · Felt Motif', bass: 53, chord: [60, 64, 69], melody: 72 },
+      { part: 'Part A · Felt Motif', melody: 76 },
+      null,
+      { part: 'Part A · Felt Motif', melody: 77 },
+      { part: 'Part A · Felt Motif', bass: 52, chord: [60, 64, 67], melody: 79 },
+      null,
+      { part: 'Part A · Felt Motif', melody: 76 },
+      null,
+      { part: 'Part A · Felt Motif', bass: 50, chord: [57, 60, 64, 69], melody: 74 },
+      null,
+      { part: 'Part A · Felt Motif', melody: 72 },
+      { part: 'Part A · Felt Motif', melody: 74 },
+      { part: 'Part A · Felt Motif', bass: 46, chord: [58, 62, 65, 69], melody: 72 },
+      null,
+      { part: 'Part A · Felt Motif', melody: 69 },
+      null,
+
+      { part: 'Part B · Warm Chords', bass: 53, pad: [53, 60, 64, 69], chord: [60, 65, 69], melody: 77, chime: 84 },
+      { part: 'Part B · Warm Chords', melody: 79 },
+      { part: 'Part B · Warm Chords', melody: 81 },
+      null,
+      { part: 'Part B · Warm Chords', bass: 45, pad: [57, 60, 64, 67], chord: [57, 64, 67], melody: 79 },
+      { part: 'Part B · Warm Chords', melody: 76 },
+      null,
+      { part: 'Part B · Warm Chords', melody: 74 },
+      { part: 'Part B · Warm Chords', bass: 46, pad: [58, 62, 65, 69], chord: [58, 65, 69], melody: 72, chime: 86 },
+      null,
+      { part: 'Part B · Warm Chords', melody: 74 },
+      { part: 'Part B · Warm Chords', melody: 76 },
+      { part: 'Part B · Warm Chords', bass: 48, pad: [60, 64, 67, 69], chord: [60, 64, 67], melody: 79 },
+      null,
+      { part: 'Part B · Warm Chords', melody: 76 },
+      null,
+
+      { part: 'Part C · Harmonic Lift', bass: 43, pad: [55, 62, 65, 69], chord: [58, 62, 69], melody: 81, chime: 89 },
+      { part: 'Part C · Harmonic Lift', melody: 79 },
+      { part: 'Part C · Harmonic Lift', melody: 77 },
+      { part: 'Part C · Harmonic Lift', melody: 74 },
+      { part: 'Part C · Harmonic Lift', bass: 48, chord: [60, 65, 67, 70], melody: 76 },
+      null,
+      { part: 'Part C · Harmonic Lift', melody: 79, chime: 88 },
+      null,
+      { part: 'Part C · Harmonic Lift', bass: 50, pad: [57, 60, 64, 69], chord: [62, 64, 69], melody: 81 },
+      null,
+      { part: 'Part C · Harmonic Lift', melody: 84 },
+      { part: 'Part C · Harmonic Lift', melody: 81 },
+      { part: 'Part C · Harmonic Lift', bass: 46, pad: [58, 62, 65, 69], melody: 79 },
+      null,
+      { part: 'Part C · Harmonic Lift', bass: 48, melody: 76 },
+      null,
+
+      { part: 'Part D · Quiet Resolve', bass: 50, chord: [57, 60, 64], melody: 74, chime: 84 },
+      null,
+      { part: 'Part D · Quiet Resolve', melody: 72 },
+      null,
+      { part: 'Part D · Quiet Resolve', bass: 46, chord: [58, 62, 69], melody: 69 },
+      null,
+      { part: 'Part D · Quiet Resolve', melody: 72, chime: 81 },
+      null,
+      { part: 'Part D · Quiet Resolve', bass: 53, pad: [53, 60, 64, 69], chord: [60, 64, 67, 69], melody: 76 },
+      null,
+      { part: 'Part D · Quiet Resolve', melody: 72 },
+      null,
+      { part: 'Part D · Quiet Resolve', chord: [60, 64, 69], melody: 69 },
+      null,
+      null,
+      null
     ];
 
     var PRESET_KEYS = {
@@ -564,6 +681,8 @@
     var FREQS = ['31', '62', '125', '250', '500', '1k', '2k', '4k', '8k', '16k'];
 
     var shell = root.querySelector('.cassette-shell');
+    var reels = root.querySelectorAll('.tape-reel');
+    var songPartEl = root.querySelector('[data-song-part]');
     var titleEl = root.querySelector('[data-player-title]');
     var kaoEl = root.querySelector('[data-player-kaomoji]');
     var playBtn = root.querySelector('[data-player-toggle]');
@@ -579,6 +698,11 @@
     var preampOut = root.querySelector('[data-eq-preamp-val]');
     var curveSvg = root.querySelector('[data-eq-curve]');
     var curveLabel = root.querySelector('[data-eq-curve-label]');
+    var miniDock = document.getElementById('mini-dock');
+    var dockToggle = document.querySelector('[data-dock-toggle]');
+    var dockTitle = document.querySelector('[data-dock-title]');
+    var dockSub = document.querySelector('[data-dock-sub]');
+    var dockCounter = document.querySelector('[data-dock-counter]');
 
     var trackIdx = 0;
     var playing = false;
@@ -587,17 +711,23 @@
     var clockTimer = null;
     var stepTimer = null;
     var rafId = null;
-    var noteStep = 0;
+    var eqTweenId = 0;
+    var noteStep = 16;
+    var scrubAngleOffset = 0;
+    var spinAngleOffset = 0;
+    var lastSpinTs = performance.now();
     var showAllPresets = false;
     var bands = PRESETS['Pop'].slice();
     var customBands = bands.slice();
     var preamp = 2;
     var activePreset = 'Pop';
 
-    // Web Audio API 10-band EQ graph (lazy initialized on user Play)
+    // Web Audio API felt-piano + pad + echo tail + 10-band EQ graph (lazy initialized on user Play)
     var audioCtx = null;
     var eqNodes = [];
     var preampNode = null;
+    var dryBus = null;
+    var echoBus = null;
     var analyser = null;
     var freqData = null;
 
@@ -607,6 +737,13 @@
       return m + ':' + (r < 10 ? '0' : '') + r;
     }
 
+    function stepToPart(idx) {
+      for (var i = idx; i >= 0; i--) {
+        if (SONG_STEPS[i] && SONG_STEPS[i].part) return SONG_STEPS[i].part;
+      }
+      return 'Part A · Felt Motif';
+    }
+
     function ensureAudioGraph() {
       if (audioCtx || !synthEnabled) return;
       try {
@@ -614,13 +751,13 @@
         if (!AC) return;
         audioCtx = new AC();
         preampNode = audioCtx.createGain();
-        preampNode.gain.value = Math.pow(10, preamp / 20) * 0.24;
+        preampNode.gain.value = Math.pow(10, preamp / 20) * 0.28;
 
         eqNodes = FREQS_HZ.map(function (freq) {
           var f = audioCtx.createBiquadFilter();
           f.type = 'peaking';
           f.frequency.value = freq;
-          f.Q.value = 1.4;
+          f.Q.value = 1.35;
           return f;
         });
 
@@ -641,6 +778,28 @@
         prev.connect(comp);
         comp.connect(analyser);
         analyser.connect(audioCtx.destination);
+
+        dryBus = audioCtx.createGain();
+        dryBus.gain.value = 1.0;
+        dryBus.connect(preampNode);
+
+        var delay = audioCtx.createDelay(1.0);
+        delay.delayTime.value = 0.36;
+        var tailFilter = audioCtx.createBiquadFilter();
+        tailFilter.type = 'lowpass';
+        tailFilter.frequency.value = 1250;
+        var feedback = audioCtx.createGain();
+        feedback.gain.value = 0.34;
+        var wet = audioCtx.createGain();
+        wet.gain.value = 0.28;
+
+        echoBus = audioCtx.createGain();
+        echoBus.connect(delay);
+        delay.connect(tailFilter);
+        tailFilter.connect(feedback);
+        feedback.connect(delay);
+        tailFilter.connect(wet);
+        wet.connect(preampNode);
       } catch (e) {
         audioCtx = null;
       }
@@ -651,7 +810,7 @@
       try {
         var now = audioCtx.currentTime;
         if (preampNode) {
-          preampNode.gain.setTargetAtTime(Math.pow(10, preamp / 20) * 0.24, now, 0.03);
+          preampNode.gain.setTargetAtTime(Math.pow(10, preamp / 20) * 0.28, now, 0.03);
         }
         eqNodes.forEach(function (node, i) {
           node.gain.setTargetAtTime(bands[i], now, 0.03);
@@ -659,39 +818,103 @@
       } catch (e) {}
     }
 
-    function triggerSynthNote() {
-      if (!playing || !synthEnabled || !audioCtx || audioCtx.state !== 'running') return;
-      try {
-        var tr = TRACKS[trackIdx];
-        var freq = tr.notes[noteStep % tr.notes.length];
-        noteStep += 1;
-        var now = audioCtx.currentTime;
-        var osc = audioCtx.createOscillator();
-        var sub = audioCtx.createOscillator();
+    function triggerFeltNote(now, midi, peak, dur) {
+      var hz = midiHz(midi);
+      var lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(1450, now);
+      lp.frequency.exponentialRampToValueAtTime(500, now + dur);
+
+      var env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0008, now);
+      env.gain.linearRampToValueAtTime(peak, now + 0.015);
+      env.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+      var o1 = audioCtx.createOscillator();
+      o1.type = 'sine';
+      o1.frequency.setValueAtTime(hz, now);
+
+      var o2 = audioCtx.createOscillator();
+      o2.type = 'triangle';
+      o2.frequency.setValueAtTime(hz * 1.0012, now);
+      var o2g = audioCtx.createGain();
+      o2g.gain.value = 0.28;
+
+      o1.connect(lp);
+      o2.connect(o2g);
+      o2g.connect(lp);
+      lp.connect(env);
+      env.connect(dryBus);
+      env.connect(echoBus);
+
+      o1.start(now);
+      o2.start(now);
+      o1.stop(now + dur + 0.04);
+      o2.stop(now + dur + 0.04);
+    }
+
+    function triggerPadChord(now, notes, shift) {
+      notes.forEach(function (midi) {
+        var hz = midiHz(midi + shift);
         var env = audioCtx.createGain();
-        var tone = audioCtx.createBiquadFilter();
+        env.gain.setValueAtTime(0.0005, now);
+        env.gain.linearRampToValueAtTime(0.034, now + 0.65);
+        env.gain.exponentialRampToValueAtTime(0.0008, now + 2.8);
 
-        osc.type = tr.wave;
-        osc.frequency.setValueAtTime(freq, now);
-        sub.type = 'sine';
-        sub.frequency.setValueAtTime(freq * 0.5, now);
+        var o1 = audioCtx.createOscillator();
+        o1.type = 'sine';
+        o1.frequency.setValueAtTime(hz * 0.998, now);
+        var o2 = audioCtx.createOscillator();
+        o2.type = 'triangle';
+        o2.frequency.setValueAtTime(hz * 1.002, now);
+        var lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 820;
 
-        tone.type = 'lowpass';
-        tone.frequency.setValueAtTime(1900, now);
+        o1.connect(lp);
+        o2.connect(lp);
+        lp.connect(env);
+        env.connect(dryBus);
+        env.connect(echoBus);
+        o1.start(now);
+        o2.start(now);
+        o1.stop(now + 2.9);
+        o2.stop(now + 2.9);
+      });
+    }
 
-        env.gain.setValueAtTime(0.0001, now);
-        env.gain.exponentialRampToValueAtTime(0.45, now + 0.025);
-        env.gain.exponentialRampToValueAtTime(0.0001, now + (tr.tempoMs / 1000) * 1.15);
+    function triggerChime(now, midi) {
+      var env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0005, now);
+      env.gain.linearRampToValueAtTime(0.03, now + 0.02);
+      env.gain.exponentialRampToValueAtTime(0.0005, now + 1.45);
+      var osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(midiHz(midi), now);
+      osc.connect(env);
+      env.connect(echoBus);
+      osc.start(now);
+      osc.stop(now + 1.5);
+    }
 
-        osc.connect(tone);
-        sub.connect(tone);
-        tone.connect(env);
-        env.connect(preampNode);
-
-        osc.start(now);
-        sub.start(now);
-        osc.stop(now + (tr.tempoMs / 1000) * 1.25);
-        sub.stop(now + (tr.tempoMs / 1000) * 1.25);
+    function triggerSynthNote() {
+      var tr = TRACKS[trackIdx];
+      var step = SONG_STEPS[noteStep];
+      if (songPartEl) songPartEl.textContent = stepToPart(noteStep);
+      noteStep = (noteStep + 1) % SONG_STEPS.length;
+      if (!playing || !synthEnabled || !audioCtx || audioCtx.state !== 'running' || !step) return;
+      try {
+        var now = audioCtx.currentTime;
+        var shift = tr.transpose || 0;
+        if (step.bass) triggerFeltNote(now, step.bass + shift, 0.14, 2.2);
+        if (step.chord) {
+          step.chord.forEach(function (n, idx) {
+            triggerFeltNote(now + idx * 0.024, n + shift, 0.068, 1.8);
+          });
+        }
+        if (step.melody) triggerFeltNote(now + 0.012, step.melody + shift, 0.125, 1.9);
+        if (step.pad) triggerPadChord(now, step.pad, shift);
+        if (step.chime) triggerChime(now + 0.09, step.chime + shift);
       } catch (e) {}
     }
 
@@ -782,6 +1005,7 @@
       input.className = 'eq-range';
       input.setAttribute('aria-label', freq + ' Hz gain');
       input.addEventListener('input', function () {
+        if (eqTweenId) { cancelAnimationFrame(eqTweenId); eqTweenId = 0; }
         bands[idx] = Number(input.value);
         customBands = bands.slice();
         db.textContent = (bands[idx] > 0 ? '+' : '') + bands[idx];
@@ -799,12 +1023,47 @@
       slidersBox.appendChild(wrap);
     });
 
+    function morphEqTo(target) {
+      if (eqTweenId) { cancelAnimationFrame(eqTweenId); eqTweenId = 0; }
+      if (isReducedMotion()) {
+        bands = target.slice();
+        syncSliders();
+        syncAudioGains();
+        renderEqCurve();
+        paintBars();
+        return;
+      }
+      var start = bands.slice();
+      var t0 = performance.now();
+      var dur = 220;
+      function frame(now) {
+        var raw = Math.min(1, (now - t0) / dur);
+        var eased = 1 - Math.pow(1 - raw, 3);
+        for (var i = 0; i < 10; i++) {
+          bands[i] = start[i] + (target[i] - start[i]) * eased;
+        }
+        syncSliders();
+        syncAudioGains();
+        renderEqCurve();
+        paintBars();
+        if (raw < 1) eqTweenId = requestAnimationFrame(frame);
+        else {
+          bands = target.slice();
+          syncSliders();
+          renderEqCurve();
+          eqTweenId = 0;
+        }
+      }
+      eqTweenId = requestAnimationFrame(frame);
+    }
+
     function syncSliders() {
       var inputs = slidersBox.querySelectorAll('.eq-range');
       var dbs = slidersBox.querySelectorAll('.eq-db');
       bands.forEach(function (val, idx) {
-        if (inputs[idx]) inputs[idx].value = String(val);
-        if (dbs[idx]) dbs[idx].textContent = (val > 0 ? '+' : '') + val;
+        var rounded = Math.round(val);
+        if (inputs[idx]) inputs[idx].value = String(rounded);
+        if (dbs[idx]) dbs[idx].textContent = (rounded > 0 ? '+' : '') + rounded;
       });
     }
 
@@ -832,16 +1091,9 @@
         btn.textContent = t(PRESET_KEYS[name], name);
         btn.setAttribute('aria-pressed', String(name === activePreset));
         btn.addEventListener('click', function () {
-          if (PRESETS[name]) {
-            bands = PRESETS[name].slice();
-          } else if (name === 'Custom') {
-            bands = customBands.slice();
-          }
-          syncSliders();
+          var target = PRESETS[name] ? PRESETS[name].slice() : (name === 'Custom' ? customBands.slice() : bands.slice());
           markPreset(name);
-          syncAudioGains();
-          renderEqCurve();
-          paintBars();
+          morphEqTo(target);
         });
         presetsBox.appendChild(btn);
       });
@@ -884,6 +1136,14 @@
       });
     }
 
+    function applyReelRotation() {
+      if (isReducedMotion()) return;
+      var deg = (window.scrollY * 0.4 + scrubAngleOffset + spinAngleOffset) % 360;
+      reels.forEach(function (r) {
+        r.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)';
+      });
+    }
+
     function syncTrackProgress() {
       var tr = TRACKS[trackIdx];
       titleEl.textContent = t(tr.titleKey, tr.titleFallback);
@@ -895,6 +1155,12 @@
         seekSlider.value = String(elapsed);
         seekSlider.style.setProperty('--seek-pct', pct);
       }
+
+      noteStep = Math.floor((elapsed / tr.duration) * SONG_STEPS.length) % SONG_STEPS.length;
+      if (songPartEl) songPartEl.textContent = stepToPart(noteStep);
+
+      if (dockTitle) dockTitle.textContent = t(tr.titleKey, tr.titleFallback);
+      if (dockSub) dockSub.textContent = fmtTime(elapsed) + ' · ' + stepToPart(noteStep).split('·')[1].trim();
 
       var activeIdx = 0;
       tr.lyrics.forEach(function (line, i) {
@@ -925,8 +1191,13 @@
       });
     });
 
-    function runMeterLoop() {
+    function runMeterLoop(now) {
       if (!playing) return;
+      var ts = now || performance.now();
+      var dt = Math.min(50, ts - lastSpinTs);
+      lastSpinTs = ts;
+      spinAngleOffset = (spinAngleOffset + dt * 0.14) % 36000;
+      applyReelRotation();
       paintBars();
       rafId = requestAnimationFrame(runMeterLoop);
     }
@@ -937,6 +1208,10 @@
       document.body.classList.toggle('is-tape-playing', playing);
       playBtn.textContent = playing ? '❚❚' : '▶';
       playBtn.setAttribute('aria-label', playing ? t('cassette.pauseAria', 'Pause demo tape') : t('cassette.playAria', 'Play demo tape'));
+      if (dockToggle) {
+        dockToggle.textContent = playing ? '❚❚' : '▶';
+        dockToggle.setAttribute('aria-pressed', String(playing));
+      }
       kaoEl.textContent = playing ? '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧' : '♪(´▽｀)';
       updateMascots(playing ? 'jamming' : null);
 
@@ -945,6 +1220,7 @@
       cancelAnimationFrame(rafId);
 
       if (playing) {
+        lastSpinTs = performance.now();
         if (synthEnabled) {
           ensureAudioGraph();
           if (audioCtx && audioCtx.state === 'suspended') {
@@ -958,7 +1234,7 @@
           elapsed = elapsed + 1 >= dur ? 0 : elapsed + 1;
           syncTrackProgress();
         }, 1000);
-        runMeterLoop();
+        runMeterLoop(lastSpinTs);
       } else {
         if (audioCtx && audioCtx.state === 'running') {
           audioCtx.suspend().catch(function () {});
@@ -972,6 +1248,54 @@
       burstSparklesAt(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2);
       setPlaying(!playing);
     });
+
+    if (dockToggle) {
+      dockToggle.addEventListener('click', function (e) {
+        var rect = dockToggle.getBoundingClientRect();
+        burstSparklesAt(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2);
+        setPlaying(!playing);
+      });
+    }
+
+    // Hover-on-tape wheel scrubber!
+    if (shell) {
+      shell.addEventListener('pointerenter', function () { shell.classList.add('is-hover-scrub'); });
+      shell.addEventListener('pointerleave', function () { shell.classList.remove('is-hover-scrub'); });
+      shell.addEventListener('wheel', function (e) {
+        if (!e.deltaY && !e.deltaX) return;
+        e.preventDefault();
+        var dur = TRACKS[trackIdx].duration;
+        var raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        var clamped = Math.max(-60, Math.min(60, raw));
+        elapsed = Math.max(0, Math.min(dur, elapsed + clamped * 0.085));
+        scrubAngleOffset += clamped * 1.4;
+        syncTrackProgress();
+        applyReelRotation();
+      }, { passive: false });
+    }
+
+    function syncDockAndReels() {
+      applyReelRotation();
+      if (miniDock) {
+        var rect = root.getBoundingClientRect();
+        miniDock.classList.toggle('is-shown', rect.bottom < 120);
+      }
+      if (dockCounter) {
+        var maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var ratio = Math.max(0, Math.min(1, window.scrollY / maxS));
+        dockCounter.textContent = String(Math.min(999, Math.round(ratio * 999))).padStart(3, '0');
+      }
+    }
+    var dockRaf = false;
+    window.addEventListener('scroll', function () {
+      if (dockRaf) return;
+      dockRaf = true;
+      requestAnimationFrame(function () {
+        dockRaf = false;
+        syncDockAndReels();
+      });
+    }, { passive: true });
+    syncDockAndReels();
 
     if (audioBtn) {
       audioBtn.addEventListener('click', function () {
@@ -1053,6 +1377,8 @@
     var box = document.getElementById('platform-switcher');
     if (!box) return;
 
+    var sandboxWrap = document.querySelector('[data-sandbox-wrap]');
+    var pileRunway = document.querySelector('[data-pile-runway]');
     var appShell = box.querySelector('[data-app-shell]');
     var chromeEl = box.querySelector('[data-app-chrome]');
     var sideEl = box.querySelector('[data-os-sidebar]');
@@ -1064,7 +1390,6 @@
     var snackbarUndo = box.querySelector('[data-snackbar-undo]');
     var playerbarEl = box.querySelector('[data-app-playerbar]');
     var m3NavEl = box.querySelector('[data-app-m3-nav]');
-    var capturesEl = box.querySelector('[data-captures-gallery]');
     var specsEl = box.querySelector('[data-os-specs]');
     var wcagEl = document.querySelector('[data-wcag-badge]');
 
@@ -1077,7 +1402,7 @@
 
     var COVER_COLORS = ['#FF8A7A', '#6ED6B5', '#FFAAD0', '#FFE066', '#CBB8FF'];
     var currentOs = 'apple';
-    var currentMode = 'interactive';
+    var currentMode = pileRunway ? 'pile' : 'interactive';
     var currentView = 'Folders';
     var currentInspector = 'queue'; // 'queue' | 'lyrics' | null
     var nowPlayingTitle = 'Plastic Love (24-bit)';
@@ -1210,16 +1535,21 @@
       return stateListByOsView[k];
     }
 
-    function applyAppearancePreset(name) {
+    function setShellVars(targetEl, p) {
+      targetEl.style.setProperty('--app-bg', p.bg);
+      targetEl.style.setProperty('--app-sidebar', p.sidebar);
+      targetEl.style.setProperty('--app-card', p.card);
+      targetEl.style.setProperty('--app-ink', p.ink);
+      targetEl.style.setProperty('--app-muted', p.muted);
+      targetEl.style.setProperty('--app-accent', p.accent);
+      targetEl.style.setProperty('--app-border', p.border);
+      targetEl.style.setProperty('--app-bar', p.bar);
+    }
+
+    function applyAppearancePreset(name, triggerBtn) {
       var p = THEME_PRESETS[name] || THEME_PRESETS.paper;
-      appShell.style.setProperty('--app-bg', p.bg);
-      appShell.style.setProperty('--app-sidebar', p.sidebar);
-      appShell.style.setProperty('--app-card', p.card);
-      appShell.style.setProperty('--app-ink', p.ink);
-      appShell.style.setProperty('--app-muted', p.muted);
-      appShell.style.setProperty('--app-accent', p.accent);
-      appShell.style.setProperty('--app-border', p.border);
-      appShell.style.setProperty('--app-bar', p.bar);
+      var oldClone = appShell.querySelector('.app-wipe-clone');
+      if (oldClone) oldClone.remove();
 
       document.querySelectorAll('[data-app-preset]').forEach(function (btn) {
         btn.setAttribute('aria-pressed', String(btn.dataset.appPreset === name));
@@ -1228,6 +1558,33 @@
         var ratio = contrastRatio(p.ink, p.bg);
         var grade = ratio >= 7 ? 'AAA' : 'AA';
         wcagEl.textContent = 'WCAG ' + grade + ' · ' + ratio.toFixed(1) + ':1';
+      }
+
+      if (triggerBtn && !isReducedMotion() && sandboxWrap && !sandboxWrap.hidden && typeof appShell.animate === 'function') {
+        var sRect = appShell.getBoundingClientRect();
+        var bRect = triggerBtn.getBoundingClientRect();
+        var ox = sRect.width ? (bRect.left + bRect.width / 2 - sRect.left) : 120;
+        var oy = sRect.height ? (bRect.top + bRect.height / 2 - sRect.top) : 32;
+        var clone = document.createElement('div');
+        clone.className = 'app-wipe-clone';
+        clone.setAttribute('aria-hidden', 'true');
+        clone.innerHTML = appShell.innerHTML;
+        setShellVars(clone, p);
+        appShell.appendChild(clone);
+        var anim = clone.animate([
+          { clipPath: 'circle(0px at ' + ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px)' },
+          { clipPath: 'circle(150% at ' + ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px)' }
+        ], { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        anim.onfinish = function () {
+          setShellVars(appShell, p);
+          clone.remove();
+        };
+        anim.oncancel = function () {
+          setShellVars(appShell, p);
+          clone.remove();
+        };
+      } else {
+        setShellVars(appShell, p);
       }
     }
 
@@ -1465,19 +1822,241 @@
       if (window.__syncPills) window.__syncPills();
     }
 
+    /* ── Native UI Card Pile (8 Real Captures, Natural Ratios) ─────────── */
+    var PILE_ITEMS = [
+      {
+        style: 'macos',
+        os: 'macOS · Apple HIG',
+        src: 'macos-now-playing.webp',
+        titleKey: 'pile.item0.t',
+        title: 'Now Playing & Blur Lyrics',
+        descKey: 'pile.item0.d',
+        desc: 'Native desktop split player with translucent artwork blur backdrop, synchronized lyric focus, and integrated queue sheet.'
+      },
+      {
+        style: 'macos',
+        os: 'macOS · Apple HIG',
+        src: 'macos-workspace.webp',
+        titleKey: 'pile.item1.t',
+        title: '3-Pane Library & Live Queue Drawer',
+        descKey: 'pile.item1.d',
+        desc: 'Desktop sidebar navigation, Playlists workspace, right-hand active queue drawer, and persistent bottom transport bar.'
+      },
+      {
+        style: 'ipados',
+        os: 'iPadOS · Liquid Glass',
+        src: 'ipados-lyrics.webp',
+        titleKey: 'pile.item2.t',
+        title: 'Widescreen Split Lyrics Sheet',
+        descKey: 'pile.item2.d',
+        desc: 'Full-tablet split screen with Liquid Glass pills, rich translucent background bloom, and crisp live lyrics scroll.'
+      },
+      {
+        style: 'ios',
+        os: 'iOS · Liquid Glass',
+        src: 'ios-now-playing.webp',
+        titleKey: 'pile.item3.t',
+        title: 'Translucent Now Playing Sheet',
+        descKey: 'pile.item3.d',
+        desc: 'Fluid iOS Now Playing modal sheet with glassmorphic pill controls, hairline scrubbing bar, and queue/lyrics toggles.'
+      },
+      {
+        style: 'ios',
+        os: 'iOS · Liquid Glass',
+        src: 'ios-queues.webp',
+        titleKey: 'pile.item4.t',
+        title: 'Queues & Floating Glass Tab Bar',
+        descKey: 'pile.item4.d',
+        desc: 'Multi-queue reorder list gliding underneath a frosted Liquid Glass mini-player pill and floating bottom tab bar.'
+      },
+      {
+        style: 'android',
+        os: 'Android · Material You',
+        src: 'android-now-playing.webp',
+        titleKey: 'pile.item5.t',
+        title: 'Expressive Material You Player',
+        descKey: 'pile.item5.d',
+        desc: 'Dynamic pastel color extraction from album art with Android 16 wavy/pill progress indicator and tactile M3 controls.'
+      },
+      {
+        style: 'android',
+        os: 'Android · Material You',
+        src: 'android-stats.webp',
+        titleKey: 'pile.item6.t',
+        title: 'Listening Stats & Insights Card',
+        descKey: 'pile.item6.d',
+        desc: 'Play counts, listening hours, library coverage bar, and top artists styled in elevated Material 3 tonal cards.'
+      },
+      {
+        style: 'windows',
+        os: 'Windows 11 · Fluent',
+        src: 'windows-fluent.webp',
+        titleKey: 'pile.item7.t',
+        title: 'Mica & Fluent Split Player',
+        descKey: 'pile.item7.d',
+        desc: 'Native WPF Fluent player with Mica background blur, crisp Win11 window chrome, and live synced lyric panel.'
+      }
+    ];
+    var PILE_GLOWS = {
+      macos:   ['color-mix(in srgb, var(--mint-strong) 26%, transparent)', 'color-mix(in srgb, var(--butter-strong) 24%, transparent)'],
+      ipados:  ['color-mix(in srgb, var(--mint-strong) 28%, transparent)', 'color-mix(in srgb, var(--coral-strong) 20%, transparent)'],
+      ios:     ['color-mix(in srgb, var(--lavender-strong) 26%, transparent)', 'color-mix(in srgb, var(--mint-strong) 24%, transparent)'],
+      android: ['color-mix(in srgb, var(--coral-strong) 26%, transparent)', 'color-mix(in srgb, var(--butter-strong) 24%, transparent)'],
+      windows: ['color-mix(in srgb, var(--sky-strong) 26%, transparent)', 'color-mix(in srgb, var(--coral-strong) 20%, transparent)']
+    };
+    var STYLE_INDEX_MAP = {
+      macos: [0, 1],
+      ipados: [2],
+      ios: [3, 4],
+      android: [5, 6],
+      windows: [7]
+    };
+
+    var activePileIdx = 0;
+    var pileManualLockY = null;
+    var pileViewport = pileRunway ? pileRunway.querySelector('[data-pile-viewport]') : null;
+    var pileCounter = pileRunway ? pileRunway.querySelector('[data-pile-counter]') : null;
+    var pileOsEl = pileRunway ? pileRunway.querySelector('[data-pile-os]') : null;
+    var pileTitleEl = pileRunway ? pileRunway.querySelector('[data-pile-title]') : null;
+    var pileDescEl = pileRunway ? pileRunway.querySelector('[data-pile-desc]') : null;
+    var pileCards = pileRunway ? Array.prototype.slice.call(pileRunway.querySelectorAll('[data-pile-card]')) : [];
+    var styleBtns = pileRunway ? Array.prototype.slice.call(pileRunway.querySelectorAll('[data-style-btn]')) : [];
+
+    function renderCardPile(idx) {
+      if (!pileRunway || !pileCards.length) return;
+      activePileIdx = ((idx % PILE_ITEMS.length) + PILE_ITEMS.length) % PILE_ITEMS.length;
+      var item = PILE_ITEMS[activePileIdx];
+      var compact = window.innerWidth <= 640;
+
+      pileCards.forEach(function (card, i) {
+        var rel = i - activePileIdx;
+        card.setAttribute('data-rel', String(rel));
+        card.setAttribute('aria-current', String(rel === 0));
+        if (rel < 0) {
+          var backSteps = Math.abs(rel);
+          card.style.zIndex = String(Math.max(1, 5 - backSteps));
+          card.style.opacity = backSteps === 1 ? '0.08' : '0';
+          card.style.pointerEvents = 'none';
+          card.style.filter = 'none';
+          card.style.transform = 'translate3d(calc(-50% - ' + (compact ? 110 : 175) + 'px), calc(-50% + 14px), 0) rotate(' + (-12 - backSteps * 2) + 'deg) scale(0.86)';
+        } else if (rel === 0) {
+          card.style.zIndex = '24';
+          card.style.opacity = '1';
+          card.style.pointerEvents = 'auto';
+          card.style.filter = 'none';
+          card.style.transform = 'translate3d(-50%, -50%, 0) rotate(-1.1deg) scale(1)';
+        } else {
+          var depth = Math.min(rel, 5);
+          var dx = depth * (compact ? 12 : 24);
+          var dy = depth * (compact ? 5 : 8);
+          var rot = ((i % 2 === 0 ? 1 : -1) * depth * 1.6) + depth * 1.5;
+          var scale = Math.max(0.75, 1 - depth * 0.055);
+          card.style.zIndex = String(24 - depth);
+          card.style.opacity = rel > 4 ? '0.18' : String(Math.max(0.32, 1 - depth * 0.14));
+          card.style.pointerEvents = rel <= 4 ? 'auto' : 'none';
+          card.style.filter = 'saturate(' + (1 - depth * 0.06).toFixed(2) + ')';
+          card.style.transform = 'translate3d(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px), 0) rotate(' + rot.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+        }
+      });
+
+      if (pileCounter) {
+        pileCounter.textContent = '0' + (activePileIdx + 1) + ' / 0' + PILE_ITEMS.length;
+      }
+      if (pileOsEl) pileOsEl.textContent = item.os;
+      if (pileTitleEl) pileTitleEl.textContent = t(item.titleKey, item.title);
+      if (pileDescEl) pileDescEl.textContent = t(item.descKey, item.desc);
+
+      if (pileViewport) {
+        var glow = PILE_GLOWS[item.style] || PILE_GLOWS.macos;
+        pileViewport.style.setProperty('--pile-glow-a', glow[0]);
+        pileViewport.style.setProperty('--pile-glow-b', glow[1]);
+      }
+
+      styleBtns.forEach(function (btn) {
+        var key = btn.getAttribute('data-style-btn');
+        var isMatch = key === item.style;
+        btn.classList.toggle('is-active', isMatch);
+        btn.setAttribute('aria-pressed', String(isMatch));
+        var indices = STYLE_INDEX_MAP[key] || [];
+        var subIdx = indices.indexOf(activePileIdx);
+        var dots = btn.querySelectorAll('.style-dot');
+        dots.forEach(function (dot, di) {
+          dot.classList.toggle('is-current', isMatch && di === subIdx);
+        });
+      });
+    }
+
+    if (pileRunway && pileCards.length) {
+      var prevBtn = pileRunway.querySelector('[data-pile-prev]');
+      var nextBtn = pileRunway.querySelector('[data-pile-next]');
+      var stepPile = function (delta) {
+        pileManualLockY = window.scrollY;
+        renderCardPile(activePileIdx + delta);
+      };
+      if (prevBtn) prevBtn.addEventListener('click', function () { stepPile(-1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { stepPile(1); });
+
+      pileCards.forEach(function (card, idx) {
+        card.addEventListener('click', function () {
+          pileManualLockY = window.scrollY;
+          if (idx === activePileIdx) renderCardPile(activePileIdx + 1);
+          else renderCardPile(idx);
+        });
+      });
+
+      styleBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pileManualLockY = window.scrollY;
+          var key = btn.getAttribute('data-style-btn');
+          var indices = STYLE_INDEX_MAP[key] || [0];
+          var curPos = indices.indexOf(activePileIdx);
+          if (curPos !== -1 && indices.length > 1) {
+            renderCardPile(indices[(curPos + 1) % indices.length]);
+          } else {
+            renderCardPile(indices[0]);
+          }
+        });
+      });
+
+      var pileRaf = 0;
+      var syncPileScroll = function () {
+        pileRaf = 0;
+        if (currentMode !== 'pile' || window.innerWidth <= 900) return;
+        if (pileManualLockY !== null) {
+          if (Math.abs(window.scrollY - pileManualLockY) < 42) return;
+          pileManualLockY = null;
+        }
+        var rect = pileRunway.getBoundingClientRect();
+        var scrollable = pileRunway.offsetHeight - window.innerHeight;
+        if (scrollable <= 80) return;
+        var progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+        var nextIdx = Math.min(PILE_ITEMS.length - 1, Math.round(progress * (PILE_ITEMS.length - 1)));
+        if (nextIdx !== activePileIdx) renderCardPile(nextIdx);
+      };
+
+      window.addEventListener('scroll', function () {
+        if (!pileRaf) pileRaf = requestAnimationFrame(syncPileScroll);
+      }, { passive: true });
+      window.addEventListener('resize', function () { renderCardPile(activePileIdx); }, { passive: true });
+      renderCardPile(0);
+    }
+
     function switchShowcaseMode(mode) {
       currentMode = mode;
       document.querySelectorAll('[data-showcase-mode]').forEach(function (btn) {
         btn.setAttribute('aria-selected', String(btn.getAttribute('data-showcase-mode') === mode));
       });
-      if (mode === 'captures') {
-        appShell.hidden = true;
-        capturesEl.hidden = false;
-        animateSwap(capturesEl);
-      } else {
-        capturesEl.hidden = true;
-        appShell.hidden = false;
-        animateSwap(appShell);
+      if (pileRunway && sandboxWrap) {
+        if (mode === 'pile') {
+          sandboxWrap.hidden = true;
+          pileRunway.hidden = false;
+          renderCardPile(activePileIdx);
+          animateSwap(pileViewport || pileRunway);
+        } else {
+          pileRunway.hidden = true;
+          sandboxWrap.hidden = false;
+          animateSwap(appShell);
+        }
       }
       if (window.__syncPills) window.__syncPills();
     }
@@ -1496,26 +2075,26 @@
 
     document.querySelectorAll('[data-app-preset]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        applyAppearancePreset(btn.getAttribute('data-app-preset'));
+        applyAppearancePreset(btn.getAttribute('data-app-preset'), btn);
       });
     });
 
-    // Lightbox for Real Simulator Captures
+    // Lightbox for full-size Native UI screenshot inspection
     var lightbox = document.getElementById('screen-lightbox');
     if (lightbox) {
       var lbImg = lightbox.querySelector('[data-lightbox-img]');
       var lbTitle = lightbox.querySelector('[data-lightbox-title]');
       var lbClose = lightbox.querySelector('[data-lightbox-close]');
-      document.querySelectorAll('[data-lightbox-trigger]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var kind = btn.getAttribute('data-lightbox-trigger');
-          var theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-          lbImg.src = BASE + 'assets/screens/apple-' + kind + '-' + theme + '.webp';
-          lbImg.alt = btn.querySelector('img') ? btn.querySelector('img').alt : '';
-          lbTitle.textContent = kind === 'ios' ? 'Musico · iOS Simulator' : 'Musico · iPadOS / macOS Split Layout';
+      var zoomBtn = document.querySelector('[data-pile-zoom]');
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', function () {
+          var item = PILE_ITEMS[activePileIdx] || PILE_ITEMS[0];
+          lbImg.src = BASE + 'assets/screens/' + item.src;
+          lbImg.alt = item.os + ' — ' + t(item.titleKey, item.title);
+          lbTitle.textContent = item.os + ' · ' + t(item.titleKey, item.title);
           if (typeof lightbox.showModal === 'function') lightbox.showModal();
         });
-      });
+      }
       if (lbClose) lbClose.addEventListener('click', function () { lightbox.close(); });
       lightbox.addEventListener('click', function (e) {
         if (e.target === lightbox) lightbox.close();
@@ -1526,6 +2105,7 @@
     switchOs('apple');
     onLangChange(function () {
       renderMockup();
+      renderCardPile(activePileIdx);
     });
   }
 
@@ -1621,31 +2201,16 @@
     function selectLiner(os) {
       if (!linerBox) return;
       var bodyEl = linerBox.querySelector('[data-liner-body]');
-      var cmdEl = document.getElementById('liner-verify-cmd');
       linerBox.querySelectorAll('[data-liner-tab]').forEach(function (btn) {
         btn.setAttribute('aria-pressed', String(btn.getAttribute('data-liner-tab') === os));
       });
       var notes = {
-        mac: {
-          body: t('liner.mac', 'macOS Sequoia 15+: Drag Musico.app into Applications. On first launch if Gatekeeper warns, open System Settings → Privacy & Security → Open Anyway.'),
-          cmd: 'shasum -a 256 -c SHA256SUMS.txt --ignore-missing'
-        },
-        win: {
-          body: t('liner.win', 'Windows 10/11: If Defender SmartScreen pauses an unsigned indie installer, click "More info" → "Run anyway". Portable users: keep portable.txt next to MusicoWindows.exe.'),
-          cmd: 'certutil -hashfile MusicoWindows-Setup.exe SHA256'
-        },
-        and: {
-          body: t('liner.and', 'Android 8.0+: Allow "Install unknown apps" once for your browser. The persistently signed release.apk enables smooth future in-app updates.'),
-          cmd: 'sha256sum MusicoAndroid-*-release.apk'
-        },
-        ios: {
-          body: t('liner.ios', 'iOS 17+ / iPadOS: Personal-team sideload via AltStore, SideStore, Sideloadly, or Xcode signing using your free Apple ID.'),
-          cmd: 'shasum -a 256 Musico-*-iOS-unsigned.ipa'
-        }
+        mac: t('liner.mac', 'macOS Sequoia 15+: Drag Musico.app into Applications. On first launch if Gatekeeper warns, open System Settings → Privacy & Security → Open Anyway.'),
+        win: t('liner.win', 'Windows 10/11: If Defender SmartScreen pauses an unsigned indie installer, click "More info" → "Run anyway". Portable users: keep portable.txt next to MusicoWindows.exe.'),
+        and: t('liner.and', 'Android 8.0+: Allow "Install unknown apps" once for your browser. The persistently signed release.apk enables smooth future in-app updates.'),
+        ios: t('liner.ios', 'iOS 17+ / iPadOS: Personal-team sideload via AltStore, SideStore, Sideloadly, or Xcode signing using your free Apple ID.')
       };
-      var entry = notes[os] || notes.mac;
-      if (bodyEl) bodyEl.textContent = entry.body;
-      if (cmdEl) cmdEl.textContent = entry.cmd;
+      if (bodyEl) bodyEl.textContent = notes[os] || notes.mac;
     }
 
     if (linerBox) {
@@ -2296,7 +2861,7 @@
     requestAnimationFrame(syncAll);
   }
 
-  /* ── Bulletproof Scroll-Triggered Reveals (Anchor-Jump Safe) ─────────── */
+  /* ── Bulletproof Scroll-Triggered Reveals (Slow & Tactile) ───────────── */
   function initScrollReveals() {
     if (isReducedMotion() || !('IntersectionObserver' in window)) return;
     var groups = document.querySelectorAll('.bento-grid, .portal-grid, .download-grid, .guide-dl-grid');
@@ -2308,7 +2873,7 @@
       children.forEach(function (el, idx) {
         var rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight * 1.05) return;
-        el.style.setProperty('--reveal-delay', Math.min(idx * 40, 160) + 'ms');
+        el.style.setProperty('--reveal-delay', Math.min(idx * 120, 480) + 'ms');
         el.classList.add('reveal-ready');
         targets.push(el);
       });
@@ -2321,11 +2886,11 @@
         entry.target.classList.add('is-visible');
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.02, rootMargin: '80px 0px 80px 0px' });
+    }, { threshold: 0.08, rootMargin: '60px 0px 60px 0px' });
 
     targets.forEach(function (el) { io.observe(el); });
 
-    // Safety sweep: ensure anything above, inside, or jumped past reveals immediately
+    // Safety sweep: ensure anything above, inside, or jumped past reveals cleanly
     var sweep = function () {
       targets.forEach(function (el) {
         if (el.classList.contains('is-visible')) return;
@@ -2351,10 +2916,45 @@
     window.addEventListener('scrollend', sweep, { passive: true });
   }
 
-  /* ── Smooth Cross-Page Fallback & bfcache State Sync ─────────────────── */
+  /* ── Directional View Transitions + Scroll Fallback ──────────────────── */
+  function pageOrderFromPath(pathname) {
+    if (!pathname) return 0;
+    if (pathname.indexOf('/guide') !== -1) return 1;
+    if (pathname.indexOf('/developers') !== -1) return 2;
+    if (pathname.indexOf('/404') !== -1) return 3;
+    return 0;
+  }
+
+  function applyDirectionType(vt, fromPath, toPath) {
+    if (!vt || !vt.types || typeof vt.types.add !== 'function') return;
+    var fromOrd = pageOrderFromPath(fromPath);
+    var toOrd = pageOrderFromPath(toPath);
+    vt.types.add(toOrd < fromOrd ? 'nav-back' : 'nav-forward');
+  }
+
   function initPageTransitions() {
     var root = document.documentElement;
     var hasNativeMpaVT = 'onpagereveal' in window;
+
+    if (hasNativeMpaVT && !isReducedMotion()) {
+      window.addEventListener('pageswap', function (e) {
+        if (!e.viewTransition) return;
+        var fromUrl = e.activation && e.activation.from ? e.activation.from.url : location.href;
+        var toUrl = e.activation && e.activation.entry ? e.activation.entry.url : '';
+        try {
+          applyDirectionType(e.viewTransition, new URL(fromUrl).pathname, toUrl ? new URL(toUrl).pathname : location.pathname);
+        } catch (err) {}
+      });
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) return;
+        var fromUrl = e.activation && e.activation.from ? e.activation.from.url : '';
+        try {
+          var fromPath = fromUrl ? new URL(fromUrl).pathname : '';
+          if (fromPath) applyDirectionType(e.viewTransition, fromPath, location.pathname);
+          else if (e.viewTransition.types && typeof e.viewTransition.types.add === 'function') e.viewTransition.types.add('nav-forward');
+        } catch (err) {}
+      });
+    }
 
     if (!hasNativeMpaVT && !isReducedMotion()) {
       try {
@@ -2395,10 +2995,78 @@
     });
   }
 
+  /* ── Header Scroll Hairline, Click Ring Ripples & J-Card 3D Tilt ─────── */
+  function initScrollProgressAndInteractions() {
+    var barEl = document.querySelector('.scroll-progress-bar');
+    if (barEl) {
+      var progressRaf = 0;
+      var updateBar = function () {
+        progressRaf = 0;
+        var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var ratio = Math.max(0, Math.min(1, window.scrollY / docH));
+        barEl.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      };
+      window.addEventListener('scroll', function () {
+        if (!progressRaf) progressRaf = requestAnimationFrame(updateBar);
+      }, { passive: true });
+      window.addEventListener('resize', updateBar, { passive: true });
+      updateBar();
+    }
+
+    if (!isReducedMotion()) {
+      document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.btn-primary') : null;
+        if (!btn || typeof btn.animate !== 'function') return;
+        var rect = btn.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height) * 1.4;
+        var x = (e.clientX ? e.clientX - rect.left : rect.width / 2) - size / 2;
+        var y = (e.clientY ? e.clientY - rect.top : rect.height / 2) - size / 2;
+        var ring = document.createElement('span');
+        ring.className = 'click-ring';
+        ring.style.width = size + 'px';
+        ring.style.height = size + 'px';
+        ring.style.left = x + 'px';
+        ring.style.top = y + 'px';
+        btn.appendChild(ring);
+        var anim = ring.animate([
+          { transform: 'scale(0.15)', opacity: 0.65 },
+          { transform: 'scale(1.25)', opacity: 0 }
+        ], { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        anim.onfinish = function () { ring.remove(); };
+      });
+
+      var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (finePointer) {
+        document.querySelectorAll('.portal-card').forEach(function (card) {
+          if (!card.querySelector('.tilt-sheen')) {
+            var sheen = document.createElement('span');
+            sheen.className = 'tilt-sheen';
+            sheen.setAttribute('aria-hidden', 'true');
+            card.insertBefore(sheen, card.firstChild);
+          }
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width;
+            var py = (e.clientY - r.top) / r.height;
+            var rx = (0.5 - py) * 7;
+            var ry = (px - 0.5) * 7;
+            card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
+            card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          });
+          card.addEventListener('pointerleave', function () {
+            card.style.transform = '';
+          });
+        });
+      }
+    }
+  }
+
   var booted = false;
   function boot() {
     if (booted) return;
     booted = true;
+    initFloatingBackground();
     initTheme();
     initMascots();
     initChrome();
@@ -2413,6 +3081,7 @@
     initDocsTools();
     initSlidingPills();
     initScrollReveals();
+    initScrollProgressAndInteractions();
     initI18n();
     initPageTransitions();
     if (typeof requestAnimationFrame === 'function') {

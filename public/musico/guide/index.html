@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-order="1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <style>
+    @view-transition { navigation: auto; }
     html { background-color: #FFFDF7; color: #1F1B24; }
     html[data-theme="dark"] { background-color: #14111D; color: #FAF6EE; }
     html.is-booting, html.is-booting *, html.is-booting *::before, html.is-booting *::after { transition: none !important; }
@@ -18,23 +19,40 @@
         var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         root.dataset.theme = theme;
         root.style.colorScheme = theme;
+        var epoch = Number(sessionStorage.getItem('musico-bg-epoch') || '0');
+        if (!epoch) {
+          epoch = Date.now();
+          sessionStorage.setItem('musico-bg-epoch', String(epoch));
+        }
+        var elapsed = Math.max(0, (Date.now() - epoch) / 1000) % 86400;
+        root.style.setProperty('--bg-elapsed', elapsed.toFixed(3) + 's');
         var p = new URLSearchParams(location.search).get('lang');
         if (p === 'jp') p = 'ja';
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261201a:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261201b:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261201a';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261201b';
             document.head.appendChild(pre);
           }
         }
       } catch (e) {}
     })();
+  </script>
+  <script type="speculationrules">
+    {
+      "prerender": [
+        { "source": "list", "urls": ["../", "../developers/"], "eagerness": "moderate" }
+      ],
+      "prefetch": [
+        { "source": "list", "urls": ["../", "../developers/"] }
+      ]
+    }
   </script>
   <title>User Guide &amp; JS Extensions · ♪ Musico ♪</title>
   <meta name="i18n-title" content="page.title.guide">
@@ -47,7 +65,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/styles.css?v=20261201a">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261201b">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -108,6 +126,9 @@
           <span data-i18n="nav.menu">Menu</span>
         </button>
       </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar"></div>
     </div>
   </header>
 
@@ -186,7 +207,7 @@
       <!-- 1. Downloads, First-Run Setup & In-App Updates -->
       <section id="install" class="doc-section">
         <h2><span data-i18n="guide.install.t">Downloads, First-Run Setup &amp; In-App Updates</span> <span class="release-pill tabular" data-release-tag>v1.3.4</span></h2>
-        <p data-i18n-html="guide.install.p">Grab the latest builds directly below or from GitHub Releases. Every release includes <code>SHA256SUMS.txt</code> and an in-app updater on desktop &amp; Android.</p>
+        <p data-i18n-html="guide.install.p">Grab the latest builds directly below or from GitHub Releases. Desktop and Android include an in-app updater.</p>
 
         <div class="guide-dl-grid">
           <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoWindows-1.3.4-win-x64-Setup.exe" data-dl-asset="-Setup.exe">
@@ -212,13 +233,9 @@
         </div>
 
         <details class="guide-accordion">
-          <summary data-i18n="guide.install.advSummary">Checksums &amp; Developer Debug Build</summary>
+          <summary data-i18n="guide.install.advSummary">Developer Debug Build</summary>
           <div class="guide-accordion-body">
             <div class="guide-dl-grid">
-              <a class="dl-btn dl-btn--secondary" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" data-dl-asset="SHA256SUMS.txt">
-                <span data-i18n="dl.btn.sha">SHA256SUMS.txt ↗</span>
-                <span class="dl-size">SHA-256</span>
-              </a>
               <a class="dl-btn dl-btn--secondary" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoAndroid-1.3.4-debug.apk" data-dl-asset="-debug.apk">
                 <span data-i18n="guide.dl.andDebug">Android · Debug (.apk) ↓</span>
                 <span class="dl-size" data-dl-size>28.0 MB</span>
@@ -234,10 +251,10 @@
           <li data-i18n-html="guide.install.li4"><strong>iOS 17+ / iPadOS:</strong> Sideload or re-sign <code>Musico-&lt;ver&gt;-iOS-unsigned.ipa</code> using AltStore, SideStore, Sideloadly, or Xcode.</li>
         </ul>
 
-        <h3 class="guide-subhead" data-i18n="guide.install.upT">In-App Updater &amp; Checksum Verification</h3>
+        <h3 class="guide-subhead" data-i18n="guide.install.upT">In-App Updater</h3>
         <ol class="walkthrough-steps">
           <li data-i18n-html="guide.install.up1"><strong>Check for Updates:</strong> Desktop (Windows Setup/Portable &amp; macOS) and Android clients automatically poll GitHub <code>releases/latest</code>, or you can trigger a check manually from Settings.</li>
-          <li data-i18n-html="guide.install.up2"><strong>Skip Version or Upgrade:</strong> Choose <strong>Skip Version</strong> to silence a specific release banner, or proceed to download — Windows and Android verify <code>SHA256SUMS.txt</code> before launching the self-replacing Portable zip, Setup installer, or Android <code>FileProvider</code> installer (macOS downloads and opens the new <code>.dmg</code>).</li>
+          <li data-i18n-html="guide.install.up2"><strong>Skip Version or Upgrade:</strong> Choose <strong>Skip Version</strong> to silence a specific release banner, or proceed to download cleanly to launch the self-replacing Portable zip, Setup installer, Android <code>FileProvider</code> installer, or macOS <code>.dmg</code>.</li>
           <li data-i18n-html="guide.install.up3"><strong>iOS Note:</strong> Because personal-team sideloaded IPAs cannot self-update in place, re-sign and install new <code>.ipa</code> releases via AltStore, SideStore, Sideloadly, or Xcode.</li>
         </ol>
       </section>
@@ -505,7 +522,7 @@
   </footer>
 
   <div id="musico-toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/i18n/en.js?v=20261201a"></script>
-  <script src="../assets/app.js?v=20261201a"></script>
+  <script src="../assets/i18n/en.js?v=20261201b"></script>
+  <script src="../assets/app.js?v=20261201b"></script>
 </body>
 </html>

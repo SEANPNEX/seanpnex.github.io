@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-order="0">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <style>
+    @view-transition { navigation: auto; }
     html { background-color: #FFFDF7; color: #1F1B24; }
     html[data-theme="dark"] { background-color: #14111D; color: #FAF6EE; }
     html.is-booting, html.is-booting *, html.is-booting *::before, html.is-booting *::after { transition: none !important; }
@@ -18,23 +19,40 @@
         var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         root.dataset.theme = theme;
         root.style.colorScheme = theme;
+        var epoch = Number(sessionStorage.getItem('musico-bg-epoch') || '0');
+        if (!epoch) {
+          epoch = Date.now();
+          sessionStorage.setItem('musico-bg-epoch', String(epoch));
+        }
+        var elapsed = Math.max(0, (Date.now() - epoch) / 1000) % 86400;
+        root.style.setProperty('--bg-elapsed', elapsed.toFixed(3) + 's');
         var p = new URLSearchParams(location.search).get('lang');
         if (p === 'jp') p = 'ja';
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261201a:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261201b:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261201a';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261201b';
             document.head.appendChild(pre);
           }
         }
       } catch (e) {}
     })();
+  </script>
+  <script type="speculationrules">
+    {
+      "prerender": [
+        { "source": "list", "urls": ["./guide/", "./developers/"], "eagerness": "moderate" }
+      ],
+      "prefetch": [
+        { "source": "list", "urls": ["./guide/", "./developers/"] }
+      ]
+    }
   </script>
   <title>♪ Musico ♪ · Cozy Native Offline Music Player</title>
   <meta name="i18n-title" content="page.title.home">
@@ -51,7 +69,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="./assets/styles.css?v=20261201a">
+  <link rel="stylesheet" href="./assets/styles.css?v=20261201b">
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -115,6 +133,9 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar"></div>
+    </div>
   </header>
 
   <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
@@ -146,7 +167,7 @@
               <path d="M12 18V4l6 2"/><circle cx="9" cy="18" r="3"/>
             </svg>
           </h1>
-          <button type="button" class="mascot-wrap" data-mascot="happy" title="Click Mimi for kaomoji!" aria-label="Click Mimi for kaomoji!" data-i18n-title-attr="mimi.tip" data-i18n-aria="mimi.tip">
+          <button type="button" class="mascot-wrap is-jamming" data-mascot="happy" title="Click Mimi for kaomoji!" aria-label="Click Mimi for kaomoji!" data-i18n-title-attr="mimi.tip" data-i18n-aria="mimi.tip">
             <span class="mascot-bubble">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span>
           </button>
         </div>
@@ -168,7 +189,7 @@
 
         <!-- Interactive Web Audio Cassette Deck + Live 10-Band ISO EQ Curve -->
         <div id="cassette-player" class="cassette-stage" aria-label="Interactive Musico cassette and equalizer preview" data-i18n-aria="cassette.aria">
-          <div class="cassette-shell">
+          <div class="cassette-shell" data-cassette-deck>
             <span class="cassette-screw cassette-screw--tl" aria-hidden="true"></span>
             <span class="cassette-screw cassette-screw--tr" aria-hidden="true"></span>
             <span class="cassette-screw cassette-screw--bl" aria-hidden="true"></span>
@@ -177,9 +198,13 @@
             <div class="cassette-top">
               <span class="cassette-label" data-player-title>01 · Rainy Folder Waltz (FLAC 24-bit)</span>
               <div class="cassette-top-pills">
+                <span class="song-part-pill" data-song-part>Part B · Warm Chords</span>
                 <button type="button" class="audio-toggle-pill" data-audio-toggle aria-pressed="true" data-i18n="cassette.synthOn">Synth Audio On</button>
                 <span class="cassette-kaomoji" data-player-kaomoji>♪(´▽｀)</span>
               </div>
+            </div>
+            <div class="cassette-scrub-row">
+              <span class="scrub-hint-badge" data-i18n="cassette.scrubHint">Hover tape &amp; scroll wheel to scrub</span>
             </div>
 
             <div class="cassette-window">
@@ -234,92 +259,187 @@
       </div>
     </section>
 
-    <!-- Authentic Native App UI/UX Interactive Showcase + Real Apple Simulator Captures -->
+    <!-- Native UI Card Pile (Real Screenshots at True Proportions) + Interactive Sandbox -->
     <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 data-i18n="home.platformsTitle">Three native clients, zero web wrappers</h2>
-            <p class="section-sub" data-i18n="home.platformsSub">Each OS uses its native UI toolkit, hardware audio pipeline, and embedded JS runtime — try the interactive app layout or inspect real Apple simulator captures.</p>
+            <p class="section-sub" data-i18n="home.platformsSub">Each OS speaks its own design language — Apple HIG, Liquid Glass, Material You, and Windows Fluent. Flip through the real UI pile or try the interactive sandbox.</p>
           </div>
-          <div class="segmented" role="tablist" aria-label="Select native platform" data-i18n-aria="home.platformsAria" data-platform-tabs>
-            <button type="button" role="tab" aria-selected="true" data-platform-tab="apple" data-i18n="platform.tab.apple">Apple (iOS / macOS)</button>
-            <button type="button" role="tab" aria-selected="false" data-platform-tab="android" data-i18n="platform.tab.android">Android</button>
-            <button type="button" role="tab" aria-selected="false" data-platform-tab="windows" data-i18n="platform.tab.windows">Windows 10/11</button>
-          </div>
-        </div>
-
-        <div class="platform-toolbar">
           <div class="segmented segmented--two" role="tablist" aria-label="Showcase mode" data-showcase-modes>
-            <button type="button" role="tab" aria-selected="true" data-showcase-mode="interactive" data-i18n="platform.mode.interactive">Interactive App</button>
-            <button type="button" role="tab" aria-selected="false" data-showcase-mode="captures" data-i18n="platform.mode.captures">Real Captures (Apple)</button>
-          </div>
-
-          <div class="appearance-lab" role="group" aria-label="Appearance Lab presets" data-appearance-lab>
-            <span class="appearance-lab-label" data-i18n="platform.lab.label">Theme Lab:</span>
-            <button type="button" class="theme-swatch-btn" data-app-preset="paper" aria-pressed="true">
-              <span class="swatch-dot" style="background:#FF8A7A"></span>
-              <span>Paper</span>
-            </button>
-            <button type="button" class="theme-swatch-btn" data-app-preset="obsidian" aria-pressed="false">
-              <span class="swatch-dot" style="background:#8B5CF6"></span>
-              <span>Obsidian</span>
-            </button>
-            <button type="button" class="theme-swatch-btn" data-app-preset="forest" aria-pressed="false">
-              <span class="swatch-dot" style="background:#10B981"></span>
-              <span>Forest</span>
-            </button>
-            <button type="button" class="theme-swatch-btn" data-app-preset="blossom" aria-pressed="false">
-              <span class="swatch-dot" style="background:#F43F5E"></span>
-              <span>Blossom</span>
-            </button>
-            <span class="wcag-pill tabular" data-wcag-badge>WCAG AAA · 12.1:1</span>
+            <button type="button" role="tab" aria-selected="true" data-showcase-mode="pile" data-i18n="platform.mode.pile">Native UI Card Pile</button>
+            <button type="button" role="tab" aria-selected="false" data-showcase-mode="interactive" data-i18n="platform.mode.interactive">Interactive Sandbox</button>
           </div>
         </div>
 
-        <div id="platform-switcher" class="platform-stage">
-          <!-- Interactive Real-Layout App Mock-up -->
-          <div class="app-shell" data-os-theme="apple" data-app-shell>
-            <div class="app-chrome" data-app-chrome></div>
-            <div class="app-workspace" data-app-workspace>
-              <div class="app-sidebar" data-os-sidebar></div>
-              <div class="app-main-pane">
-                <div class="app-pane-head">
-                  <span class="app-pane-title" data-os-pane-title>Folders</span>
-                  <span class="app-pane-hint" data-i18n="platform.hint">Click track to play · Try Next / Remove</span>
+        <!-- Real Native UI Card Pile (Default Centerpiece) -->
+        <div class="pile-runway" data-pile-runway>
+          <div class="pile-sticky">
+            <div class="pile-viewport" data-pile-viewport>
+              <div class="pile-topbar">
+                <span class="pile-kicker" data-i18n="pile.kicker">NATIVE UI GALLERY · SCROLL OR CLICK STYLE TO FLIP</span>
+                <div class="pile-nav-controls">
+                  <button type="button" class="pile-step-btn" data-pile-prev aria-label="Previous screenshot" data-i18n-aria="pile.prevAria">←</button>
+                  <span class="pile-counter tabular" data-pile-counter>01 / 08</span>
+                  <button type="button" class="pile-step-btn" data-pile-next aria-label="Next screenshot" data-i18n-aria="pile.nextAria">→</button>
+                  <button type="button" class="pile-step-btn" data-pile-zoom aria-label="Expand full-size screenshot" data-i18n-aria="pile.zoomAria">↗</button>
                 </div>
-                <div class="app-track-list" data-os-rows></div>
               </div>
-              <aside class="app-inspector" data-app-inspector></aside>
+
+              <div class="pile-body">
+                <div class="card-pile-stage" data-pile-stage>
+                  <button type="button" class="pile-card pile-card--landscape" data-pile-card="0" data-style-key="macos" aria-label="macOS Now Playing screenshot">
+                    <img src="./assets/screens/macos-now-playing.webp" alt="Musico macOS Apple HIG Now Playing with synced Japanese lyrics">
+                  </button>
+                  <button type="button" class="pile-card pile-card--landscape" data-pile-card="1" data-style-key="macos" aria-label="macOS 3-Pane Workspace screenshot">
+                    <img src="./assets/screens/macos-workspace.webp" alt="Musico macOS 3-pane library workspace with live Queue drawer">
+                  </button>
+                  <button type="button" class="pile-card pile-card--landscape" data-pile-card="2" data-style-key="ipados" aria-label="iPadOS Liquid Glass screenshot">
+                    <img src="./assets/screens/ipados-lyrics.webp" alt="Musico iPadOS Liquid Glass split lyrics interface">
+                  </button>
+                  <button type="button" class="pile-card pile-card--portrait" data-pile-card="3" data-style-key="ios" aria-label="iOS Translucent Now Playing screenshot">
+                    <img src="./assets/screens/ios-now-playing.webp" alt="Musico iOS Liquid Glass Now Playing screen">
+                  </button>
+                  <button type="button" class="pile-card pile-card--portrait" data-pile-card="4" data-style-key="ios" aria-label="iOS Queues and Floating Glass Bar screenshot">
+                    <img src="./assets/screens/ios-queues.webp" alt="Musico iOS Queues list with floating Liquid Glass MiniPlayer">
+                  </button>
+                  <button type="button" class="pile-card pile-card--portrait" data-pile-card="5" data-style-key="android" aria-label="Android Material You Now Playing screenshot">
+                    <img src="./assets/screens/android-now-playing.webp" alt="Musico Android Material You Now Playing screen">
+                  </button>
+                  <button type="button" class="pile-card pile-card--portrait" data-pile-card="6" data-style-key="android" aria-label="Android Listening Stats screenshot">
+                    <img src="./assets/screens/android-stats.webp" alt="Musico Android Material You Listening Stats and Insights screen">
+                  </button>
+                  <button type="button" class="pile-card pile-card--landscape" data-pile-card="7" data-style-key="windows" aria-label="Windows 11 Fluent screenshot">
+                    <img src="./assets/screens/windows-fluent.webp" alt="Musico Windows 11 Fluent Now Playing and synced lyrics">
+                  </button>
+                </div>
+
+                <div class="pile-sidebar">
+                  <div class="pile-caption">
+                    <span class="pile-os-badge" data-pile-os>macOS · Apple HIG</span>
+                    <h3 data-pile-title>Now Playing &amp; Blur Lyrics</h3>
+                    <p data-pile-desc>Native desktop split player with translucent artwork blur backdrop, synchronized lyric focus, and integrated queue sheet.</p>
+                  </div>
+
+                  <div class="style-selector-list" role="group" aria-label="Choose Native UI Style">
+                    <button type="button" class="style-btn is-active" data-style-btn="macos" aria-pressed="true">
+                      <span class="style-btn-text">
+                        <strong>macOS · Apple HIG</strong>
+                        <span data-i18n="pile.style.macos.sub">Desktop split &amp; Queue drawer (2 views)</span>
+                      </span>
+                      <span class="style-dots" aria-hidden="true">
+                        <span class="style-dot is-current"></span>
+                        <span class="style-dot"></span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="style-btn" data-style-btn="ipados" aria-pressed="false">
+                      <span class="style-btn-text">
+                        <strong>iPadOS · Liquid Glass</strong>
+                        <span data-i18n="pile.style.ipados.sub">Widescreen split lyrics sheet</span>
+                      </span>
+                      <span class="style-dots" aria-hidden="true">
+                        <span class="style-dot"></span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="style-btn" data-style-btn="ios" aria-pressed="false">
+                      <span class="style-btn-text">
+                        <strong>iOS · Liquid Glass</strong>
+                        <span data-i18n="pile.style.ios.sub">Translucent sheet &amp; floating pill (2 views)</span>
+                      </span>
+                      <span class="style-dots" aria-hidden="true">
+                        <span class="style-dot"></span>
+                        <span class="style-dot"></span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="style-btn" data-style-btn="android" aria-pressed="false">
+                      <span class="style-btn-text">
+                        <strong>Android · Material You</strong>
+                        <span data-i18n="pile.style.android.sub">Expressive pastel &amp; M3 stats (2 views)</span>
+                      </span>
+                      <span class="style-dots" aria-hidden="true">
+                        <span class="style-dot"></span>
+                        <span class="style-dot"></span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="style-btn" data-style-btn="windows" aria-pressed="false">
+                      <span class="style-btn-text">
+                        <strong>Windows 11 · Fluent</strong>
+                        <span data-i18n="pile.style.windows.sub">Mica surface &amp; Fluent player chrome</span>
+                      </span>
+                      <span class="style-dots" aria-hidden="true">
+                        <span class="style-dot"></span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <p class="pile-hint" data-i18n="pile.hint">Scroll to flip cards · Click front card for next · Click multi-view OS again for view #2</p>
+                </div>
+              </div>
             </div>
-            <div class="app-snackbar" data-app-snackbar hidden>
-              <span data-snackbar-msg>Removed from Queue</span>
-              <button type="button" data-snackbar-undo data-i18n="platform.undo">Undo</button>
+          </div>
+        </div>
+
+        <!-- Interactive Sandbox Stage (OS Tabs + Appearance Lab Circular Wipe + Live App Shell) -->
+        <div id="platform-sandbox-wrap" data-sandbox-wrap hidden>
+          <div class="platform-toolbar">
+            <div class="segmented" role="tablist" aria-label="Select native platform" data-i18n-aria="home.platformsAria" data-platform-tabs>
+              <button type="button" role="tab" aria-selected="true" data-platform-tab="apple" data-i18n="platform.tab.apple">Apple (iOS / macOS)</button>
+              <button type="button" role="tab" aria-selected="false" data-platform-tab="android" data-i18n="platform.tab.android">Android</button>
+              <button type="button" role="tab" aria-selected="false" data-platform-tab="windows" data-i18n="platform.tab.windows">Windows 10/11</button>
             </div>
-            <div class="app-playerbar" data-app-playerbar></div>
-            <nav class="app-m3-navbar" data-app-m3-nav hidden aria-label="Android bottom navigation"></nav>
+
+            <div class="appearance-lab" role="group" aria-label="Appearance Lab presets" data-appearance-lab>
+              <span class="appearance-lab-label" data-i18n="platform.lab.label">Theme Lab:</span>
+              <button type="button" class="theme-swatch-btn" data-app-preset="paper" aria-pressed="true">
+                <span class="swatch-dot" style="background:#FF8A7A"></span>
+                <span>Paper</span>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-app-preset="obsidian" aria-pressed="false">
+                <span class="swatch-dot" style="background:#8B5CF6"></span>
+                <span>Obsidian</span>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-app-preset="forest" aria-pressed="false">
+                <span class="swatch-dot" style="background:#10B981"></span>
+                <span>Forest</span>
+              </button>
+              <button type="button" class="theme-swatch-btn" data-app-preset="blossom" aria-pressed="false">
+                <span class="swatch-dot" style="background:#F43F5E"></span>
+                <span>Blossom</span>
+              </button>
+              <span class="wcag-pill tabular" data-wcag-badge>WCAG AAA · 12.1:1</span>
+            </div>
           </div>
 
-          <!-- Real Apple Simulator Captures (iPadOS Desktop Split + iOS 26 Liquid Glass) -->
-          <div class="captures-gallery" data-captures-gallery hidden>
-            <button type="button" class="capture-frame" data-lightbox-trigger="desktop">
-              <img src="./assets/screens/apple-desktop-light.webp" data-screen-desktop alt="Musico Apple desktop split view with sidebar, CityPop folder, populated Queue inspector, and floating PlayerBar">
-              <span class="capture-caption">
-                <span data-i18n="captures.desktop">iPadOS / macOS Split + Inspector</span>
-                <span>2064×2752 ↗</span>
-              </span>
-            </button>
-            <button type="button" class="capture-frame" data-lightbox-trigger="ios">
-              <img src="./assets/screens/apple-ios-light.webp" data-screen-ios alt="Musico iOS native folder track list with floating MiniPlayer and bottom tab bar">
-              <span class="capture-caption">
-                <span data-i18n="captures.ios">iOS · MiniPlayer &amp; Tabs</span>
-                <span>iPhone 17 Pro ↗</span>
-              </span>
-            </button>
-          </div>
+          <div id="platform-switcher" class="platform-stage">
+            <div class="app-shell" data-os-theme="apple" data-app-shell>
+              <div class="app-chrome" data-app-chrome></div>
+              <div class="app-workspace" data-app-workspace>
+                <div class="app-sidebar" data-os-sidebar></div>
+                <div class="app-main-pane">
+                  <div class="app-pane-head">
+                    <span class="app-pane-title" data-os-pane-title>Folders</span>
+                    <span class="app-pane-hint" data-i18n="platform.hint">Click track to play · Try Next / Remove</span>
+                  </div>
+                  <div class="app-track-list" data-os-rows></div>
+                </div>
+                <aside class="app-inspector" data-app-inspector></aside>
+              </div>
+              <div class="app-snackbar" data-app-snackbar hidden>
+                <span data-snackbar-msg>Removed from Queue</span>
+                <button type="button" data-snackbar-undo data-i18n="platform.undo">Undo</button>
+              </div>
+              <div class="app-playerbar" data-app-playerbar></div>
+              <nav class="app-m3-navbar" data-app-m3-nav hidden aria-label="Android bottom navigation"></nav>
+            </div>
 
-          <div class="platform-specs">
-            <ul class="spec-list" data-os-specs></ul>
+            <div class="platform-specs">
+              <ul class="spec-list" data-os-specs></ul>
+            </div>
           </div>
         </div>
       </div>
@@ -489,10 +609,9 @@
         <div class="section-head">
           <div>
             <h2><span data-i18n="home.dlTitle">Ready to listen? Grab your platform build</span> <span class="release-pill tabular" data-release-tag>v1.3.4</span></h2>
-            <p class="section-sub" data-i18n="home.dlSub">Direct downloads served via GitHub Releases with SHA256SUMS.txt verification and an in-app updater on desktop &amp; Android.</p>
+            <p class="section-sub" data-i18n="home.dlSub">Direct downloads served via GitHub Releases with an in-app updater on desktop &amp; Android.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn-soft" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" data-dl-asset="SHA256SUMS.txt" data-i18n="dl.btn.sha">SHA256SUMS.txt ↗</a>
             <a class="btn-soft" href="https://github.com/SEANPNEX/Musico/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="home.dlAll">All GitHub Releases ↗</a>
           </div>
         </div>
@@ -566,21 +685,26 @@
             </div>
           </div>
           <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-liner-body></p>
-          <div class="liner-cmd-row">
-            <code id="liner-verify-cmd">shasum -a 256 -c SHA256SUMS.txt</code>
-            <button type="button" class="btn-soft" data-copy-target="#liner-verify-cmd" data-i18n="dl.copyVerify">Copy Verify Command</button>
-          </div>
         </aside>
       </div>
     </section>
   </main>
+
+  <div id="mini-dock" class="mini-dock" aria-label="Floating Cassette Mini Player">
+    <button type="button" class="mini-dock-play" data-dock-toggle aria-label="Play or pause demo tape">▶</button>
+    <div class="mini-dock-meta">
+      <span class="mini-dock-title" data-dock-title>01 · Rainy Folder Waltz</span>
+      <span class="mini-dock-sub tabular" data-dock-sub>0:48 · Warm Chords</span>
+    </div>
+    <span class="tape-counter-badge tabular" data-dock-counter>000</span>
+  </div>
 
   <dialog id="screen-lightbox" class="zine-dialog" aria-label="Full-size app screenshot">
     <div class="dialog-head">
       <strong data-lightbox-title>Musico Native UI</strong>
       <button type="button" class="btn-soft" data-lightbox-close data-i18n="common.close">Close</button>
     </div>
-    <img class="lightbox-img" data-lightbox-img src="./assets/screens/apple-desktop-light.webp" alt="">
+    <img class="lightbox-img" data-lightbox-img src="./assets/screens/macos-now-playing.webp" alt="">
   </dialog>
 
   <footer class="site-footer">
@@ -594,7 +718,7 @@
   </footer>
 
   <div id="musico-toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/i18n/en.js?v=20261201a"></script>
-  <script src="./assets/app.js?v=20261201a"></script>
+  <script src="./assets/i18n/en.js?v=20261201b"></script>
+  <script src="./assets/app.js?v=20261201b"></script>
 </body>
 </html>
