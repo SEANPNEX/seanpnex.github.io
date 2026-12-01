@@ -18,25 +18,18 @@
         var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         root.dataset.theme = theme;
         root.style.colorScheme = theme;
-        var epoch = Number(sessionStorage.getItem('musico-bg-epoch') || '0');
-        if (!epoch) {
-          epoch = Date.now();
-          sessionStorage.setItem('musico-bg-epoch', String(epoch));
-        }
-        var elapsed = Math.max(0, (Date.now() - epoch) / 1000) % 86400;
-        root.style.setProperty('--bg-elapsed', elapsed.toFixed(3) + 's');
         var p = new URLSearchParams(location.search).get('lang');
         if (p === 'jp') p = 'ja';
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261128b:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261201a:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261128b';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261201a';
             document.head.appendChild(pre);
           }
         }
@@ -46,19 +39,33 @@
   <title>♪ Musico ♪ · Cozy Native Offline Music Player</title>
   <meta name="i18n-title" content="page.title.home">
   <meta name="description" content="An offline, folder-loving, multi-queue local music player built 100% natively for Apple, Android, and Windows, plus cross-platform JavaScript extensions.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Musico · 100% Native Offline Music Player">
+  <meta property="og:description" content="Folder-first library, multiple independent queues, 10-band ISO EQ, local-first lyrics, and cross-platform JavaScript extensions for Apple, Android, and Windows.">
+  <meta property="og:url" content="https://musico.seanpnex.win/">
+  <meta property="og:image" content="https://musico.seanpnex.win/assets/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://musico.seanpnex.win/assets/og-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23FF8A7A'/><text x='50' y='67' font-size='56' text-anchor='middle'>♪</text></svg>">
-  <link rel="stylesheet" href="./assets/styles.css?v=20261128b">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/styles.css?v=20261201a">
 </head>
-<body>
+<body class="page-home">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
 
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="./" data-internal-link>
-        <span class="brand-badge" aria-hidden="true">♪</span>
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l10-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="16" cy="16" r="3"/>
+          </svg>
+        </span>
         <span>Musico</span>
       </a>
 
@@ -69,17 +76,33 @@
       </nav>
 
       <div class="nav-actions">
-        <label class="sr-only" for="lang-select" data-i18n="nav.lang">Language</label>
-        <select id="lang-select" class="lang-select" aria-label="Language" data-i18n-aria="nav.lang">
-          <option value="en">EN</option>
-          <option value="zh">简体中文</option>
-          <option value="ja">日本語</option>
-          <option value="fr">Français</option>
-        </select>
+        <div class="lang-menu-wrap">
+          <button id="lang-btn" class="ctrl-pill lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" data-i18n-aria="nav.lang">
+            <span id="lang-label">EN</span>
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 4.5 6 8l3.5-3.5"/>
+            </svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Language" data-i18n-aria="nav.lang" hidden>
+            <button type="button" class="lang-opt" role="option" data-lang-val="en" aria-selected="true">EN</button>
+            <button type="button" class="lang-opt" role="option" data-lang-val="zh" aria-selected="false">简体中文</button>
+            <button type="button" class="lang-opt" role="option" data-lang-val="ja" aria-selected="false">日本語</button>
+            <button type="button" class="lang-opt" role="option" data-lang-val="fr" aria-selected="false">Français</button>
+          </div>
+        </div>
 
         <button id="theme-toggle" class="ctrl-pill" type="button" aria-pressed="false" aria-label="Toggle night shift" data-i18n-aria="nav.nightAria">
-          <span class="theme-icon theme-icon--moon" aria-hidden="true">🌙</span>
-          <span class="theme-icon theme-icon--sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
           <span class="hide-xs" data-i18n="nav.night">Night Shift</span>
         </button>
 
@@ -94,21 +117,38 @@
     </div>
   </header>
 
-  <div id="mobile-drawer" class="mobile-drawer">
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
     <a href="./" data-internal-link><span data-i18n="nav.home">Overview</span> <span>♪</span></a>
-    <a href="./guide/" data-internal-link><span data-i18n="nav.guide">User Guide &amp; Plugins</span> <span>→</span></a>
-    <a href="./developers/" data-internal-link><span data-i18n="nav.devs">Developer Docs (API v1)</span> <span>→</span></a>
-    <a href="https://github.com/SEANPNEX/Musico/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="home.cta">Download Latest Build</span> <span>↗</span></a>
+    <a href="./guide/" data-internal-link><span data-i18n="nav.guide">User Guide</span> <span>→</span></a>
+    <a href="./developers/" data-internal-link><span data-i18n="nav.devs">Developer Docs</span> <span>→</span></a>
+    <a href="https://github.com/SEANPNEX/Musico" target="_blank" rel="noopener noreferrer"><span>GitHub</span> <span>↗</span></a>
+    <a href="#downloads"><span data-i18n="home.dlBtn">Download Latest Build</span> <span>↓</span></a>
   </div>
 
   <main id="main">
     <section class="hero-bleed">
       <div class="container hero-stack">
+        <div class="zine-reg-bar" aria-hidden="true">
+          <span>MUS-01</span>
+          <span class="zine-reg-dot"></span>
+          <span>APPLE · ANDROID · WINDOWS</span>
+          <span class="zine-reg-dot"></span>
+          <span>100% NATIVE</span>
+        </div>
+
         <div class="hero-title-row">
-          <h1 class="hero-display">♪ Musico ♪</h1>
-          <div class="mascot-wrap" data-mascot="happy" title="Click Mimi for kaomoji!" data-i18n-title-attr="mimi.tip">
+          <h1 class="hero-display">
+            <svg class="hero-note-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>
+            </svg>
+            <span>Musico</span>
+            <svg class="hero-note-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 18V4l6 2"/><circle cx="9" cy="18" r="3"/>
+            </svg>
+          </h1>
+          <button type="button" class="mascot-wrap" data-mascot="happy" title="Click Mimi for kaomoji!" aria-label="Click Mimi for kaomoji!" data-i18n-title-attr="mimi.tip" data-i18n-aria="mimi.tip">
             <span class="mascot-bubble">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span>
-          </div>
+          </button>
         </div>
 
         <p class="hero-tagline" data-i18n="home.tagline">
@@ -116,24 +156,34 @@
         </p>
 
         <div class="hero-cta-wrap">
-          <a class="btn-primary" href="#downloads">
-            <span data-i18n="home.cta">Grab Latest Release (｡・ω・｡)ﾉ♡</span>
-            <span class="release-pill" data-release-tag>v1.3.4</span>
+          <a class="btn-primary hero-cta-btn" href="#downloads">
+            <span data-i18n="home.ctaLabel">Grab Latest Release</span>
+            <span class="kaomoji-nowrap">(｡・ω・｡)ﾉ♡</span>
+            <span class="release-pill tabular" data-release-tag>v1.3.4</span>
           </a>
           <p class="hero-tribute" data-i18n-html="home.tribute">
             Inspired by <a href="https://krosbits.in/musicolet/" target="_blank" rel="noopener noreferrer">Musicolet</a> &amp; warm tribute to <a href="https://github.com/YRRLYB/Aria" target="_blank" rel="noopener noreferrer">YRRLYB/Aria</a> ♪(´▽｀)
           </p>
         </div>
 
-        <!-- Signature Interactive Cassette Mini-Player + 10-Band EQ Toy -->
+        <!-- Interactive Web Audio Cassette Deck + Live 10-Band ISO EQ Curve -->
         <div id="cassette-player" class="cassette-stage" aria-label="Interactive Musico cassette and equalizer preview" data-i18n-aria="cassette.aria">
           <div class="cassette-shell">
+            <span class="cassette-screw cassette-screw--tl" aria-hidden="true"></span>
+            <span class="cassette-screw cassette-screw--tr" aria-hidden="true"></span>
+            <span class="cassette-screw cassette-screw--bl" aria-hidden="true"></span>
+            <span class="cassette-screw cassette-screw--br" aria-hidden="true"></span>
+
             <div class="cassette-top">
               <span class="cassette-label" data-player-title>01 · Rainy Folder Waltz (FLAC 24-bit)</span>
-              <span class="cassette-kaomoji" data-player-kaomoji>♪(´▽｀)</span>
+              <div class="cassette-top-pills">
+                <button type="button" class="audio-toggle-pill" data-audio-toggle aria-pressed="true" data-i18n="cassette.synthOn">Synth Audio On</button>
+                <span class="cassette-kaomoji" data-player-kaomoji>♪(´▽｀)</span>
+              </div>
             </div>
 
             <div class="cassette-window">
+              <div class="cassette-tape-bridge" aria-hidden="true"></div>
               <span class="tape-reel" aria-hidden="true"></span>
               <div class="tape-bars" data-player-bars aria-hidden="true"></div>
               <span class="tape-reel" aria-hidden="true"></span>
@@ -148,9 +198,7 @@
             <div class="player-controls">
               <button class="play-btn" type="button" data-player-toggle aria-label="Play demo tape">▶</button>
               <div class="progress-wrap">
-                <div class="progress-track" data-player-progress role="slider" aria-label="Playback progress" data-i18n-aria="cassette.progressAria" tabindex="0">
-                  <div class="progress-fill" data-player-fill></div>
-                </div>
+                <input type="range" class="progress-slider" min="0" max="184" value="48" data-player-slider aria-label="Playback progress" data-i18n-aria="cassette.progressAria">
                 <div class="progress-times">
                   <span data-player-cur>0:48</span>
                   <span data-player-dur>3:04</span>
@@ -163,8 +211,15 @@
 
           <div class="eq-panel">
             <div class="eq-head">
-              <h3 data-i18n="home.eqTitle">10-Band ISO Equalizer (31 Hz to 16 kHz)</h3>
+              <div class="eq-title-row">
+                <h2 data-i18n="home.eqTitle">10-Band ISO Equalizer (31 Hz to 16 kHz)</h2>
+              </div>
               <div class="eq-presets" data-eq-presets role="group" aria-label="EQ presets" data-i18n-aria="cassette.eqPresetsAria"></div>
+            </div>
+
+            <div class="eq-curve-box" aria-hidden="true">
+              <svg data-eq-curve viewBox="0 0 360 72" preserveAspectRatio="none"></svg>
+              <span class="eq-curve-badge" data-eq-curve-label>Pop · +2 dB</span>
             </div>
 
             <div class="eq-sliders" data-eq-sliders></div>
@@ -172,20 +227,20 @@
             <div class="eq-preamp-row">
               <label for="eq-preamp" data-i18n="home.preamp">Preamp</label>
               <input id="eq-preamp" type="range" min="-12" max="12" step="1" value="2" data-eq-preamp>
-              <span data-eq-preamp-val style="font-family:var(--font-mono);">+2 dB</span>
+              <span class="tabular" data-eq-preamp-val style="font-family:var(--font-mono);">+2 dB</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Native Platforms Interactive Switcher -->
+    <!-- Authentic Native App UI/UX Interactive Showcase + Real Apple Simulator Captures -->
     <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 data-i18n="home.platformsTitle">Three native clients, zero web wrappers</h2>
-            <p class="section-sub" data-i18n="home.platformsSub">Each OS gets its real native UI toolkit, hardware-friendly audio engine, media controls, and a tiny embedded JS engine for extensions.</p>
+            <p class="section-sub" data-i18n="home.platformsSub">Each OS uses its native UI toolkit, hardware audio pipeline, and embedded JS runtime — try the interactive app layout or inspect real Apple simulator captures.</p>
           </div>
           <div class="segmented" role="tablist" aria-label="Select native platform" data-i18n-aria="home.platformsAria" data-platform-tabs>
             <button type="button" role="tab" aria-selected="true" data-platform-tab="apple" data-i18n="platform.tab.apple">Apple (iOS / macOS)</button>
@@ -194,16 +249,73 @@
           </div>
         </div>
 
+        <div class="platform-toolbar">
+          <div class="segmented segmented--two" role="tablist" aria-label="Showcase mode" data-showcase-modes>
+            <button type="button" role="tab" aria-selected="true" data-showcase-mode="interactive" data-i18n="platform.mode.interactive">Interactive App</button>
+            <button type="button" role="tab" aria-selected="false" data-showcase-mode="captures" data-i18n="platform.mode.captures">Real Captures (Apple)</button>
+          </div>
+
+          <div class="appearance-lab" role="group" aria-label="Appearance Lab presets" data-appearance-lab>
+            <span class="appearance-lab-label" data-i18n="platform.lab.label">Theme Lab:</span>
+            <button type="button" class="theme-swatch-btn" data-app-preset="paper" aria-pressed="true">
+              <span class="swatch-dot" style="background:#FF8A7A"></span>
+              <span>Paper</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-app-preset="obsidian" aria-pressed="false">
+              <span class="swatch-dot" style="background:#8B5CF6"></span>
+              <span>Obsidian</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-app-preset="forest" aria-pressed="false">
+              <span class="swatch-dot" style="background:#10B981"></span>
+              <span>Forest</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-app-preset="blossom" aria-pressed="false">
+              <span class="swatch-dot" style="background:#F43F5E"></span>
+              <span>Blossom</span>
+            </button>
+            <span class="wcag-pill tabular" data-wcag-badge>WCAG AAA · 12.1:1</span>
+          </div>
+        </div>
+
         <div id="platform-switcher" class="platform-stage">
-          <div class="os-mockup">
-            <div class="os-mockup-bar">
-              <span data-os-title>Musico · Apple HIG</span>
-              <div class="os-mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <!-- Interactive Real-Layout App Mock-up -->
+          <div class="app-shell" data-os-theme="apple" data-app-shell>
+            <div class="app-chrome" data-app-chrome></div>
+            <div class="app-workspace" data-app-workspace>
+              <div class="app-sidebar" data-os-sidebar></div>
+              <div class="app-main-pane">
+                <div class="app-pane-head">
+                  <span class="app-pane-title" data-os-pane-title>Folders</span>
+                  <span class="app-pane-hint" data-i18n="platform.hint">Click track to play · Try Next / Remove</span>
+                </div>
+                <div class="app-track-list" data-os-rows></div>
+              </div>
+              <aside class="app-inspector" data-app-inspector></aside>
             </div>
-            <div class="os-mockup-body">
-              <div class="os-sidebar" data-os-sidebar></div>
-              <div class="os-rows" data-os-rows></div>
+            <div class="app-snackbar" data-app-snackbar hidden>
+              <span data-snackbar-msg>Removed from Queue</span>
+              <button type="button" data-snackbar-undo data-i18n="platform.undo">Undo</button>
             </div>
+            <div class="app-playerbar" data-app-playerbar></div>
+            <nav class="app-m3-navbar" data-app-m3-nav hidden aria-label="Android bottom navigation"></nav>
+          </div>
+
+          <!-- Real Apple Simulator Captures (iPadOS Desktop Split + iOS 26 Liquid Glass) -->
+          <div class="captures-gallery" data-captures-gallery hidden>
+            <button type="button" class="capture-frame" data-lightbox-trigger="desktop">
+              <img src="./assets/screens/apple-desktop-light.webp" data-screen-desktop alt="Musico Apple desktop split view with sidebar, CityPop folder, populated Queue inspector, and floating PlayerBar">
+              <span class="capture-caption">
+                <span data-i18n="captures.desktop">iPadOS / macOS Split + Inspector</span>
+                <span>2064×2752 ↗</span>
+              </span>
+            </button>
+            <button type="button" class="capture-frame" data-lightbox-trigger="ios">
+              <img src="./assets/screens/apple-ios-light.webp" data-screen-ios alt="Musico iOS native folder track list with floating MiniPlayer and bottom tab bar">
+              <span class="capture-caption">
+                <span data-i18n="captures.ios">iOS · MiniPlayer &amp; Tabs</span>
+                <span>iPhone 17 Pro ↗</span>
+              </span>
+            </button>
           </div>
 
           <div class="platform-specs">
@@ -213,7 +325,7 @@
       </div>
     </section>
 
-    <!-- Cozy Feature Showcase -->
+    <!-- Asymmetric Editorial Zine Bento Showcase -->
     <section class="section section--pastel-mint">
       <div class="container">
         <div class="section-head">
@@ -223,80 +335,144 @@
           </div>
         </div>
 
-        <div class="zine-grid">
-          <article class="zine-card zine-card--butter">
-            <div class="zine-icon" aria-hidden="true">📁</div>
-            <h3 data-i18n="feat.folders.t">Folder-First &amp; Safe Relocate</h3>
+        <div class="bento-grid">
+          <article class="bento-card bento-card--wide bento-card--butter">
+            <div class="bento-head">
+              <svg class="zine-svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              <h3 data-i18n="feat.folders.t">Folder-First &amp; Safe Relocate</h3>
+            </div>
             <p data-i18n="feat.folders.d">Mount or drag-and-drop folders without flattening your tree. Relocate reconnects moved drives while keeping stats, and deletions let you choose Remove from Library or Delete on disk.</p>
+            <div class="mini-demo" data-demo-folders>
+              <div class="mini-demo-row">
+                <span class="tree-row"><strong data-folder-path>~/Music/CityPop</strong></span>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="mini-pill-btn" data-folder-toggle aria-expanded="true" data-i18n="bento.folder.collapse">Toggle Tree</button>
+                  <button type="button" class="mini-pill-btn" data-folder-relocate data-i18n="bento.folder.relocate">Test Relocate</button>
+                </div>
+              </div>
+              <div class="tree-children" data-folder-children>
+                <span>├── Disc 1 · Variety (1984)/Plastic Love.flac</span>
+                <span>└── Disc 2 · Pocket Park/Stay With Me.flac</span>
+              </div>
+            </div>
           </article>
 
-          <article class="zine-card zine-card--sakura">
-            <div class="zine-icon" aria-hidden="true">☁️</div>
-            <h3 data-i18n="feat.cloud.t">Cloud Hangouts &amp; Offline Sync</h3>
-            <p data-i18n="feat.cloud.d">Mount YouTube, Bilibili, and Google Drive (zero-login public links or optional OAuth 2.0) inside Folders, Save to Local Folder, and incrementally Update from Cloud.</p>
-          </article>
-
-          <article class="zine-card zine-card--lavender">
-            <div class="zine-icon" aria-hidden="true">🎶</div>
-            <h3 data-i18n="feat.queues.t">Multiple Independent Queues</h3>
-            <p data-i18n="feat.queues.d">Spin up parallel queues for work, commute, or midnight lo-fi — each keeping its active track, timestamp, shuffle, and repeat mode, with deduplicated Play Next and Outlook-style swipe actions + Undo.</p>
-          </article>
-
-          <article class="zine-card zine-card--white">
-            <div class="zine-icon" aria-hidden="true">🎤</div>
-            <h3 data-i18n="feat.lyrics.t">Local-First &amp; Cloud Lyrics</h3>
+          <article class="bento-card bento-card--tall bento-card--lyrics">
+            <div class="bento-head">
+              <svg class="zine-svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+              </svg>
+              <h3 data-i18n="feat.lyrics.t">Local-First &amp; Translucent Lyrics</h3>
+            </div>
             <p data-i18n="feat.lyrics.d">Playback checks Imported, Sidecar, Same-Folder Fuzzy Match, and Embedded tags offline, with custom font size, alignment &amp; Sync to current line, plus on-demand Search Online.</p>
+            <div class="mini-demo" data-demo-lyrics>
+              <div class="mini-demo-row">
+                <span style="font-weight:700;" data-i18n="bento.lyrics.preview">Tap a line to seek</span>
+                <button type="button" class="mini-pill-btn" data-lyrics-align aria-pressed="false" data-i18n="bento.lyrics.center">Center Align</button>
+              </div>
+              <button type="button" class="blur-lyric-line" data-blur-line="0">00:12 · Midnight static fades out</button>
+              <button type="button" class="blur-lyric-line active" data-blur-line="1">00:48 · Imported .lrc matched locally</button>
+              <button type="button" class="blur-lyric-line" data-blur-line="2">01:24 · Album art glows behind lines ♪</button>
+            </div>
           </article>
 
-          <article class="zine-card zine-card--coral">
-            <div class="zine-icon" aria-hidden="true">🧩</div>
-            <h3 data-i18n="feat.ext.t">Sandboxed JS Extensions</h3>
+          <article class="bento-card bento-card--tall bento-card--lavender">
+            <div class="bento-head">
+              <svg class="zine-svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+                <circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>
+              </svg>
+              <h3 data-i18n="feat.queues.t">Multiple Independent Queues</h3>
+            </div>
+            <p data-i18n="feat.queues.d">Spin up parallel queues for work, commute, or midnight lo-fi — each keeping its active track, timestamp, shuffle, and repeat mode, with deduplicated Play Next and swipe Undo.</p>
+            <div class="mini-demo" data-demo-queues>
+              <div class="mini-demo-row">
+                <button type="button" class="mini-pill-btn" data-q-switch="work" aria-pressed="true">Queue #1 · Workday</button>
+                <button type="button" class="mini-pill-btn" data-q-switch="night" aria-pressed="false">Queue #2 · Midnight</button>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:0.75rem;" data-q-status>Playing: Plastic Love · 01:57 · Repeat All</div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--wide bento-card--sakura">
+            <div class="bento-head">
+              <svg class="zine-svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+              </svg>
+              <h3 data-i18n="feat.cloud.t">Cloud Hangouts &amp; Offline Sync</h3>
+            </div>
+            <p data-i18n="feat.cloud.d">Mount Google Drive (zero-login public links or optional OAuth 2.0) and JS extension sources right inside Folders, Save to Local Folder, and incrementally Update from Cloud.</p>
+          </article>
+
+          <article class="bento-card bento-card--coral">
+            <div class="bento-head">
+              <svg class="zine-svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802.48-.968.925a2.501 2.501 0 1 1-3.214 3.214c-.446.166-.996.498-.925.968a.979.979 0 0 1-.276.837l-1.61 1.611a2.404 2.404 0 0 1-1.705.706 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84-.504-1.02-.968a2.5 2.5 0 1 1-3.237-3.237c-.464-.18-1.042-.527-.968-1.02a1.027 1.027 0 0 0-.29-.877l-1.568-1.568A2.402 2.402 0 0 1 1 12c0-.617.236-1.234.706-1.704L3.317 8.685a.98.98 0 0 1 .837-.276c.47.07.802-.48.968-.925a2.501 2.501 0 1 1 3.214-3.214c.446-.166.996-.498.925-.968a.979.979 0 0 1 .276-.837l1.611-1.611a2.404 2.404 0 0 1 3.408 0l1.568 1.568c.23.23.556.338.878.29.493-.074.84.504 1.02.968a2.5 2.5 0 1 1 3.237 3.237c.464.18 1.042.527.968 1.02z"/>
+              </svg>
+              <h3 data-i18n="feat.ext.t">Sandboxed JS Extensions</h3>
+            </div>
             <p data-i18n="feat.ext.d">One CommonJS .musico.js or .musicoext runs in JavaScriptCore, QuickJS, and Jint with strict permissions.hosts allowlists, QR/Web Login capture, and cookies.txt import.</p>
           </article>
 
-          <article class="zine-card zine-card--white">
-            <div class="zine-icon" aria-hidden="true">🎨</div>
-            <h3 data-i18n="feat.craft.t">Custom Appearance, Mini-Player &amp; Stats</h3>
+          <article class="bento-card bento-card--white">
+            <div class="bento-head">
+              <svg class="zine-svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+              </svg>
+              <h3 data-i18n="feat.craft.t">Custom Appearance, Mini-Player &amp; Stats</h3>
+            </div>
             <p data-i18n="feat.craft.d">Style presets, custom backgrounds &amp; WCAG 2.1 contrast check, Command Palette, Floating Mini-Player, sleep timers, Top Artists/Albums stats, and inline tag editing.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Choose Your Path: Listeners vs Plugin Developers -->
+    <!-- Choose Your Path: Side A (Listeners) vs Side B (Developers) J-Cards -->
     <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 data-i18n="home.pathsTitle">Pick your side of the cassette</h2>
-            <p class="section-sub" data-i18n="home.pathsSub">Whether you just want to load your folders and plugins in two minutes or build a cross-platform extension from scratch.</p>
+            <p class="section-sub" data-i18n="home.pathsSub">Whether you just want to load your folders and extensions in two minutes or build a cross-platform source from scratch.</p>
           </div>
         </div>
 
         <div class="portal-grid">
-          <article class="portal-card" style="background: var(--butter);">
+          <article class="portal-card portal-card--side-a">
             <div>
-              <h2 data-i18n="home.guideCard.t">For Listeners: User UX Guide</h2>
-              <p style="margin-top:10px; color:var(--ink-muted);" data-i18n="home.guideCard.d">Follow a thorough step-by-step walkthrough of the entire app — local folders, deduplicated Play Next, swipe actions with Undo, Cloud Hangouts, and official plugins.</p>
+              <div class="jcard-spine">
+                <span data-i18n="home.sideA">SIDE A · LISTENERS</span>
+                <span>60 MIN · HI-RES</span>
+              </div>
+              <h2 style="margin-top:14px;" data-i18n="home.guideCard.t">For Listeners: User UX Guide</h2>
+              <p style="margin-top:10px; color:var(--ink-muted);" data-i18n="home.guideCard.d">Follow a thorough step-by-step walkthrough of the entire app — local folders, deduplicated Play Next, swipe actions with Undo, Cloud Hangouts, and importing JS extensions.</p>
             </div>
             <ul>
               <li data-i18n="home.guideCard.b1">Step-by-step walkthroughs for Folders, Relocate, Multi-Queues, Play Next &amp; swipe Undo</li>
               <li data-i18n="home.guideCard.b2">10-Band EQ, local-first &amp; online lyrics, Stats, Tag Editor &amp; Custom Appearance</li>
-              <li data-i18n="home.guideCard.b3">One-click Official Plugins pack, Google Drive OAuth 2.0, cookies.txt &amp; shortcuts</li>
+              <li data-i18n="home.guideCard.b3">Sandboxed JS extension imports, Google Drive OAuth 2.0, cookies.txt &amp; shortcuts</li>
             </ul>
             <div>
               <a class="btn-primary" href="./guide/" data-internal-link data-i18n="home.guideCard.cta">Open User Guide →</a>
             </div>
           </article>
 
-          <article class="portal-card" style="background: var(--lavender);">
+          <article class="portal-card portal-card--side-b">
             <div>
-              <h2 data-i18n="home.devCard.t">For Developers: Extension API v1</h2>
+              <div class="jcard-spine">
+                <span data-i18n="home.sideB">SIDE B · DEVELOPERS</span>
+                <span>COMMONJS · API V1</span>
+              </div>
+              <h2 style="margin-top:14px;" data-i18n="home.devCard.t">For Developers: Extension API v1</h2>
               <p style="margin-top:10px; color:var(--ink-muted);" data-i18n="home.devCard.d">Build a single CommonJS plugin powering cloud folders, opt-in search, online lyrics, QR login, or Web Login across Apple, Android, and Windows.</p>
             </div>
             <ul>
               <li data-i18n="home.devCard.b1">Interactive .musico.js Starter Generator with web_login &amp; qr_login support</li>
-              <li data-i18n="home.devCard.b2">All 8 hook contracts, manifest.json (including webLogin) &amp; ctx.* bridge</li>
+              <li data-i18n="home.devCard.b2">Hook contracts, manifest.json (including webLogin) &amp; ctx.* bridge</li>
               <li data-i18n="home.devCard.b3">Isolated ephemeral WebView login rules, QuickJS/Jint portability &amp; mock-runner CLI</li>
             </ul>
             <div>
@@ -307,12 +483,12 @@
       </div>
     </section>
 
-    <!-- Downloads Strip -->
+    <!-- OS-Aware Downloads Strip + Contextual First-Launch Liner Notes -->
     <section id="downloads" class="section section--pastel-lavender">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2><span data-i18n="home.dlTitle">Ready to listen? Grab your platform build</span> <span class="release-pill" data-release-tag>v1.3.4</span></h2>
+            <h2><span data-i18n="home.dlTitle">Ready to listen? Grab your platform build</span> <span class="release-pill tabular" data-release-tag>v1.3.4</span></h2>
             <p class="section-sub" data-i18n="home.dlSub">Direct downloads served via GitHub Releases with SHA256SUMS.txt verification and an in-app updater on desktop &amp; Android.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -322,58 +498,90 @@
         </div>
 
         <div class="download-grid">
-          <div class="dl-tile">
+          <div class="dl-tile" data-dl-os="win">
+            <span class="dl-rec-badge" data-i18n="dl.recBadge">Recommended for your OS</span>
             <h3 data-i18n="dl.os.win">Windows 10 / 11</h3>
             <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="dl.win">Self-contained .NET 8 installer or Portable .zip (portable.txt keeps state in .\Data\).</p>
             <div class="dl-actions">
-              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoWindows-1.3.4-win-x64-Setup.exe" data-dl-asset="-Setup.exe">
+              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoWindows-1.3.4-win-x64-Setup.exe" data-dl-asset="-Setup.exe" data-liner-os="win">
                 <span data-i18n="dl.btn.winSetup">Installer (.exe) ↓</span>
                 <span class="dl-size" data-dl-size>52.8 MB</span>
               </a>
-              <a class="dl-btn dl-btn--secondary" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoWindows-1.3.4-win-x64-portable.zip" data-dl-asset="-portable.zip">
+              <a class="dl-btn dl-btn--secondary" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoWindows-1.3.4-win-x64-portable.zip" data-dl-asset="-portable.zip" data-liner-os="win">
                 <span data-i18n="dl.btn.winPortable">Portable (.zip) ↓</span>
                 <span class="dl-size" data-dl-size>71.6 MB</span>
               </a>
             </div>
           </div>
-          <div class="dl-tile">
+
+          <div class="dl-tile" data-dl-os="and">
+            <span class="dl-rec-badge" data-i18n="dl.recBadge">Recommended for your OS</span>
             <h3 data-i18n="dl.os.and">Android 8.0+</h3>
             <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="dl.and">Persistently signed release.apk enables seamless in-app FileProvider updates.</p>
             <div class="dl-actions">
-              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoAndroid-1.3.4-release.apk" data-dl-asset="-release.apk">
+              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoAndroid-1.3.4-release.apk" data-dl-asset="-release.apk" data-liner-os="and">
                 <span data-i18n="dl.btn.andRelease">Release (.apk) ↓</span>
                 <span class="dl-size" data-dl-size>20.2 MB</span>
               </a>
-              <a class="dl-btn dl-btn--secondary" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoAndroid-1.3.4-debug.apk" data-dl-asset="-debug.apk">
+              <a class="dl-btn dl-btn--secondary" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoAndroid-1.3.4-debug.apk" data-dl-asset="-debug.apk" data-liner-os="and">
                 <span data-i18n="dl.btn.andDebug">Debug (.apk) ↓</span>
                 <span class="dl-size" data-dl-size>28.0 MB</span>
               </a>
             </div>
           </div>
-          <div class="dl-tile">
+
+          <div class="dl-tile" data-dl-os="mac">
+            <span class="dl-rec-badge" data-i18n="dl.recBadge">Recommended for your OS</span>
             <h3 data-i18n="dl.os.mac">macOS Catalyst</h3>
-            <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="dl.mac">Drag Musico.app into Applications (right-click then Open on first Gatekeeper launch).</p>
+            <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="dl.mac">Drag Musico.app into Applications. On Sequoia 15+, allow once in Privacy &amp; Security.</p>
             <div class="dl-actions">
-              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/Musico-1.3.4-macOS.dmg" data-dl-asset="-macOS.dmg">
+              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/Musico-1.3.4-macOS.dmg" data-dl-asset="-macOS.dmg" data-liner-os="mac">
                 <span data-i18n="dl.btn.macDmg">Disk Image (.dmg) ↓</span>
                 <span class="dl-size" data-dl-size>10.8 MB</span>
               </a>
             </div>
           </div>
-          <div class="dl-tile">
+
+          <div class="dl-tile" data-dl-os="ios">
+            <span class="dl-rec-badge" data-i18n="dl.recBadge">Recommended for your OS</span>
             <h3 data-i18n="dl.os.ios">iOS 17+ / iPadOS</h3>
             <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="dl.ios">Sideload or re-sign via AltStore, SideStore, Sideloadly, or Xcode.</p>
             <div class="dl-actions">
-              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/Musico-1.3.4-iOS-unsigned.ipa" data-dl-asset="-iOS-unsigned.ipa">
+              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/Musico-1.3.4-iOS-unsigned.ipa" data-dl-asset="-iOS-unsigned.ipa" data-liner-os="ios">
                 <span data-i18n="dl.btn.iosIpa">Unsigned (.ipa) ↓</span>
                 <span class="dl-size" data-dl-size>4.4 MB</span>
               </a>
             </div>
           </div>
         </div>
+
+        <aside class="liner-notes" data-liner-notes aria-live="polite">
+          <div class="liner-notes-head">
+            <strong data-liner-title>First-Launch Liner Notes</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="mini-pill-btn" data-liner-tab="mac" aria-pressed="false">macOS</button>
+              <button type="button" class="mini-pill-btn" data-liner-tab="win" aria-pressed="false">Windows</button>
+              <button type="button" class="mini-pill-btn" data-liner-tab="and" aria-pressed="false">Android</button>
+              <button type="button" class="mini-pill-btn" data-liner-tab="ios" aria-pressed="false">iOS</button>
+            </div>
+          </div>
+          <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-liner-body></p>
+          <div class="liner-cmd-row">
+            <code id="liner-verify-cmd">shasum -a 256 -c SHA256SUMS.txt</code>
+            <button type="button" class="btn-soft" data-copy-target="#liner-verify-cmd" data-i18n="dl.copyVerify">Copy Verify Command</button>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
+
+  <dialog id="screen-lightbox" class="zine-dialog" aria-label="Full-size app screenshot">
+    <div class="dialog-head">
+      <strong data-lightbox-title>Musico Native UI</strong>
+      <button type="button" class="btn-soft" data-lightbox-close data-i18n="common.close">Close</button>
+    </div>
+    <img class="lightbox-img" data-lightbox-img src="./assets/screens/apple-desktop-light.webp" alt="">
+  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -381,13 +589,12 @@
       <div class="footer-links">
         <a href="https://seanpnex.win/projects/musico" target="_blank" rel="noopener noreferrer" data-i18n="footer.case">Architecture Case Study ↗</a>
         <a href="https://github.com/SEANPNEX/Musico" target="_blank" rel="noopener noreferrer">SEANPNEX/Musico ↗</a>
-        <a href="https://github.com/SEANPNEX/musico_plugins" target="_blank" rel="noopener noreferrer">musico_plugins ↗</a>
       </div>
     </div>
   </footer>
 
   <div id="musico-toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/i18n/en.js?v=20261128b"></script>
-  <script src="./assets/app.js?v=20261128b"></script>
+  <script src="./assets/i18n/en.js?v=20261201a"></script>
+  <script src="./assets/app.js?v=20261201a"></script>
 </body>
 </html>
