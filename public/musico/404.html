@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-order="3">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <style>
+    @view-transition { navigation: auto; }
     html { background-color: #FFFDF7; color: #1F1B24; }
     html[data-theme="dark"] { background-color: #14111D; color: #FAF6EE; }
     html.is-booting, html.is-booting *, html.is-booting *::before, html.is-booting *::after { transition: none !important; }
@@ -18,18 +19,25 @@
         var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         root.dataset.theme = theme;
         root.style.colorScheme = theme;
+        var epoch = Number(sessionStorage.getItem('musico-bg-epoch') || '0');
+        if (!epoch) {
+          epoch = Date.now();
+          sessionStorage.setItem('musico-bg-epoch', String(epoch));
+        }
+        var elapsed = Math.max(0, (Date.now() - epoch) / 1000) % 86400;
+        root.style.setProperty('--bg-elapsed', elapsed.toFixed(3) + 's');
         var p = new URLSearchParams(location.search).get('lang');
         if (p === 'jp') p = 'ja';
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261201a:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261201b:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261201a';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261201b';
             document.head.appendChild(pre);
           }
         }
@@ -42,13 +50,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261201a">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261201b">
   <script>
     (function () {
       if (location.pathname.indexOf('/musico') === 0) {
         var l = document.createElement('link');
         l.rel = 'stylesheet';
-        l.href = '/musico/assets/styles.css?v=20261201a';
+        l.href = '/musico/assets/styles.css?v=20261201b';
         document.head.appendChild(l);
       }
     })();
@@ -124,15 +132,15 @@
       document.getElementById('err-guide').href = base + 'guide/';
       document.getElementById('err-dev').href = base + 'developers/';
       var en = document.createElement('script');
-      en.src = base + 'assets/i18n/en.js?v=20261201a';
+      en.src = base + 'assets/i18n/en.js?v=20261201b';
       en.onload = function () {
         var s = document.createElement('script');
-        s.src = base + 'assets/app.js?v=20261201a';
+        s.src = base + 'assets/app.js?v=20261201b';
         document.body.appendChild(s);
       };
       en.onerror = function () {
         var s = document.createElement('script');
-        s.src = base + 'assets/app.js?v=20261201a';
+        s.src = base + 'assets/app.js?v=20261201b';
         document.body.appendChild(s);
       };
       document.body.appendChild(en);
