@@ -31,19 +31,20 @@
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261201b:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261202a:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261201b';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261202a';
             document.head.appendChild(pre);
           }
         }
       } catch (e) {}
     })();
   </script>
+  <script src="./assets/latest-release.js"></script>
   <script type="speculationrules">
     {
       "prerender": [
@@ -69,7 +70,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="./assets/styles.css?v=20261201b">
+  <link rel="stylesheet" href="./assets/styles.css?v=20261202a">
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -180,7 +181,7 @@
           <a class="btn-primary hero-cta-btn" href="#downloads">
             <span data-i18n="home.ctaLabel">Grab Latest Release</span>
             <span class="kaomoji-nowrap">(｡・ω・｡)ﾉ♡</span>
-            <span class="release-pill tabular" data-release-tag>v1.3.4</span>
+            <span class="release-pill tabular" data-release-tag>Latest</span><script>(function(){var r=window.__MUSICO_LATEST_RELEASE__;if(r&&r.tag_name){document.currentScript.previousElementSibling.textContent=r.tag_name;}})();</script>
           </a>
           <p class="hero-tribute" data-i18n-html="home.tribute">
             Inspired by <a href="https://krosbits.in/musicolet/" target="_blank" rel="noopener noreferrer">Musicolet</a> &amp; warm tribute to <a href="https://github.com/YRRLYB/Aria" target="_blank" rel="noopener noreferrer">YRRLYB/Aria</a> ♪(´▽｀)
@@ -608,7 +609,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2><span data-i18n="home.dlTitle">Ready to listen? Grab your platform build</span> <span class="release-pill tabular" data-release-tag>v1.3.4</span></h2>
+            <h2><span data-i18n="home.dlTitle">Ready to listen? Grab your platform build</span> <span class="release-pill tabular" data-release-tag>Latest</span><script>(function(){var r=window.__MUSICO_LATEST_RELEASE__;if(r&&r.tag_name){document.currentScript.previousElementSibling.textContent=r.tag_name;}})();</script></h2>
             <p class="section-sub" data-i18n="home.dlSub">Direct downloads served via GitHub Releases with an in-app updater on desktop &amp; Android.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -622,13 +623,13 @@
             <h3 data-i18n="dl.os.win">Windows 10 / 11</h3>
             <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="dl.win">Self-contained .NET 8 installer or Portable .zip (portable.txt keeps state in .\Data\).</p>
             <div class="dl-actions">
-              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoWindows-1.3.4-win-x64-Setup.exe" data-dl-asset="-Setup.exe" data-liner-os="win">
+              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/latest" data-dl-asset="-Setup.exe" data-liner-os="win">
                 <span data-i18n="dl.btn.winSetup">Installer (.exe) ↓</span>
-                <span class="dl-size" data-dl-size>52.8 MB</span>
+                <span class="dl-size" data-dl-size></span>
               </a>
-              <a class="dl-btn dl-btn--secondary" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoWindows-1.3.4-win-x64-portable.zip" data-dl-asset="-portable.zip" data-liner-os="win">
+              <a class="dl-btn dl-btn--secondary" href="https://github.com/SEANPNEX/Musico/releases/latest" data-dl-asset="-portable.zip" data-liner-os="win">
                 <span data-i18n="dl.btn.winPortable">Portable (.zip) ↓</span>
-                <span class="dl-size" data-dl-size>71.6 MB</span>
+                <span class="dl-size" data-dl-size></span>
               </a>
             </div>
           </div>
@@ -638,13 +639,13 @@
             <h3 data-i18n="dl.os.and">Android 8.0+</h3>
             <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="dl.and">Persistently signed release.apk enables seamless in-app FileProvider updates.</p>
             <div class="dl-actions">
-              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoAndroid-1.3.4-release.apk" data-dl-asset="-release.apk" data-liner-os="and">
+              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/latest" data-dl-asset="-release.apk" data-liner-os="and">
                 <span data-i18n="dl.btn.andRelease">Release (.apk) ↓</span>
-                <span class="dl-size" data-dl-size>20.2 MB</span>
+                <span class="dl-size" data-dl-size></span>
               </a>
-              <a class="dl-btn dl-btn--secondary" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/MusicoAndroid-1.3.4-debug.apk" data-dl-asset="-debug.apk" data-liner-os="and">
+              <a class="dl-btn dl-btn--secondary" href="https://github.com/SEANPNEX/Musico/releases/latest" data-dl-asset="-debug.apk" data-liner-os="and">
                 <span data-i18n="dl.btn.andDebug">Debug (.apk) ↓</span>
-                <span class="dl-size" data-dl-size>28.0 MB</span>
+                <span class="dl-size" data-dl-size></span>
               </a>
             </div>
           </div>
@@ -654,9 +655,9 @@
             <h3 data-i18n="dl.os.mac">macOS Catalyst</h3>
             <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="dl.mac">Drag Musico.app into Applications. On Sequoia 15+, allow once in Privacy &amp; Security.</p>
             <div class="dl-actions">
-              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/Musico-1.3.4-macOS.dmg" data-dl-asset="-macOS.dmg" data-liner-os="mac">
+              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/latest" data-dl-asset="-macOS.dmg" data-liner-os="mac">
                 <span data-i18n="dl.btn.macDmg">Disk Image (.dmg) ↓</span>
-                <span class="dl-size" data-dl-size>10.8 MB</span>
+                <span class="dl-size" data-dl-size></span>
               </a>
             </div>
           </div>
@@ -666,9 +667,9 @@
             <h3 data-i18n="dl.os.ios">iOS 17+ / iPadOS</h3>
             <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="dl.ios">Sideload or re-sign via AltStore, SideStore, Sideloadly, or Xcode.</p>
             <div class="dl-actions">
-              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/download/v1.3.4/Musico-1.3.4-iOS-unsigned.ipa" data-dl-asset="-iOS-unsigned.ipa" data-liner-os="ios">
+              <a class="dl-btn" href="https://github.com/SEANPNEX/Musico/releases/latest" data-dl-asset="-iOS-unsigned.ipa" data-liner-os="ios">
                 <span data-i18n="dl.btn.iosIpa">Unsigned (.ipa) ↓</span>
-                <span class="dl-size" data-dl-size>4.4 MB</span>
+                <span class="dl-size" data-dl-size></span>
               </a>
             </div>
           </div>
@@ -718,7 +719,7 @@
   </footer>
 
   <div id="musico-toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/i18n/en.js?v=20261201b"></script>
-  <script src="./assets/app.js?v=20261201b"></script>
+  <script src="./assets/i18n/en.js?v=20261202a"></script>
+  <script src="./assets/app.js?v=20261202a"></script>
 </body>
 </html>
