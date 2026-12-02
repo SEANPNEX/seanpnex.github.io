@@ -2,7 +2,7 @@
   'use strict';
 
   var BASE = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
-  var ASSET_V = '20261201b';
+  var ASSET_V = '20261202a';
   var KAOMOJI_POOL = [
     '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
     '♪(´▽｀)',
@@ -2261,16 +2261,28 @@
       });
     }
 
-    var CACHE_KEY = 'musico-latest-release-v1';
+    var CACHE_KEY = 'musico-latest-release-v2';
+    var synced = window.__MUSICO_LATEST_RELEASE__;
+    if (synced && synced.tag_name) {
+      applyRelease(synced);
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: synced }));
+      } catch (e) {}
+      return;
+    }
+
+    var shouldFetch = true;
     try {
-      var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && cached.ts && Date.now() - cached.ts < 15 * 60 * 1000 && cached.data) {
+      var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && cached.data && cached.data.tag_name) {
         applyRelease(cached.data);
-        return;
+        if (cached.ts && Date.now() - cached.ts < 15 * 60 * 1000) {
+          shouldFetch = false;
+        }
       }
     } catch (e) {}
 
-    if (typeof fetch !== 'function') return;
+    if (!shouldFetch || typeof fetch !== 'function') return;
     fetch('https://api.github.com/repos/SEANPNEX/Musico/releases/latest', {
       headers: { Accept: 'application/vnd.github+json' }
     })
@@ -2279,7 +2291,7 @@
         if (!data || !data.tag_name) return;
         applyRelease(data);
         try {
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
         } catch (e) {}
       })
       .catch(function () {});

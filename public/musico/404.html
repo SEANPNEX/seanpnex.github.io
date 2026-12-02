@@ -31,13 +31,13 @@
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261201b:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261202a:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261201b';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261202a';
             document.head.appendChild(pre);
           }
         }
@@ -50,13 +50,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261201b">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261202a">
   <script>
     (function () {
       if (location.pathname.indexOf('/musico') === 0) {
         var l = document.createElement('link');
         l.rel = 'stylesheet';
-        l.href = '/musico/assets/styles.css?v=20261201b';
+        l.href = '/musico/assets/styles.css?v=20261202a';
         document.head.appendChild(l);
       }
     })();
@@ -132,15 +132,15 @@
       document.getElementById('err-guide').href = base + 'guide/';
       document.getElementById('err-dev').href = base + 'developers/';
       var en = document.createElement('script');
-      en.src = base + 'assets/i18n/en.js?v=20261201b';
+      en.src = base + 'assets/i18n/en.js?v=20261202a';
       en.onload = function () {
         var s = document.createElement('script');
-        s.src = base + 'assets/app.js?v=20261201b';
+        s.src = base + 'assets/app.js?v=20261202a';
         document.body.appendChild(s);
       };
       en.onerror = function () {
         var s = document.createElement('script');
-        s.src = base + 'assets/app.js?v=20261201b';
+        s.src = base + 'assets/app.js?v=20261202a';
         document.body.appendChild(s);
       };
       document.body.appendChild(en);

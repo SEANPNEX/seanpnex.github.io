@@ -31,13 +31,13 @@
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261201b:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261202a:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261201b';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261202a';
             document.head.appendChild(pre);
           }
         }
@@ -65,7 +65,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/styles.css?v=20261201b">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261202a">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -495,7 +495,7 @@ node docs/extensions/tools/mock-runner.mjs path/to/ext.musico.js resolve-stream 
   </footer>
 
   <div id="musico-toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/i18n/en.js?v=20261201b"></script>
-  <script src="../assets/app.js?v=20261201b"></script>
+  <script src="../assets/i18n/en.js?v=20261202a"></script>
+  <script src="../assets/app.js?v=20261202a"></script>
 </body>
 </html>

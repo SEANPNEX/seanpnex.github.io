@@ -2449,6 +2449,7 @@ dialog.zine-dialog::backdrop {
   opacity: 0.85;
   white-space: nowrap;
 }
+.dl-size:empty { display: none; }
 .release-pill {
   display: inline-flex;
   align-items: center;
