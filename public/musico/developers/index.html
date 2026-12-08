@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light dark">
   <style>
     @view-transition { navigation: auto; }
-    html { background-color: #FFFDF7; color: #1F1B24; }
-    html[data-theme="dark"] { background-color: #14111D; color: #FAF6EE; }
+    html { background-color: #F5F4F1; color: #111216; }
+    html[data-theme="dark"] { background-color: #0B0C0F; color: #F5F4F1; }
     html.is-booting, html.is-booting *, html.is-booting *::before, html.is-booting *::after { transition: none !important; }
   </style>
   <script>
@@ -19,27 +19,22 @@
         var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         root.dataset.theme = theme;
         root.style.colorScheme = theme;
-        var epoch = Number(sessionStorage.getItem('musico-bg-epoch') || '0');
-        if (!epoch) {
-          epoch = Date.now();
-          sessionStorage.setItem('musico-bg-epoch', String(epoch));
-        }
-        var elapsed = Math.max(0, (Date.now() - epoch) / 1000) % 86400;
-        root.style.setProperty('--bg-elapsed', elapsed.toFixed(3) + 's');
         var p = new URLSearchParams(location.search).get('lang');
         if (p === 'jp') p = 'ja';
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
-          root.lang = lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261202a:' + lang);
+          root.lang = lang === 'zh' ? 'zh-Hans' : lang;
+          var cached = sessionStorage.getItem('musico-i18n:20261208a:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261202a';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261208a';
             document.head.appendChild(pre);
           }
+        } else {
+          root.lang = 'en';
         }
       } catch (e) {}
     })();
@@ -54,45 +49,47 @@
       ]
     }
   </script>
-  <title>Plugin Developer Docs (API v1) · ♪ Musico ♪</title>
+  <title>Developer Docs (API v1) — Musico</title>
   <meta name="i18n-title" content="page.title.dev">
-  <meta name="description" content="Musico JavaScript Extension Developer Guide (API v1): starter generator, manifest.json reference, hook contracts, ctx bridge, UX & portability guidelines, and mock-runner CLI.">
+  <meta name="description" content="Musico JavaScript Extension Developer Guide (API v1): starter generator, manifest.json reference, hook contracts, ctx bridge, security guardrails, error codes, and mock-runner CLI.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Musico Extension Developer Guide (API v1)">
+  <meta property="og:title" content="Developer Docs (API v1) — Musico">
   <meta property="og:image" content="https://musico.seanpnex.win/assets/og-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/styles.css?v=20261202a">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261208a">
 </head>
-<body>
+<body class="page-developers">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
 
   <header class="site-header site-header--solid">
     <div class="container nav-inner">
       <a class="brand" href="../" data-internal-link>
-        <span class="brand-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l10-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="16" cy="16" r="3"/>
           </svg>
         </span>
         <span>Musico</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="../" data-internal-link data-i18n="nav.home">Overview</a>
+      <nav class="nav-links" aria-label="Primary" data-i18n-aria="nav.primaryAria">
+        <a href="../" data-internal-link data-i18n="nav.home">Home</a>
         <a href="../guide/" data-internal-link data-i18n="nav.guide">User Guide</a>
-        <a href="./" aria-current="page" data-internal-link data-i18n="nav.devs">Developer Docs</a>
+        <a href="./" aria-current="page" data-internal-link data-i18n="nav.devs">Developers</a>
       </nav>
 
       <div class="nav-actions">
         <div class="lang-menu-wrap">
           <button id="lang-btn" class="ctrl-pill lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" data-i18n-aria="nav.lang">
             <span id="lang-label">EN</span>
-            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2.5 4.5 6 8l3.5-3.5"/>
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
             </svg>
           </button>
           <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Language" data-i18n-aria="nav.lang" hidden>
@@ -103,19 +100,19 @@
           </div>
         </div>
 
-        <button id="theme-toggle" class="ctrl-pill" type="button" aria-pressed="false" aria-label="Toggle night shift" data-i18n-aria="nav.nightAria">
+        <button id="theme-toggle" class="ctrl-pill" type="button" aria-pressed="false" aria-label="Switch appearance" data-i18n-aria="nav.themeAria">
           <span class="theme-icon theme-icon--moon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
           </span>
           <span class="theme-icon theme-icon--sun" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
           </span>
-          <span class="hide-xs" data-i18n="nav.night">Night Shift</span>
+          <span class="hide-xs" data-i18n="nav.theme">Theme</span>
         </button>
 
         <a class="ctrl-pill hide-xs" href="https://github.com/SEANPNEX/Musico/tree/main/docs/extensions" target="_blank" rel="noopener noreferrer">
@@ -132,93 +129,102 @@
     </div>
   </header>
 
-  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
-    <a href="../" data-internal-link><span data-i18n="nav.home">Overview</span> <span>♪</span></a>
-    <a href="../guide/" data-internal-link><span data-i18n="nav.guide">User Guide</span> <span>→</span></a>
-    <a href="./" data-internal-link><span data-i18n="nav.devs">Developer Docs</span> <span>→</span></a>
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Mobile navigation" data-i18n-aria="nav.mobileAria">
+    <a href="../" data-internal-link><span data-i18n="nav.home">Home</span><span aria-hidden="true">→</span></a>
+    <a href="../guide/" data-internal-link><span data-i18n="nav.guide">User Guide</span><span aria-hidden="true">→</span></a>
+    <a href="./" data-internal-link><span data-i18n="nav.devs">Developers</span><span aria-hidden="true">→</span></a>
     <a href="https://github.com/SEANPNEX/Musico/tree/main/docs/extensions" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.templates">Templates ↗</span></a>
   </div>
 
-  <div class="container docs-shell">
-    <aside class="docs-sidebar" aria-label="Developer Docs navigation">
-      <div class="sidebar-tools">
-        <span class="tape-counter" title="Tape scroll counter"><span data-tape-counter>0000</span></span>
-        <button type="button" class="quick-jump-btn" data-palette-open>
-          <span data-i18n="docs.searchBtn">Jump…</span>
-          <kbd>⌘K</kbd>
-        </button>
-      </div>
+  <div class="docs-layout">
+    <div class="docs-sidebar-shell">
+      <aside id="docs-sidebar" class="docs-sidebar" aria-label="Developer Docs navigation" data-i18n-aria="dev.sidebarAria">
+        <div class="sidebar-tools">
+          <button type="button" class="quick-jump-btn" data-palette-open>
+            <span data-i18n="docs.searchBtn">Jump…</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button type="button" class="sidebar-toggle-btn" data-sidebar-toggle aria-expanded="true" aria-label="Toggle sidebar" data-i18n-aria="docs.toggleSidebar">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M9 4v16"/>
+            </svg>
+          </button>
+        </div>
 
-      <div class="sidebar-group">
-        <div class="sidebar-title" data-i18n="dev.sb.start">Build &amp; Package</div>
-        <ul class="sidebar-nav">
-          <li><a href="#overview" class="active" data-i18n="dev.sb.overview">Architecture &amp; Workflows</a></li>
-          <li><a href="#generator" data-i18n="dev.sb.generator">Starter Generator (.musico.js)</a></li>
-          <li><a href="#packaging" data-i18n="dev.sb.packaging">Packaging &amp; Auto-Update</a></li>
-        </ul>
-      </div>
-      <div class="sidebar-group">
-        <div class="sidebar-title" data-i18n="dev.sb.api">API v1 Specification</div>
-        <ul class="sidebar-nav">
-          <li><a href="#manifest" data-i18n="dev.sb.manifest">manifest.json Reference</a></li>
-          <li><a href="#hooks" data-i18n="dev.sb.hooks">8 Hook Contracts &amp; Schemas</a></li>
-          <li><a href="#ctx" data-i18n="dev.sb.ctx">ctx Bridge &amp; Security</a></li>
-          <li><a href="#errors" data-i18n="dev.sb.errors">Standard Error Codes</a></li>
-        </ul>
-      </div>
-      <div class="sidebar-group">
-        <div class="sidebar-title" data-i18n="dev.sb.craft">Craft &amp; Tooling</div>
-        <ul class="sidebar-nav">
-          <li><a href="#ux-rules" data-i18n="dev.sb.ux">UX &amp; Engineering Guidance</a></li>
-          <li><a href="#testing" data-i18n="dev.sb.testing">mock-runner &amp; CI Testing</a></li>
-        </ul>
-      </div>
-    </aside>
+        <div class="sidebar-tree-wrap">
+          <span class="rail-pill" aria-hidden="true"></span>
+
+          <div class="sidebar-group">
+            <div class="sidebar-title" data-i18n="dev.sb.start">Build &amp; Package</div>
+            <ul class="sidebar-nav">
+              <li><a href="#overview" class="active" aria-current="location" data-i18n="dev.sb.overview">Architecture &amp; Workflows</a></li>
+              <li><a href="#generator" data-i18n="dev.sb.generator">Starter Generator</a></li>
+              <li><a href="#packaging" data-i18n="dev.sb.packaging">Packaging &amp; Auto-Update</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-group">
+            <div class="sidebar-title" data-i18n="dev.sb.api">API v1 Specification</div>
+            <ul class="sidebar-nav">
+              <li><a href="#manifest" data-i18n="dev.sb.manifest">manifest.json Reference</a></li>
+              <li><a href="#hooks" data-i18n="dev.sb.hooks">Hook Contracts &amp; Schemas</a></li>
+              <li><a href="#ctx" data-i18n="dev.sb.ctx">Host Bridge (ctx)</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-group">
+            <div class="sidebar-title" data-i18n="dev.sb.craft">Safety &amp; Verification</div>
+            <ul class="sidebar-nav">
+              <li>
+                <a href="#security" data-i18n="dev.sb.security">Security &amp; Error Codes</a>
+                <ul>
+                  <li><a href="#errors" data-i18n="dev.sb.errors">Standard Error Codes</a></li>
+                  <li><a href="#ux-rules" data-i18n="dev.sb.ux">Engineering Guidelines</a></li>
+                </ul>
+              </li>
+              <li><a href="#testing" data-i18n="dev.sb.testing">mock-runner &amp; CI Testing</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
 
     <main id="main" class="docs-main">
-      <details class="docs-mobile-toc">
-        <summary>
-          <span data-i18n="docs.onThisPage">On this page</span>
-          <span class="tape-counter" style="font-size:0.72rem;" data-tape-counter>0000</span>
-        </summary>
-        <div class="docs-mobile-toc-body">
-          <a href="#overview" data-i18n="dev.sb.overview">Architecture &amp; Workflows</a>
-          <a href="#generator" data-i18n="dev.sb.generator">Starter Generator (.musico.js)</a>
-          <a href="#packaging" data-i18n="dev.sb.packaging">Packaging &amp; Auto-Update</a>
-          <a href="#manifest" data-i18n="dev.sb.manifest">manifest.json Reference</a>
-          <a href="#hooks" data-i18n="dev.sb.hooks">8 Hook Contracts &amp; Schemas</a>
-          <a href="#ctx" data-i18n="dev.sb.ctx">ctx Bridge &amp; Security</a>
-          <a href="#errors" data-i18n="dev.sb.errors">Standard Error Codes</a>
-          <a href="#ux-rules" data-i18n="dev.sb.ux">UX &amp; Engineering Guidance</a>
-          <a href="#testing" data-i18n="dev.sb.testing">mock-runner &amp; CI Testing</a>
-        </div>
-      </details>
-
-      <header class="docs-header-card docs-header-card--dev">
-        <div>
-          <h1 data-i18n="dev.hero.t">Musico JS Extension Developer Guide (API v1)</h1>
-          <p data-i18n="dev.hero.d">Write one CommonJS script and run it natively on Apple (JavaScriptCore), Android (QuickJS), and Windows (Jint) with zero WebViews (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</p>
-        </div>
-        <button type="button" class="mascot-wrap" data-mascot="happy" title="Click Mimi!" aria-label="Click Mimi for kaomoji!" data-i18n-title-attr="mimi.tip" data-i18n-aria="mimi.tip">
-          <span class="mascot-bubble">(*^▽^*)</span>
+      <div class="docs-toolbar">
+        <button type="button" class="docs-expand-btn" data-sidebar-toggle aria-expanded="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M9 4v16"/>
+          </svg>
+          <span data-i18n="docs.contents">Contents</span>
         </button>
+        <button type="button" class="hairline-btn" data-palette-open>
+          <span data-i18n="docs.quickJump">Quick Jump</span>
+          <kbd class="kbd-key">⌘K</kbd>
+        </button>
+      </div>
+
+      <header class="docs-header">
+        <h1 data-i18n="dev.hero.t">Musico JavaScript Extension Developer Guide</h1>
+        <p data-i18n="dev.hero.d">Write one CommonJS module and run it natively on Apple (JavaScriptCore), Android (QuickJS), and Windows (Jint) with zero WebViews in the player UI.</p>
       </header>
 
-      <!-- 1. Overview -->
+      <!-- 1. Architecture & Workflows -->
       <section id="overview" class="doc-section">
-        <h2 data-i18n="dev.overview.t">One Extension Model, Three Native Workflows</h2>
-        <p data-i18n-html="dev.overview.p">Every Musico extension exports a <code>manifest</code> plus async/sync CommonJS hooks on <code>module.exports</code>. Depending on the capabilities you declare, your plugin plugs directly into one or more native workflows:</p>
+        <h2 data-i18n="dev.overview.t">Architecture &amp; Workflows</h2>
+        <p data-i18n-html="dev.overview.p">Every Musico extension exports a <code>manifest</code> plus async or sync CommonJS hooks on <code>module.exports</code>. Depending on its declared <code>capabilities</code>, one module integrates directly into three native workflows:</p>
         <ol>
-          <li data-i18n-html="dev.overview.li1"><strong>Custom Cloud Sources (<code>"playlist"</code>, <code>"tree"</code>, <code>"stream"</code>):</strong> Joins the same <code>CloudSourceProvider</code> pipeline as Google Drive, automatically getting <strong>Save to Local Folder</strong>, <strong>Update from Cloud</strong>, Playlists, and custom <code>badgeLabel</code> pills.</li>
-          <li data-i18n-html="dev.overview.li2"><strong>Extension-Only Cloud Search (<code>"search"</code>):</strong> Unlocks the opt-in Search Source Switcher in <strong>Songs</strong> (hidden when no search extensions are enabled), ephemeral playback excluded from Library &amp; Stats, and playlist/album preview sheets.</li>
-          <li data-i18n-html="dev.overview.li3"><strong>Custom Cloud Lyrics (<code>"lyrics"</code>):</strong> Appears inside <strong>Lyrics → Search Online…</strong> alongside built-in LRCLIB, never running automatically during playback.</li>
+          <li data-i18n-html="dev.overview.li1"><strong>Cloud Sources (<code>"playlist"</code>, <code>"tree"</code>, <code>"stream"</code>):</strong> Uses the same <code>CloudSourceProvider</code> pipeline as Google Drive, gaining <strong>Save to Local Folder</strong>, <strong>Update from Cloud</strong>, Playlists, and custom <code>badgeLabel</code> pills automatically.</li>
+          <li data-i18n-html="dev.overview.li2"><strong>Opt-In Cloud Search (<code>"search"</code>):</strong> Enables the Search Source Switcher in <strong>Songs</strong> (hidden when no search extensions are active), ephemeral playback excluded from Library and Stats, and playlist/album preview sheets.</li>
+          <li data-i18n-html="dev.overview.li3"><strong>On-Demand Lyrics (<code>"lyrics"</code>):</strong> Appears inside <strong>Lyrics → Search Online…</strong> alongside built-in LRCLIB and never executes automatically during playback.</li>
         </ol>
       </section>
 
-      <!-- 2. Interactive Starter Generator (Flattened Integrated Drawers — Zero Nested Cards) -->
+      <!-- 2. Interactive Starter Generator -->
       <section id="generator" class="doc-section">
         <h2 data-i18n="dev.gen.t">Interactive .musico.js Starter Generator</h2>
-        <p data-i18n="dev.gen.p">Toggle the capabilities your source needs and immediately copy or download a working API v1 CommonJS starter script plus its CLI test command.</p>
+        <p data-i18n="dev.gen.p">Select the capabilities your source needs and immediately copy or download an API v1 CommonJS starter module along with its local CLI test command.</p>
 
         <div id="starter-generator" class="gen-box">
           <div class="gen-controls">
@@ -229,11 +235,11 @@
               </div>
               <div class="gen-field">
                 <label for="gen-name" data-i18n="dev.gen.nameLabel">Display Name</label>
-                <input id="gen-name" type="text" value="My Cozy Source">
+                <input id="gen-name" type="text" value="My Music Source">
               </div>
               <div class="gen-field">
                 <label for="gen-badge" data-i18n="dev.gen.badgeLabel">Badge Label (max 16 chars)</label>
-                <input id="gen-badge" type="text" maxlength="16" value="CozyExt">
+                <input id="gen-badge" type="text" maxlength="16" value="MusicExt">
               </div>
               <div class="gen-field">
                 <label for="gen-hosts" data-i18n="dev.gen.hostsLabel">permissions.hosts (comma-separated)</label>
@@ -242,8 +248,8 @@
             </div>
 
             <div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-                <span style="font-size:var(--text-sm);font-weight:700;" data-i18n="dev.gen.capsTitle">Capabilities</span>
+              <div class="gen-caps-head">
+                <span class="gen-caps-title" data-i18n="dev.gen.capsTitle">Capabilities</span>
                 <button id="gen-reset" type="button" class="mini-pill-btn" data-i18n="dev.gen.reset">Reset Defaults</button>
               </div>
               <div class="cap-checks">
@@ -264,8 +270,8 @@
 
           <div class="gen-drawer">
             <div class="code-head">
-              <span><span class="code-dots"><i></i><i></i><i></i></span><span data-i18n="dev.gen.codeTitle">Generated CommonJS Starter</span></span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span data-i18n="dev.gen.codeTitle">Generated CommonJS Starter</span>
+              <div class="code-head-actions">
                 <button type="button" class="copy-btn" data-copy-target="#gen-code" data-i18n="dev.gen.copyJs">Copy .musico.js</button>
                 <button id="gen-download" type="button" class="copy-btn" data-i18n="dev.gen.download">Download File</button>
               </div>
@@ -275,7 +281,7 @@
 
           <div class="gen-drawer">
             <div class="code-head">
-              <span><span class="code-dots"><i></i><i></i><i></i></span><span data-i18n="dev.gen.cmdTitle">Local CLI Test Command</span></span>
+              <span data-i18n="dev.gen.cmdTitle">Local CLI Test Command</span>
               <button type="button" class="copy-btn" data-copy-target="#gen-cmd" data-i18n="dev.gen.copyCmd">Copy Command</button>
             </div>
             <pre><code id="gen-cmd"></code></pre>
@@ -283,7 +289,7 @@
         </div>
       </section>
 
-      <!-- 3. Packaging -->
+      <!-- 3. Packaging & Auto-Update -->
       <section id="packaging" class="doc-section">
         <h2 data-i18n="dev.pack.t">Packaging Formats &amp; Auto-Update</h2>
         <div class="table-wrap">
@@ -314,7 +320,7 @@
             </tbody>
           </table>
         </div>
-        <p data-i18n-html="dev.pack.p">Inside Musico, packages extract to <code>&lt;AppData&gt;/Extensions/&lt;id&gt;/</code> (or <code>.\Data\Extensions\&lt;id&gt;\</code> in Windows Portable mode). ZIP importers enforce path traversal rejection (no <code>../</code> or absolute paths), max <strong>256 entries</strong>, and max <strong>16 MB</strong> uncompressed size.</p>
+        <p data-i18n-html="dev.pack.p">Inside Musico, packages extract to <code>&lt;AppData&gt;/Extensions/&lt;id&gt;/</code> (or <code>.\Data\Extensions\&lt;id&gt;\</code> in Windows Portable mode). ZIP importers reject path traversal (no <code>../</code> or absolute paths) and cap archives at <strong>256 entries</strong> and <strong>16 MB</strong> uncompressed.</p>
       </section>
 
       <!-- 4. manifest.json Reference -->
@@ -336,14 +342,14 @@
               <tr><td><code>name</code></td><td><code>string</code></td><td data-i18n="dev.man.req.yes">Yes</td><td data-i18n="dev.man.r3.note">Display name in Extension Manager, Cloud Folder picker, and Search/Lyrics switchers.</td></tr>
               <tr><td><code>version</code></td><td><code>string</code></td><td data-i18n="dev.man.req.yes">Yes</td><td data-i18n-html="dev.man.r4.note">SemVer (<code>MAJOR.MINOR.PATCH</code>).</td></tr>
               <tr><td><code>author</code> / <code>description</code></td><td><code>string</code></td><td data-i18n="dev.man.req.no">No</td><td data-i18n="dev.man.r5.note">Shown in Extension Manager detail sheet.</td></tr>
-              <tr><td><code>badgeLabel</code></td><td><code>string</code></td><td data-i18n="dev.man.req.no">No</td><td data-i18n-html="dev.man.r6.note">Short pill badge in Folders, Search chips &amp; Lyrics (defaults to <code>name</code>, max 16 chars).</td></tr>
+              <tr><td><code>badgeLabel</code></td><td><code>string</code></td><td data-i18n="dev.man.req.no">No</td><td data-i18n-html="dev.man.r6.note">Short pill badge in Folders, Search chips, and Lyrics (defaults to <code>name</code>, max 16 chars).</td></tr>
               <tr><td><code>entry</code></td><td><code>string</code></td><td data-i18n="dev.man.req.no">No</td><td data-i18n-html="dev.man.r7.note">Relative script path inside <code>.musicoext</code> (defaults to <code>"index.js"</code>).</td></tr>
               <tr><td><code>updateUrl</code></td><td><code>string</code></td><td data-i18n="dev.man.req.no">No</td><td data-i18n-html="dev.man.r8.note">HTTPS URL to a <code>.musicoext</code> package for automatic and manual updates (falls back to import URL).</td></tr>
               <tr><td><code>capabilities</code></td><td><code>string[]</code></td><td data-i18n="dev.man.req.yes">Yes</td><td data-i18n-html="dev.man.r9.note">Non-empty subset of <code>"playlist"</code>, <code>"tree"</code>, <code>"stream"</code>, <code>"cookie"</code>, <code>"proxy"</code>, <code>"lyrics"</code>, <code>"search"</code>, <code>"qr_login"</code>, <code>"web_login"</code>.</td></tr>
               <tr><td><code>urlPatterns</code></td><td><code>string[]</code></td><td data-i18n="dev.man.req.cond">Conditional</td><td data-i18n-html="dev.man.r10.note">Native regex strings tested before starting a JS VM. Required when <code>"playlist"</code> or <code>"tree"</code> is declared.</td></tr>
               <tr><td><code>searchKinds</code></td><td><code>string[]</code></td><td data-i18n="dev.man.req.no">No</td><td data-i18n-html="dev.man.r11.note">Subset of <code>"track"</code>, <code>"playlist"</code>, <code>"album"</code> (defaults to all three when <code>"search"</code> is declared).</td></tr>
-              <tr><td><code>permissions.hosts</code></td><td><code>string[]</code></td><td data-i18n="dev.man.req.cond">Conditional</td><td data-i18n-html="dev.man.r12.note">Exact domain (<code>example.com</code>) or <code>*.sub.domain</code> (≥ 2 labels after <code>*.</code>; bare <code>*</code> &amp; <code>*.tld</code> rejected). May be empty if <code>settings</code> has <code>"server_url"</code>.</td></tr>
-              <tr><td><code>qualities</code></td><td><code>array</code></td><td data-i18n="dev.man.req.no">No</td><td data-i18n-html="dev.man.r13.note">Up to 16 audio quality objects <code>{ id, label, badge?, lossless? }</code>; paired with <code>defaultStreamQuality</code> &amp; <code>defaultDownloadQuality</code>.</td></tr>
+              <tr><td><code>permissions.hosts</code></td><td><code>string[]</code></td><td data-i18n="dev.man.req.cond">Conditional</td><td data-i18n-html="dev.man.r12.note">Exact domain (<code>example.com</code>) or <code>*.sub.domain</code> (≥ 2 labels after <code>*.</code>; bare <code>*</code> and <code>*.tld</code> rejected). May be empty if <code>settings</code> has <code>"server_url"</code>.</td></tr>
+              <tr><td><code>qualities</code></td><td><code>array</code></td><td data-i18n="dev.man.req.no">No</td><td data-i18n-html="dev.man.r13.note">Up to 16 audio quality objects <code>{ id, label, badge?, lossless? }</code>; paired with <code>defaultStreamQuality</code> and <code>defaultDownloadQuality</code>.</td></tr>
               <tr><td><code>settings</code></td><td><code>array</code></td><td data-i18n="dev.man.req.no">No</td><td data-i18n-html="dev.man.r14.note"><code>{ key, label, type, default, options? }</code> where <code>type</code> is <code>"boolean"</code>, <code>"string"</code>, <code>"select"</code>, or <code>"server_url"</code> (dynamically allows that user host).</td></tr>
               <tr><td><code>webLogin</code></td><td><code>object</code></td><td data-i18n="dev.man.req.cond">Conditional</td><td data-i18n-html="dev.man.r15.note">Required when <code>"web_login"</code> is declared: <code>{ loginUrl, cookieDomains, requiredCookies?, userAgent? }</code>.</td></tr>
             </tbody>
@@ -356,7 +362,7 @@
         <h2 data-i18n="dev.hooks.t">Hook Contracts &amp; Cross-Platform Schemas</h2>
         <ul>
           <li data-i18n-html="dev.hooks.li1"><code>canHandle(input)</code> <em>(sync, required for <code>"playlist"</code> / <code>"tree"</code>)</em>: input <code>{ rawText, extractedUrl }</code> → returns <code>{ matched, normalizedUrl?, remoteId?, kind?: "playlist" | "folder" | "track" }</code>.</li>
-          <li data-i18n-html="dev.hooks.li2"><code>fetchCollection(ctx, req)</code> <em>(async, required for <code>"playlist"</code> / <code>"tree"</code> &amp; search previews)</em>: input <code>{ url, cookie?, cursor? }</code> → returns <code>{ remoteId, title, tracks: ExtTrack[], subfolders?: ExtSubfolder[], nextCursor? }</code>.</li>
+          <li data-i18n-html="dev.hooks.li2"><code>fetchCollection(ctx, req)</code> <em>(async, required for <code>"playlist"</code> / <code>"tree"</code> and search previews)</em>: input <code>{ url, cookie?, cursor? }</code> → returns <code>{ remoteId, title, tracks: ExtTrack[], subfolders?: ExtSubfolder[], nextCursor? }</code>.</li>
           <li data-i18n-html="dev.hooks.li3"><code>fetchFolder(ctx, req)</code> <em>(async, required for <code>"tree"</code>)</em>: input <code>{ folderId, pathSegments, depth, cookie?, cursor?, extra? }</code> → returns <code>{ folderId, tracks: ExtTrack[], subfolders?: ExtSubfolder[], nextCursor? }</code>.</li>
           <li data-i18n-html="dev.hooks.li4"><code>resolveStream(ctx, req)</code> <em>(async, required for <code>"stream"</code>)</em>: input <code>{ remoteTrackId, relativePath?, cookie?, forceRefresh, quality?, purpose?: "stream" | "download" }</code> → returns <code>{ url, headers?, fileExtension, mimeType?, expiresAtMs?, fallbackUrls?, contentLength?, actualQuality?, qualityLabel?, bitrateKbps? }</code>.</li>
           <li data-i18n-html="dev.hooks.li5"><code>search(ctx, req)</code> <em>(async, required for <code>"search"</code>)</em>: input <code>{ query, kind: "all" | "track" | "playlist" | "album", limit, cursor?, cookie? }</code> → returns <code>{ items: ExtSearchResult[], nextCursor?: string | null }</code> (or <code>null</code>).</li>
@@ -365,9 +371,9 @@
           <li data-i18n-html="dev.hooks.li8"><code>pollQrLogin(ctx, req)</code> <em>(async, required for <code>"qr_login"</code>)</em>: input <code>{ sessionId }</code> → returns <code>{ status: "pending" | "scanned" | "confirmed" | "expired" | "error", cookie?, accountName?, message? }</code>.</li>
         </ul>
 
-        <div class="callout callout--sakura">
-          <strong data-i18n-html="dev.hooks.calloutT">Cross-Platform Gotcha: Always emit string <code>remoteTrackId</code>!</strong>
-          <p data-i18n-html="dev.hooks.calloutP">In <code>ExtSearchResult</code> (when <code>kind === "track"</code>), Apple strictly requires string <code>remoteTrackId</code>, whereas Android/Windows also fall back to <code>id</code>. Emitting <code>remoteTrackId: String(item.id)</code> keeps your extension 100% portable across all three clients.</p>
+        <div class="note-callout">
+          <strong data-i18n-html="dev.hooks.calloutT">Cross-Platform Rule: Always emit string <code>remoteTrackId</code></strong>
+          <p data-i18n-html="dev.hooks.calloutP">In <code>ExtSearchResult</code> (when <code>kind === "track"</code>), Apple strictly requires string <code>remoteTrackId</code>, whereas Android and Windows also fall back to <code>id</code>. Emitting <code>remoteTrackId: String(item.id)</code> keeps your extension portable across all three clients.</p>
         </div>
 
         <div class="table-wrap">
@@ -391,24 +397,26 @@
         </div>
       </section>
 
-      <!-- 6. Host Bridge & Security -->
+      <!-- 6. Host Bridge (ctx) -->
       <section id="ctx" class="doc-section">
-        <h2 data-i18n-html="dev.ctx.t">Host Bridge (<code>ctx</code>), Cookies &amp; Runtime Guardrails</h2>
+        <h2 data-i18n-html="dev.ctx.t">Host Bridge (<code>ctx</code>) &amp; Runtime Limits</h2>
         <ul>
-          <li data-i18n-html="dev.ctx.li1"><strong><code>await ctx.http.request({ method?, url, headers?, body?, followRedirects?, timeoutMs?, returnBytes? })</code>:</strong> Routes through native HTTP stacks (honoring Windows HTTP Proxy when <code>"proxy"</code> is declared). Enforces <code>permissions.hosts</code> on the initial URL <em>and every redirect hop</em> (up to 10 hops), strips <code>Cookie</code> and <code>Authorization</code> across host changes, caps responses at <strong>8 MB</strong>, and exposes lowercase <code>headers</code> plus raw <code>setCookies</code> array and optional <code>bytesBase64</code>.</li>
-          <li data-i18n-html="dev.ctx.li2"><strong><code>ctx.crypto</code>:</strong> <code>md5</code>, <code>sha1</code>, <code>sha256</code>, <code>hmacSha256(key, msg)</code> (lowercase hex), plus <code>base64Encode</code> / <code>base64Decode</code>.</li>
-          <li data-i18n-html="dev.ctx.li3"><strong><code>ctx.kv</code>:</strong> Persistent per-extension store: <code>get(key)</code>, <code>set(key, val, ttlSeconds?)</code>, <code>remove(key)</code>. Because every hook runs in a <strong>fresh isolated JS VM</strong>, global variables never persist across calls; always store short-lived tokens in <code>ctx.kv</code>.</li>
+          <li data-i18n-html="dev.ctx.li1"><strong><code>await ctx.http.request({ method?, url, headers?, body?, followRedirects?, timeoutMs?, returnBytes? })</code>:</strong> Routes through native HTTP stacks (honoring Windows HTTP Proxy when <code>"proxy"</code> is declared). Enforces <code>permissions.hosts</code> on the initial URL and every redirect hop (up to 10 hops), and strips <code>Cookie</code> and <code>Authorization</code> across host changes. Responses are capped at <strong>8 MB</strong> and return lowercase <code>headers</code>, raw <code>setCookies</code>, and optional <code>bytesBase64</code>.</li>
+          <li data-i18n-html="dev.ctx.li2"><strong><code>ctx.crypto</code>:</strong> <code>md5</code>, <code>sha1</code>, <code>sha256</code>, <code>hmacSha256(key, msg)</code> (lowercase hex), plus <code>base64Encode</code> and <code>base64Decode</code>.</li>
+          <li data-i18n-html="dev.ctx.li3"><strong><code>ctx.kv</code>:</strong> Persistent per-extension store: <code>get(key)</code>, <code>set(key, val, ttlSeconds?)</code>, <code>remove(key)</code>. Because each hook runs in a fresh isolated JS VM, globals never persist across calls; store short-lived tokens in <code>ctx.kv</code>.</li>
           <li data-i18n-html="dev.ctx.li4"><strong><code>ctx.settings.get(key)</code> &amp; <code>ctx.env</code>:</strong> Read user settings and inspect <code>{ platform: "ios" | "macos" | "android" | "windows", appVersion, apiVersion: 1 }</code>.</li>
-          <li data-i18n-html="dev.ctx.li5"><strong><code>ctx.log</code> (<code>info</code> / <code>warn</code> / <code>error</code>):</strong> Writes to the 200-entry ring buffer in Extension Manager. <strong>Never pass <code>req.cookie</code> into <code>ctx.log</code></strong> (Android and Windows also auto-redact raw/URL-encoded cookies as defense-in-depth).</li>
-          <li data-i18n-html="dev.ctx.li6"><strong>Limits &amp; Portable JS Subset:</strong> <code>15s</code> timeout on <code>canHandle</code>, <code>resolveStream</code>, <code>search</code>, and <code>searchLyrics</code>; <code>60s</code> on <code>fetchCollection</code>/<code>fetchFolder</code>; <strong>32 MB</strong> heap limit on QuickJS &amp; Jint. Use <strong>ES2020 + CommonJS <code>module.exports</code> + <code>ctx.*</code></strong> only (no Node <code>require</code>/<code>fs</code>/<code>Buffer</code>, no <code>window</code>/<code>document</code>).</li>
-          <li data-i18n-html="dev.ctx.li7"><strong>Isolated Ephemeral WebView (<code>web_login</code>) &amp; <code>cookies.txt</code>:</strong> Declaring <code>"web_login"</code> opens an isolated, ephemeral OS WebView (<code>WKWebView</code> / Android <code>WebView</code> / <code>WebView2</code>) strictly for login cookie capture—the player UI stays 100% native—matching <code>webLogin.cookieDomains</code> and optional <code>requiredCookies</code>, alongside masked <code>cookies.txt</code> file import.</li>
+          <li data-i18n-html="dev.ctx.li5"><strong><code>ctx.log</code> (<code>info</code> / <code>warn</code> / <code>error</code>):</strong> Writes to the 200-entry ring buffer in Extension Manager. Never pass <code>req.cookie</code> into <code>ctx.log</code> (Android and Windows also auto-redact raw and URL-encoded cookies).</li>
+          <li data-i18n-html="dev.ctx.li6"><strong>Timeouts &amp; portable subset:</strong> <code>15s</code> timeout on <code>canHandle</code>, <code>resolveStream</code>, <code>search</code>, and <code>searchLyrics</code>; <code>60s</code> on <code>fetchCollection</code> and <code>fetchFolder</code>; <strong>32 MB</strong> heap limit on QuickJS and Jint. Stick to <strong>ES2020 + CommonJS <code>module.exports</code> + <code>ctx.*</code></strong> (no Node <code>require</code>/<code>fs</code>/<code>Buffer</code>, no <code>window</code>/<code>document</code>).</li>
         </ul>
       </section>
 
-      <!-- 7. Error Codes -->
-      <section id="errors" class="doc-section">
-        <h2 data-i18n="dev.errors.t">Standard Error Codes</h2>
-        <p data-i18n-html="dev.errors.p">Attach <code>err.code</code> to thrown errors so Musico displays localized guidance and triggers auth/retry UX appropriately:</p>
+      <!-- 7. Security, Error Codes & Engineering Guidelines -->
+      <section id="security" class="doc-section">
+        <h2 data-i18n="dev.sec.t">Security, Error Codes &amp; Guidelines</h2>
+        <p data-i18n-html="dev.sec.p">Extensions run inside isolated VMs with host allowlists verified on every request and redirect. Declaring <code>"web_login"</code> opens an ephemeral OS WebView (<code>WKWebView</code>, Android <code>WebView</code>, or <code>WebView2</code>) strictly to capture cookies matching <code>webLogin.cookieDomains</code> and optional <code>requiredCookies</code>, keeping the player UI 100% native. Masked <code>cookies.txt</code> import is also supported alongside web login.</p>
+
+        <h3 id="errors" data-i18n="dev.errors.t">Standard Error Codes</h3>
+        <p data-i18n-html="dev.errors.p">Attach <code>err.code</code> to thrown errors so Musico displays localized guidance and triggers sign-in or retry flows appropriately:</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -419,45 +427,42 @@
               <tr><td><code>AUTH_REQUIRED</code></td><td data-i18n-html="dev.err.r2">Missing, private, or expired session <code>req.cookie</code>.</td></tr>
               <tr><td><code>EMPTY_COLLECTION</code></td><td data-i18n="dev.err.r3">Collection loaded cleanly but contains zero tracks or subfolders.</td></tr>
               <tr><td><code>NO_PLAYABLE_STREAM</code></td><td data-i18n="dev.err.r4">Track has no playable stream or upstream rejected stream lookup.</td></tr>
-              <tr><td><code>RATE_LIMITED</code></td><td data-i18n-html="dev.err.r5">Upstream returned HTTP <code>429</code> or rate-limit payload.</td></tr>
+              <tr><td><code>RATE_LIMITED</code></td><td data-i18n-html="dev.err.r5">Upstream returned HTTP <code>429</code> or a rate-limit payload.</td></tr>
               <tr><td><code>NETWORK_ERROR</code></td><td data-i18n-html="dev.err.r6">Upstream HTTP <code>4xx</code>/<code>5xx</code>, invalid JSON, or connectivity failure.</td></tr>
               <tr><td><code>PERMISSION_DENIED</code></td><td data-i18n-html="dev.err.r7">Host or URL scheme blocked by <code>permissions.hosts</code>.</td></tr>
             </tbody>
           </table>
         </div>
-      </section>
 
-      <!-- 8. UX & Engineering Best Practices -->
-      <section id="ux-rules" class="doc-section">
-        <h2 data-i18n="dev.ux.t">Detailed UX &amp; Engineering Guidance</h2>
-        <div class="bento-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
-          <article class="bento-card bento-card--butter" style="grid-column:auto;">
+        <h3 id="ux-rules" data-i18n="dev.ux.t">Engineering Guidelines</h3>
+        <div class="ux-grid">
+          <article class="ux-cell">
             <h3 data-i18n="dev.ux.c1.t">1. Minimal Host Permissions</h3>
-            <p data-i18n-html="dev.ux.c1.d">Declare only the exact domains your API and CDN use inside <code>permissions.hosts</code>. Every user sees this list during Permission Review before enabling your extension.</p>
+            <p data-i18n-html="dev.ux.c1.d">Declare only the exact domains your API and CDN use inside <code>permissions.hosts</code>. Users review this list before enabling your extension.</p>
           </article>
-          <article class="bento-card bento-card--white" style="grid-column:auto;">
-            <h3 data-i18n="dev.ux.c2.t">2. Clear Auth &amp; Cookie UX</h3>
-            <p data-i18n-html="dev.ux.c2.d">Fail loudly with <code>AUTH_REQUIRED</code> and a plain-language message, or implement <code>qr_login</code> / <code>web_login</code> (isolated ephemeral OS WebView for login capture only; player UI stays 100% native) plus <code>cookies.txt</code> import compatibility. Never require cookies for public endpoints, and never log secrets.</p>
+          <article class="ux-cell">
+            <h3 data-i18n="dev.ux.c2.t">2. Clear Auth &amp; Cookie Handling</h3>
+            <p data-i18n-html="dev.ux.c2.d">Throw <code>AUTH_REQUIRED</code> with a clear message, or implement <code>qr_login</code> / <code>web_login</code> plus <code>cookies.txt</code> compatibility. Never require cookies for public endpoints, and never log secrets.</p>
           </article>
-          <article class="bento-card bento-card--sakura" style="grid-column:auto;">
-            <h3 data-i18n="dev.ux.c3.t">3. Pagination &amp; Preview Respect</h3>
-            <p data-i18n-html="dev.ux.c3.d">Respect <code>req.limit</code> and <code>req.cursor</code>, return <code>nextCursor: null</code> when done (never echo the same cursor), and include <code>sourceUrl</code> on search playlists/albums so users can preview before adding.</p>
+          <article class="ux-cell">
+            <h3 data-i18n="dev.ux.c3.t">3. Pagination &amp; Preview Support</h3>
+            <p data-i18n-html="dev.ux.c3.d">Honor <code>req.limit</code> and <code>req.cursor</code>, and return <code>nextCursor: null</code> when finished (never echo the same cursor). Include <code>sourceUrl</code> on search playlists and albums so listeners can preview before adding.</p>
           </article>
-          <article class="bento-card bento-card--lavender" style="grid-column:auto;">
+          <article class="ux-cell">
             <h3 data-i18n="dev.ux.c4.t">4. Quality, Purpose &amp; Memory Safety</h3>
-            <p data-i18n-html="dev.ux.c4.d">Honor <code>req.quality</code> and <code>req.purpose</code> (<code>"stream"</code> vs <code>"download"</code>), set accurate <code>fileExtension</code>/<code>mimeType</code>, use <code>https://</code> artwork URLs, and keep JSON payloads small for QuickJS/Jint's 32 MB heap.</p>
+            <p data-i18n-html="dev.ux.c4.d">Honor <code>req.quality</code> and <code>req.purpose</code> (<code>"stream"</code> vs <code>"download"</code>), set accurate <code>fileExtension</code> and <code>mimeType</code>, and use <code>https://</code> artwork URLs. Keep JSON payloads compact to fit QuickJS and Jint's 32 MB heap limit.</p>
           </article>
         </div>
       </section>
 
-      <!-- 9. Local Testing & CI -->
+      <!-- 8. Local Testing & CI -->
       <section id="testing" class="doc-section">
         <h2 data-i18n="dev.testing.t">Local Testing with mock-runner.mjs &amp; CI</h2>
         <p data-i18n="dev.testing.p">Verify every hook and strict portability check without rebuilding native apps using Node.js 18+:</p>
 
-        <div class="code-card">
+        <div class="code-block">
           <div class="code-head">
-            <span><span class="code-dots"><i></i><i></i><i></i></span><span data-i18n="dev.testing.cardTitle">Musico Extension CLI Commands</span></span>
+            <span data-i18n="dev.testing.cardTitle">Musico Extension CLI Commands</span>
             <button type="button" class="copy-btn" data-copy-target="#cli-test-code" data-i18n="dev.testing.copy">Copy Commands</button>
           </div>
           <pre><code id="cli-test-code"><span class="tok-cm" data-i18n="dev.testing.cm1"># Run built-in conformance suite across all fixtures &amp; starters</span>
@@ -474,28 +479,28 @@ node docs/extensions/tools/mock-runner.mjs path/to/ext.musico.js resolve-stream 
     </main>
   </div>
 
-  <dialog id="docs-palette" class="zine-dialog" aria-label="Quick Jump Palette">
-    <div class="dialog-head">
-      <strong data-i18n="docs.paletteTitle">Quick Jump (Cmd+K)</strong>
-      <button type="button" class="btn-soft" data-palette-close data-i18n="common.close">Close</button>
+  <dialog id="docs-palette" class="studio-dialog" aria-label="Quick Jump" data-i18n-aria="docs.paletteAria">
+    <div class="palette-head">
+      <input type="search" class="palette-input" data-palette-input placeholder="Jump to a section…" data-i18n-placeholder="docs.palettePh" aria-label="Filter sections" data-i18n-aria="docs.paletteInputAria">
+      <button type="button" class="hairline-btn" data-palette-close data-i18n="common.close">Close</button>
     </div>
-    <input type="search" class="palette-input" data-palette-input placeholder="Type a section or keyword..." data-i18n-placeholder="docs.palettePh">
     <div class="palette-list" data-palette-list></div>
   </dialog>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p data-i18n="footer.copy">♪ Musico ♪ · MIT License · Built natively by Sean Guo (*^▽^*)</p>
+      <p data-i18n-html="footer.copy">Musico · MIT License · Built by Sean Guo · Inspired by <a class="inline-link" href="https://krosbits.in/musicolet/" target="_blank" rel="noopener noreferrer">Musicolet</a> and <a class="inline-link" href="https://github.com/YRRLYB/Aria" target="_blank" rel="noopener noreferrer">YRRLYB/Aria</a>.</p>
       <div class="footer-links">
-        <a href="../" data-internal-link data-i18n="nav.home">Overview</a>
+        <a href="../" data-internal-link data-i18n="nav.home">Home</a>
         <a href="../guide/" data-internal-link data-i18n="nav.guide">User Guide</a>
         <a href="https://github.com/SEANPNEX/Musico/blob/main/docs/extensions/README.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.spec">Markdown Spec on GitHub ↗</a>
       </div>
     </div>
   </footer>
 
-  <div id="musico-toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/i18n/en.js?v=20261202a"></script>
-  <script src="../assets/app.js?v=20261202a"></script>
+  <div id="musico-toast" class="musico-toast" role="status" aria-live="polite"></div>
+  <script src="../assets/i18n/en.js?v=20261208a"></script>
+  <script src="../assets/studio-engines.js?v=20261208a"></script>
+  <script src="../assets/app.js?v=20261208a"></script>
 </body>
 </html>
