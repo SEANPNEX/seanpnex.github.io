@@ -54,6 +54,9 @@
   --header-h: 60px;
   --container-max: 1200px;
   --sidebar-w: 276px;
+
+  /* Baked Repeating Silt Grain Tile (160x160 static SVG, zero scroll repaint) */
+  --silt-grain-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 :root[data-theme="dark"] {
@@ -598,18 +601,18 @@ html.page-entering body {
   pointer-events: none;
   background: linear-gradient(
     96deg,
-    rgba(245, 244, 241, 0.90) 0%,
-    rgba(245, 244, 241, 0.78) 46%,
-    rgba(245, 244, 241, 0.28) 100%
+    rgba(247, 243, 234, 0.90) 0%,
+    rgba(247, 243, 234, 0.72) 44%,
+    rgba(247, 243, 234, 0.14) 100%
   );
 }
 
 :root[data-theme="dark"] .hero-scrim {
   background: linear-gradient(
     96deg,
-    rgba(11, 12, 15, 0.92) 0%,
-    rgba(11, 12, 15, 0.78) 46%,
-    rgba(11, 12, 15, 0.30) 100%
+    rgba(7, 10, 16, 0.90) 0%,
+    rgba(7, 10, 16, 0.72) 44%,
+    rgba(7, 10, 16, 0.16) 100%
   );
 }
 
@@ -633,6 +636,12 @@ html.page-entering body {
   line-height: 1.09;
   letter-spacing: -0.025em;
   color: var(--ink);
+}
+
+html:lang(zh) .hero-copy h1 {
+  font-size: clamp(2.15rem, 3.55vw, 3.2rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
 }
 
 .hero-sub {
@@ -868,10 +877,254 @@ html.page-entering body {
   max-width: 30ch;
 }
 
-/* ── Pattern 12: Spatial Micro-Surfaces Showcase ─────────────────────────── */
-.showcase-section {
+/* ── Baked Silt Grain Surface Utility & Caustic Backdrop Layers ──────────── */
+.pillars-section,
+.tactile-section,
+.details-section,
+.downloads-section,
+.notfound-stage {
+  position: relative;
+}
+
+.pillars-section::before,
+.tactile-section::before,
+.details-section::before,
+.downloads-section::before,
+.notfound-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: var(--silt-grain-tile);
+  background-size: 160px 160px;
+  opacity: 0.042;
+}
+
+:root[data-theme="dark"] .pillars-section::before,
+:root[data-theme="dark"] .tactile-section::before,
+:root[data-theme="dark"] .details-section::before,
+:root[data-theme="dark"] .downloads-section::before,
+:root[data-theme="dark"] .notfound-stage::before {
+  opacity: 0.05;
+}
+
+.pillars-section > .container,
+.tactile-section > .container,
+.details-section > .container,
+.downloads-section > .container,
+.notfound-stage > .notfound-panel {
+  position: relative;
+  z-index: 2;
+}
+
+.caustic-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.caustic-bg--dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .caustic-bg--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .caustic-bg--dark {
+  display: block;
+}
+
+/* ── Pattern 09: Tactile Sound Craft Strip (Alternating Ceramic / Obsidian) ─ */
+.tactile-section {
   padding: 88px 0;
   border-bottom: 1px solid var(--hairline);
+  background-color: var(--bg);
+}
+
+.tactile-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--hairline-strong);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.tactile-bay {
+  padding: 24px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.tactile-bay--dark {
+  background-color: #0B0C0F;
+  color: #F5F4F1;
+}
+
+:root[data-theme="dark"] .tactile-bay--dark {
+  background-color: #07080B;
+}
+
+.tactile-bay--ceramic {
+  background-color: #FFFFFF;
+  color: #111216;
+}
+
+:root[data-theme="dark"] .tactile-bay--ceramic {
+  background-color: #151821;
+  color: #F5F4F1;
+}
+
+.tactile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 24px;
+}
+
+.tactile-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9CA3AF;
+}
+
+.tactile-bay--ceramic .tactile-label {
+  color: #575B66;
+}
+
+:root[data-theme="dark"] .tactile-bay--ceramic .tactile-label {
+  color: #9CA3AF;
+}
+
+.tactile-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #D1FAE5;
+}
+
+.tactile-bay--ceramic .tactile-readout {
+  color: #0F6B46;
+}
+
+:root[data-theme="dark"] .tactile-bay--ceramic .tactile-readout {
+  color: #D1FAE5;
+}
+
+.tactile-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #22C58B;
+  flex-shrink: 0;
+}
+
+.tactile-stage {
+  position: relative;
+  width: 100%;
+  height: 214px;
+}
+
+.tactile-canvas {
+  display: block;
+  width: 100%;
+  height: 214px;
+  border-radius: 10px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#inst-strings-canvas {
+  cursor: pointer;
+}
+
+.tactile-canvas:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tactile-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tactile-foot h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+.tactile-foot p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #A4ACB9;
+}
+
+.tactile-bay--ceramic .tactile-foot p {
+  color: #575B66;
+}
+
+:root[data-theme="dark"] .tactile-bay--ceramic .tactile-foot p {
+  color: #A4ACB9;
+}
+
+/* ── Pattern 12: Spatial Micro-Surfaces Showcase (Deep Obsidian Stage) ───── */
+.showcase-section {
+  --bg: #0B0C0F;
+  --surface: #13161D;
+  --surface-subtle: #1B1F29;
+  --surface-hover: #242936;
+  --ink: #F5F4F1;
+  --ink-muted: #A4ACB9;
+  --hairline: rgba(255, 255, 255, 0.11);
+  --hairline-strong: rgba(255, 255, 255, 0.19);
+  --shadow-md: 0 16px 34px rgba(0, 0, 0, 0.45), 0 3px 8px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 26px 56px rgba(0, 0, 0, 0.62), 0 6px 16px rgba(0, 0, 0, 0.38);
+  --shadow-phone: 0 28px 56px rgba(0, 0, 0, 0.72), 0 6px 18px rgba(0, 0, 0, 0.46);
+  position: relative;
+  padding: 96px 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  border-bottom: 1px solid var(--hairline);
+}
+
+:root[data-theme="dark"] .showcase-section {
+  --bg: #10131A;
+  --surface: #161A23;
+  --surface-subtle: #1E2330;
+}
+
+.showcase-section .spatial-bay--portal {
+  background-color: #0E1016;
+}
+
+:root[data-theme="dark"] .showcase-section .spatial-bay--portal {
+  background-color: #12161F;
 }
 
 .spatial-bays {
@@ -1235,10 +1488,89 @@ html.page-entering body {
   color: var(--ink-muted);
 }
 
-/* ── Downloads & Liner Notes ─────────────────────────────────────────────── */
-.downloads-section {
-  padding: 88px 0;
+/* ── Quiet-Details 4-Column Hairline Index ───────────────────────────────── */
+.details-section {
+  padding: 80px 0;
   border-bottom: 1px solid var(--hairline);
+  background-color: var(--bg);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.detail-item {
+  padding: 24px 22px;
+  background-color: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  transition: background-color 180ms var(--ease-out);
+}
+
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.detail-glyph {
+  margin-top: 2px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.detail-item h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.detail-item p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.detail-link {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Downloads & Liner Notes (Silky Caustic Atmospheric Wash) ────────────── */
+.downloads-section {
+  padding: 92px 0;
+  border-bottom: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.downloads-section .dl-card,
+.downloads-section .liner-notes {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+:root[data-theme="dark"] .downloads-section .dl-card,
+:root[data-theme="dark"] .downloads-section .liner-notes {
+  background-color: rgba(20, 22, 27, 0.86);
 }
 
 .dl-grid {
@@ -1790,9 +2122,18 @@ html.page-entering body {
 }
 
 .docs-header {
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--hairline);
+  position: relative;
+  overflow: hidden;
+  padding: 28px 28px 26px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  background-color: var(--surface);
   margin-bottom: 36px;
+}
+
+.docs-header-inner {
+  position: relative;
+  z-index: 2;
 }
 
 .docs-header h1 {
@@ -2507,6 +2848,7 @@ tbody tr:last-child td {
   align-items: center;
   justify-content: center;
   padding: 48px 24px;
+  overflow: hidden;
 }
 
 .notfound-panel {
@@ -2514,11 +2856,17 @@ tbody tr:last-child td {
   max-width: 520px;
   padding: 40px 36px;
   border-radius: 18px;
-  background-color: var(--surface);
+  background-color: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--hairline);
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+:root[data-theme="dark"] .notfound-panel {
+  background-color: rgba(20, 22, 27, 0.88);
 }
 
 .notfound-code {
@@ -2633,6 +2981,10 @@ tbody tr:last-child td {
   .segmented button:hover:not([aria-selected="true"]) {
     color: var(--ink);
   }
+
+  .detail-item:hover {
+    background-color: var(--surface-subtle);
+  }
 }
 
 /* ── Responsive Breakpoints ──────────────────────────────────────────────── */
@@ -2677,6 +3029,15 @@ tbody tr:last-child td {
   .docs-main {
     padding: 28px 24px 64px;
   }
+
+  .tactile-matrix {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 16px;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 820px) {
@@ -2694,10 +3055,16 @@ tbody tr:last-child td {
   }
 
   .pillars-section,
+  .tactile-section,
+  .details-section,
   .showcase-section,
   .downloads-section,
   .next-steps-section {
     padding: 60px 0;
+  }
+
+  .docs-header {
+    padding: 22px 18px 20px;
   }
 
   .particle-grid {
@@ -2805,6 +3172,12 @@ tbody tr:last-child td {
 
   .ux-cell:last-child {
     border-bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .details-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
