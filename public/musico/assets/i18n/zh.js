@@ -28,7 +28,7 @@ window.MUSICO_I18N.zh = {
   "toast.downloaded": "已下载 {file}",
 
   /* Home — Hero */
-  "home.hero.title": "你的音乐文件夹，就按你整理的样子播放。",
+  "home.hero.title": "你的音乐文件夹，按原本的样子听。",
   "home.hero.sub": "面向 Mac、iPhone、iPad、Android 与 Windows 的离线音乐播放器。原有目录结构完整保留，不同心境各自存好队列，听歌时随手对照歌词。",
   "home.hero.cta": "下载 Musico",
   "home.hero.guide": "阅读使用指南",
@@ -48,6 +48,44 @@ window.MUSICO_I18N.zh = {
   "home.p3.kicker": "03 · 多端体验",
   "home.p3.title": "每台设备上都顺手",
   "home.p3.desc": "针对 Mac、iPhone、iPad、Android 与 Windows 分别编写，按钮布局、手势与快捷键从第一首歌起都合乎直觉。",
+
+  /* Home — Tactile Sound Craft Strip */
+  "home.tactile.title": "声音与触感，都调到顺手",
+  "home.tactile.sub": "拖动声学曲线、滑动玻璃进度条，或轻拂琴弦。未触碰时一切安静静止，指尖落上去才会回应。",
+  "home.tactile.b1.label": "声音曲线",
+  "home.tactile.b1.title": "调出顺耳的声底",
+  "home.tactile.b1.desc": "在温暖、均衡、人声与明亮之间平滑切换，不必对着密密麻麻的推子犯愁。",
+  "home.tactile.b1.aria": "声音曲线滑块",
+  "home.tactile.moodWarm": "温暖",
+  "home.tactile.moodBalanced": "均衡",
+  "home.tactile.moodVocal": "人声",
+  "home.tactile.moodBright": "明亮",
+  "home.tactile.b2.label": "进度微调",
+  "home.tactile.b2.title": "稳稳停在想听的那一句",
+  "home.tactile.b2.desc": "顺滑的玻璃滑块紧跟指尖或光标，再长的专辑曲目也能轻松跳到想听的位置。",
+  "home.tactile.b2.aria": "曲目进度玻璃滑块",
+  "home.tactile.b3.label": "弦音共鸣",
+  "home.tactile.b3.title": "轻拂琴弦，感受自然回落",
+  "home.tactile.b3.desc": "划过六根光弦或按空格键拨动。画面随触碰自然起落，余韵散去便彻底安静。",
+  "home.tactile.b3.aria": "可拨动的光弦。划过、点击或按空格键即可拨动。",
+  "home.tactile.stringsIdle": "六弦待命",
+  "home.tactile.stringsActive": "共鸣中",
+
+  /* Home — Quiet-Details 4-Column Index */
+  "home.details.title": "每天听歌时用得上的小细节",
+  "home.details.sub": "其余功能平时安静收起，需要时顺手就在眼前。",
+  "home.details.d1.title": "跟着歌声同步滚动歌词",
+  "home.details.d1.desc": "封面旁同步高亮每一句歌词，点一下任意一行就能跳回最喜欢的段落。",
+  "home.details.d1.link": "歌词与声音 →",
+  "home.details.d2.title": "伴着定时停止安心入睡",
+  "home.details.d2.desc": "按设定分钟数自动暂停，或在当前这首歌播完后轻轻收尾。",
+  "home.details.d2.link": "睡眠定时 →",
+  "home.details.d3.title": "云端歌单与本地目录并行",
+  "home.details.d3.desc": "把云端歌单放在同一个文件夹列表里，喜欢的曲目也能随时存回本地离线播放。",
+  "home.details.d3.link": "云端与扩展 →",
+  "home.details.d4.title": "默认离线，不打扰也无需登录",
+  "home.details.d4.desc": "无需注册账号，不追踪听歌习惯，也不会悄悄上传文件，音乐只留在你选好的设备上。",
+  "home.details.d4.link": "文件夹与曲库 →",
 
   /* Home — Screenshot Showcase & Lightbox */
   "home.showcase.title": "桌面端与移动端一览",

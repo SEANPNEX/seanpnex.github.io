@@ -24,13 +24,13 @@
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang === 'zh' ? 'zh-Hans' : lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261208a:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261209a:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261208a';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261209a';
             document.head.appendChild(pre);
           }
         } else {
@@ -60,7 +60,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/styles.css?v=20261208a">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261209a">
 </head>
 <body class="page-developers">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -206,8 +206,44 @@
       </div>
 
       <header class="docs-header">
-        <h1 data-i18n="dev.hero.t">Musico JavaScript Extension Developer Guide</h1>
-        <p data-i18n="dev.hero.d">Write one CommonJS module and run it natively on Apple (JavaScriptCore), Android (QuickJS), and Windows (Jint) with zero WebViews in the player UI.</p>
+        <svg class="caustic-bg caustic-bg--light" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="dL-base" x1="10%" y1="90%" x2="90%" y2="10%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="65%" stop-color="#F4F2EC"/>
+              <stop offset="100%" stop-color="#DFECE6"/>
+            </linearGradient>
+            <linearGradient id="dL-rib" x1="0%" y1="80%" x2="100%" y2="20%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#C8ECE0" stop-opacity="0.28"/>
+            </linearGradient>
+            <filter id="dL-blur" filterUnits="userSpaceOnUse" x="-220" y="-220" width="1360" height="820"><feGaussianBlur stdDeviation="36"/></filter>
+          </defs>
+          <rect width="920" height="380" fill="url(#dL-base)"/>
+          <path d="M -80 250 C 230 280, 560 20, 1000 110" fill="none" stroke="url(#dL-rib)" stroke-width="96" stroke-linecap="round" opacity="0.65" filter="url(#dL-blur)"/>
+        </svg>
+        <svg class="caustic-bg caustic-bg--dark" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="dD-base" x1="10%" y1="90%" x2="90%" y2="10%">
+              <stop offset="0%" stop-color="#14161B"/>
+              <stop offset="60%" stop-color="#122329"/>
+              <stop offset="100%" stop-color="#182746"/>
+            </linearGradient>
+            <linearGradient id="dD-rib" x1="0%" y1="80%" x2="100%" y2="20%">
+              <stop offset="0%" stop-color="#22C58B" stop-opacity="0"/>
+              <stop offset="52%" stop-color="#22C58B" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.18"/>
+            </linearGradient>
+            <filter id="dD-blur" filterUnits="userSpaceOnUse" x="-220" y="-220" width="1360" height="820"><feGaussianBlur stdDeviation="36"/></filter>
+          </defs>
+          <rect width="920" height="380" fill="url(#dD-base)"/>
+          <path d="M -80 250 C 230 280, 560 20, 1000 110" fill="none" stroke="url(#dD-rib)" stroke-width="96" stroke-linecap="round" opacity="0.60" filter="url(#dD-blur)"/>
+        </svg>
+        <div class="docs-header-inner">
+          <h1 data-i18n="dev.hero.t">Musico JavaScript Extension Developer Guide</h1>
+          <p data-i18n="dev.hero.d">Write one CommonJS module and run it natively on Apple (JavaScriptCore), Android (QuickJS), and Windows (Jint) with zero WebViews in the player UI.</p>
+        </div>
       </header>
 
       <!-- 1. Architecture & Workflows -->
@@ -499,8 +535,8 @@ node docs/extensions/tools/mock-runner.mjs path/to/ext.musico.js resolve-stream 
   </footer>
 
   <div id="musico-toast" class="musico-toast" role="status" aria-live="polite"></div>
-  <script src="../assets/i18n/en.js?v=20261208a"></script>
-  <script src="../assets/studio-engines.js?v=20261208a"></script>
-  <script src="../assets/app.js?v=20261208a"></script>
+  <script src="../assets/i18n/en.js?v=20261209a"></script>
+  <script src="../assets/studio-engines.js?v=20261209a"></script>
+  <script src="../assets/app.js?v=20261209a"></script>
 </body>
 </html>

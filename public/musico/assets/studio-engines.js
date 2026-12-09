@@ -114,6 +114,56 @@
       ctx.putImageData(img, 0, 0);
     }
 
+    function drawSilkFold(ctx, w, h, cfg) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      function traceCurve(dy) {
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.08, h * (0.64 + dy));
+        ctx.bezierCurveTo(
+          w * 0.24, h * (0.76 + dy),
+          w * 0.56, h * (0.04 + dy),
+          w * 1.08, h * (0.30 + dy)
+        );
+      }
+
+      // Shadow pocket above fold
+      traceCurve(-0.10);
+      ctx.strokeStyle = cfg.shadow;
+      ctx.lineWidth = w * 0.16;
+      ctx.stroke();
+
+      // Wide luminous silk veil
+      traceCurve(0);
+      ctx.strokeStyle = cfg.veil;
+      ctx.lineWidth = w * 0.13;
+      ctx.stroke();
+
+      // Mid caustic ribbon
+      traceCurve(0.01);
+      ctx.strokeStyle = cfg.mid;
+      ctx.lineWidth = w * 0.055;
+      ctx.stroke();
+
+      // Bright optical core spine
+      traceCurve(0.012);
+      ctx.strokeStyle = cfg.core;
+      ctx.lineWidth = w * 0.018;
+      ctx.stroke();
+
+      // Secondary counter-fold lower right
+      ctx.beginPath();
+      ctx.moveTo(w * 0.34, h * 1.04);
+      ctx.bezierCurveTo(w * 0.56, h * 0.68, w * 0.78, h * 0.74, w * 1.06, h * 0.52);
+      ctx.strokeStyle = cfg.echo;
+      ctx.lineWidth = w * 0.095;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
     function buildAtmosphericScene(polarity) {
       if (sceneCache[polarity]) return sceneCache[polarity];
       var c = document.createElement('canvas');
@@ -124,82 +174,89 @@
       var h = SCENE_H;
 
       if (polarity === 'dark') {
-        // Matte Obsidian + Slate-Emerald Dusk + Restrained Champagne Rim
-        var bg = ctx.createLinearGradient(0, 0, w, h);
-        bg.addColorStop(0, '#0B0C0F');
-        bg.addColorStop(0.45, '#11161D');
-        bg.addColorStop(0.80, '#102421');
-        bg.addColorStop(1, '#0C1216');
+        // Peacock Jewel + Ocean Depths + Warm Amber Studio Rim
+        var bg = ctx.createLinearGradient(w * 0.08, h * 0.94, w * 0.92, h * 0.06);
+        bg.addColorStop(0, '#070A10');
+        bg.addColorStop(0.38, '#0C232B');
+        bg.addColorStop(0.72, '#143D48');
+        bg.addColorStop(1, '#1A295E');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, w, h);
 
-        // Deep emerald-slate studio horizon glow on right half
-        var emeraldGlow = ctx.createRadialGradient(w * 0.74, h * 0.44, 30, w * 0.74, h * 0.46, w * 0.46);
-        emeraldGlow.addColorStop(0, 'rgba(34, 197, 139, 0.34)');
-        emeraldGlow.addColorStop(0.42, 'rgba(20, 92, 72, 0.24)');
-        emeraldGlow.addColorStop(1, 'rgba(11, 12, 15, 0)');
+        // Luminous Musico emerald caustic pool on upper-right
+        var emeraldGlow = ctx.createRadialGradient(w * 0.72, h * 0.42, 24, w * 0.72, h * 0.44, w * 0.48);
+        emeraldGlow.addColorStop(0, 'rgba(34, 197, 139, 0.52)');
+        emeraldGlow.addColorStop(0.42, 'rgba(20, 118, 94, 0.32)');
+        emeraldGlow.addColorStop(1, 'rgba(7, 10, 16, 0)');
         ctx.fillStyle = emeraldGlow;
         ctx.fillRect(0, 0, w, h);
 
-        // Warm champagne architectural softbox pillar
-        var amberPillar = ctx.createRadialGradient(w * 0.88, h * 0.26, 20, w * 0.86, h * 0.34, w * 0.32);
-        amberPillar.addColorStop(0, 'rgba(240, 154, 88, 0.30)');
-        amberPillar.addColorStop(0.50, 'rgba(185, 85, 36, 0.14)');
-        amberPillar.addColorStop(1, 'rgba(11, 12, 15, 0)');
+        // Warm amber-vermilion studio lamp highlight on right edge
+        var amberPillar = ctx.createRadialGradient(w * 0.90, h * 0.22, 18, w * 0.88, h * 0.28, w * 0.36);
+        amberPillar.addColorStop(0, 'rgba(244, 158, 78, 0.48)');
+        amberPillar.addColorStop(0.46, 'rgba(214, 96, 42, 0.24)');
+        amberPillar.addColorStop(1, 'rgba(7, 10, 16, 0)');
         ctx.fillStyle = amberPillar;
         ctx.fillRect(0, 0, w, h);
 
-        // Sculptural dark architectural diagonal shadow band
-        var arch = ctx.createLinearGradient(w * 0.42, 0, w * 0.82, h);
-        arch.addColorStop(0, 'rgba(255, 255, 255, 0.04)');
-        arch.addColorStop(0.48, 'rgba(229, 202, 166, 0.12)');
-        arch.addColorStop(0.56, 'rgba(10, 12, 16, 0.48)');
-        arch.addColorStop(1, 'rgba(10, 12, 16, 0)');
-        ctx.fillStyle = arch;
-        ctx.fillRect(0, 0, w, h);
-
-        // Subtle lower-left cool slate reflection
-        var leftWash = ctx.createRadialGradient(w * 0.16, h * 0.76, 20, w * 0.18, h * 0.76, w * 0.36);
-        leftWash.addColorStop(0, 'rgba(84, 112, 146, 0.22)');
-        leftWash.addColorStop(1, 'rgba(11, 12, 15, 0)');
+        // Deep cobalt-slate anchor on lower-left
+        var leftWash = ctx.createRadialGradient(w * 0.16, h * 0.82, 20, w * 0.18, h * 0.80, w * 0.44);
+        leftWash.addColorStop(0, 'rgba(38, 86, 178, 0.34)');
+        leftWash.addColorStop(1, 'rgba(7, 10, 16, 0)');
         ctx.fillStyle = leftWash;
         ctx.fillRect(0, 0, w, h);
 
+        drawSilkFold(ctx, w, h, {
+          shadow: 'rgba(4, 10, 18, 0.54)',
+          veil: 'rgba(45, 212, 164, 0.22)',
+          mid: 'rgba(236, 196, 132, 0.28)',
+          core: 'rgba(255, 245, 224, 0.34)',
+          echo: 'rgba(34, 197, 139, 0.18)'
+        });
+
         addSubtleGrain(ctx, w, h, 6, 4041);
       } else {
-        // Warm Mineral Porcelain + Sunlit Alabaster + Champagne-Amber Softbox
-        var lbg = ctx.createLinearGradient(0, 0, w, h);
-        lbg.addColorStop(0, '#F5F4F1');
-        lbg.addColorStop(0.42, '#EFECE5');
-        lbg.addColorStop(0.78, '#E4DBD0');
-        lbg.addColorStop(1, '#D8CEBF');
+        // Warm Amber Silk + Sunlit Terracotta & Sage Mineral Caustic Field
+        var lbg = ctx.createLinearGradient(w * 0.10, h * 0.92, w * 0.92, h * 0.08);
+        lbg.addColorStop(0, '#F7F3EA');
+        lbg.addColorStop(0.36, '#EFE0C7');
+        lbg.addColorStop(0.70, '#DFA476');
+        lbg.addColorStop(1, '#7D4B3A');
         ctx.fillStyle = lbg;
         ctx.fillRect(0, 0, w, h);
 
-        // Warm sunlit amber-terracotta architectural sweep behind right-hand visual
-        var warmSweep = ctx.createRadialGradient(w * 0.78, h * 0.36, 24, w * 0.76, h * 0.42, w * 0.45);
-        warmSweep.addColorStop(0, 'rgba(240, 124, 52, 0.44)');
-        warmSweep.addColorStop(0.42, 'rgba(224, 156, 94, 0.28)');
-        warmSweep.addColorStop(0.75, 'rgba(202, 178, 150, 0.12)');
-        warmSweep.addColorStop(1, 'rgba(245, 244, 241, 0)');
+        // Sunlit terracotta-amber caustic pool behind right-hand preview
+        var warmSweep = ctx.createRadialGradient(w * 0.80, h * 0.30, 22, w * 0.78, h * 0.36, w * 0.48);
+        warmSweep.addColorStop(0, 'rgba(240, 108, 44, 0.58)');
+        warmSweep.addColorStop(0.42, 'rgba(230, 148, 84, 0.38)');
+        warmSweep.addColorStop(0.76, 'rgba(196, 144, 102, 0.16)');
+        warmSweep.addColorStop(1, 'rgba(247, 243, 234, 0)');
         ctx.fillStyle = warmSweep;
         ctx.fillRect(0, 0, w, h);
 
-        // Sculptural travertine architectural diagonal plane
-        var travertine = ctx.createLinearGradient(w * 0.44, h * 0.08, w * 0.92, h * 0.88);
-        travertine.addColorStop(0, 'rgba(255, 253, 248, 0.56)');
-        travertine.addColorStop(0.46, 'rgba(198, 168, 136, 0.30)');
-        travertine.addColorStop(0.55, 'rgba(84, 72, 62, 0.16)');
-        travertine.addColorStop(1, 'rgba(245, 244, 241, 0)');
-        ctx.fillStyle = travertine;
+        // Crisp alabaster-champagne mist anchoring lower-left typography
+        var ivoryCorner = ctx.createRadialGradient(w * 0.14, h * 0.84, 24, w * 0.16, h * 0.82, w * 0.52);
+        ivoryCorner.addColorStop(0, 'rgba(252, 249, 242, 0.94)');
+        ivoryCorner.addColorStop(0.55, 'rgba(247, 242, 232, 0.58)');
+        ivoryCorner.addColorStop(1, 'rgba(247, 242, 232, 0)');
+        ctx.fillStyle = ivoryCorner;
         ctx.fillRect(0, 0, w, h);
 
-        // Quiet sage-mineral counter-tone on lower right
-        var sageMist = ctx.createRadialGradient(w * 0.62, h * 0.84, 20, w * 0.62, h * 0.84, w * 0.38);
-        sageMist.addColorStop(0, 'rgba(46, 158, 114, 0.16)');
-        sageMist.addColorStop(1, 'rgba(245, 244, 241, 0)');
+        // Botanical sage-emerald counter-tone on lower right
+        var sageMist = ctx.createRadialGradient(w * 0.64, h * 0.86, 20, w * 0.64, h * 0.86, w * 0.40);
+        sageMist.addColorStop(0, 'rgba(34, 168, 120, 0.34)');
+        sageMist.addColorStop(0.55, 'rgba(64, 152, 118, 0.14)');
+        sageMist.addColorStop(1, 'rgba(247, 243, 234, 0)');
         ctx.fillStyle = sageMist;
         ctx.fillRect(0, 0, w, h);
+
+        drawSilkFold(ctx, w, h, {
+          shadow: 'rgba(116, 62, 40, 0.24)',
+          veil: 'rgba(255, 246, 230, 0.44)',
+          mid: 'rgba(255, 250, 240, 0.56)',
+          core: 'rgba(255, 255, 255, 0.72)',
+          echo: 'rgba(38, 168, 122, 0.20)'
+        });
 
         addSubtleGrain(ctx, w, h, 5, 3031);
       }
@@ -2012,6 +2069,931 @@
   }
 
   /* ==========================================================================
+     6. PATTERN 09 — TACTILE SOUND CRAFT STRIP (SILENT CANVAS2D INSTRUMENTS)
+        - Bay 1 (Obsidian): Optical Curve Sound-Shaper (plain-language moods)
+        - Bay 2 (Ceramic / Smoked Slate): Liquid Glass Seek Scrubber (track time)
+        - Bay 3 (Obsidian): Harmonic Pluckable Optical Filaments (6 strings)
+        Strict 0fps idle sleep, DPR <= 2, keyboard + pointer capture, silent.
+     ========================================================================== */
+  function initTactileInstruments() {
+    var root = document.getElementById('tactile-strip');
+    if (!root) return;
+
+    var curveCanvas = document.getElementById('inst-curve-canvas');
+    var curveReadoutEl = document.getElementById('inst-curve-readout');
+    var sliderCanvas = document.getElementById('inst-slider-canvas');
+    var sliderReadoutEl = document.getElementById('inst-slider-readout');
+    var stringsCanvas = document.getElementById('inst-strings-canvas');
+    var stringsReadoutEl = document.getElementById('inst-strings-readout');
+    if (!curveCanvas || !sliderCanvas || !stringsCanvas) return;
+
+    var ACCENT = {
+      lightHex: '#2DD49E',
+      midHex: '#22C58B',
+      deepHex: '#0F8F63',
+      coreHex: '#D1FAE5',
+      lightRgb: [45, 212, 158],
+      deepRgb: [15, 143, 99],
+      coreRgb: [209, 250, 229],
+      warmRgb: [240, 154, 88]
+    };
+
+    function rgba(rgb, a) {
+      return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a + ')';
+    }
+
+    function roundedRectPath(ctx, x, y, w, h, r) {
+      var rad = Math.min(r, w * 0.5, h * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    function formatTrackTime(pct) {
+      var totalSec = 225; // 3:45
+      var sec = Math.round(clamp(pct, 0, 100) / 100 * totalSec);
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return m + ':' + pad2(s);
+    }
+
+    function getMoodLabel(u) {
+      if (u < 0.28) return t('home.tactile.moodWarm', 'Warm');
+      if (u < 0.54) return t('home.tactile.moodBalanced', 'Balanced');
+      if (u < 0.78) return t('home.tactile.moodVocal', 'Vocal');
+      return t('home.tactile.moodBright', 'Bright');
+    }
+
+    var isVisible = true;
+    var isDocHidden = document.hidden;
+    var rafId = 0;
+    var lastTs = 0;
+
+    function setupCanvas(canvas) {
+      var ctx = canvas.getContext('2d');
+      var state = { w: 300, h: 214, dpr: 1 };
+      function measure() {
+        var rect = canvas.getBoundingClientRect();
+        var w = Math.max(160, Math.round(rect.width));
+        var h = Math.max(160, Math.round(rect.height));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var pw = Math.round(w * dpr);
+        var ph = Math.round(h * dpr);
+        if (canvas.width !== pw || canvas.height !== ph) {
+          canvas.width = pw;
+          canvas.height = ph;
+        }
+        state.w = w;
+        state.h = h;
+        state.dpr = dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      measure();
+      if (typeof ResizeObserver === 'function') {
+        var ro = new ResizeObserver(function () {
+          measure();
+          renderAll();
+        });
+        ro.observe(canvas);
+      }
+      return { ctx: ctx, state: state, measure: measure };
+    }
+
+    var curveSurf = setupCanvas(curveCanvas);
+    var sliderSurf = setupCanvas(sliderCanvas);
+    var stringsSurf = setupCanvas(stringsCanvas);
+
+    // ── Bay 1: Optical Curve Sound-Shaper ─────────────────────────────────
+    var curve = { u: 0.58, targetU: 0.58, vel: 0, scrubbing: false, lastText: '' };
+
+    function evalCurveNorm(u) {
+      var v = 0.50
+        + 0.22 * Math.sin(u * Math.PI * 1.9 - 0.42)
+        + 0.14 * Math.cos(u * Math.PI * 3.35 - 1.92)
+        + 0.05 * Math.sin(u * Math.PI * 5.1 + 0.65);
+      return clamp(v, 0.14, 0.90);
+    }
+
+    function syncCurveReadout(u, force) {
+      var label = getMoodLabel(u);
+      var pct = Math.round(u * 100);
+      if (force || label !== curve.lastText) {
+        curve.lastText = label;
+        if (curveReadoutEl) curveReadoutEl.textContent = label;
+        curveCanvas.setAttribute('aria-valuetext', label);
+      }
+      curveCanvas.setAttribute('aria-valuenow', String(pct));
+    }
+
+    function setCurveFromX(clientX) {
+      var rect = curveCanvas.getBoundingClientRect();
+      var padX = 18;
+      var norm = clamp((clientX - rect.left - padX) / Math.max(60, rect.width - padX * 2), 0.03, 0.97);
+      curve.targetU = norm;
+      if (isReducedMotion()) {
+        curve.u = norm;
+        curve.vel = 0;
+      }
+      syncCurveReadout(norm, false);
+      requestTick();
+    }
+
+    curveCanvas.addEventListener('pointerdown', function (e) {
+      curve.scrubbing = true;
+      try { curveCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      setCurveFromX(e.clientX);
+    });
+    curveCanvas.addEventListener('pointermove', function (e) {
+      if (!curve.scrubbing) return;
+      setCurveFromX(e.clientX);
+    });
+    curveCanvas.addEventListener('pointerup', function (e) {
+      if (!curve.scrubbing) return;
+      curve.scrubbing = false;
+      try { if (curveCanvas.hasPointerCapture(e.pointerId)) curveCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    });
+    curveCanvas.addEventListener('pointercancel', function () { curve.scrubbing = false; });
+    curveCanvas.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 0.10 : 0.04;
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = curve.targetU + step;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = curve.targetU - step;
+      else if (e.key === 'Home') next = 0.04;
+      else if (e.key === 'End') next = 0.96;
+      if (next !== null) {
+        e.preventDefault();
+        curve.targetU = clamp(next, 0.03, 0.97);
+        if (isReducedMotion()) { curve.u = curve.targetU; curve.vel = 0; }
+        syncCurveReadout(curve.targetU, false);
+        requestTick();
+      }
+    });
+
+    function stepCurve(dt) {
+      if (isReducedMotion()) {
+        curve.u = curve.targetU;
+        curve.vel = 0;
+        syncCurveReadout(curve.u, false);
+        return false;
+      }
+      var k = curve.scrubbing ? 280 : 140;
+      var d = curve.scrubbing ? 26 : 20;
+      curve.vel += ((curve.targetU - curve.u) * k - curve.vel * d) * dt;
+      curve.u = clamp(curve.u + curve.vel * dt, 0.03, 0.97);
+      syncCurveReadout(curve.u, false);
+      var settled = Math.abs(curve.targetU - curve.u) < 0.0006 && Math.abs(curve.vel) < 0.001;
+      if (settled) { curve.u = curve.targetU; curve.vel = 0; }
+      return !settled;
+    }
+
+    function renderCurve() {
+      var ctx = curveSurf.ctx;
+      var w = curveSurf.state.w;
+      var h = curveSurf.state.h;
+      ctx.clearRect(0, 0, w, h);
+
+      var padL = 18, padR = 18, padT = 34, padB = 20;
+      var plotW = Math.max(80, w - padL - padR);
+      var plotH = Math.max(80, h - padT - padB);
+      var baseY = padT + plotH;
+
+      // Subtle 6x4 technical grid + interior micro-crosshairs
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 1;
+      var cols = 6, rows = 4;
+      for (var c = 0; c <= cols; c++) {
+        var gx = Math.round(padL + (c / cols) * plotW) + 0.5;
+        ctx.beginPath(); ctx.moveTo(gx, padT - 6); ctx.lineTo(gx, baseY); ctx.stroke();
+      }
+      for (var r = 0; r <= rows; r++) {
+        var gy = Math.round(padT + (r / rows) * plotH) + 0.5;
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + plotW, gy); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+      for (var ci = 1; ci < cols; ci++) {
+        for (var ri = 1; ri < rows; ri++) {
+          var cx = Math.round(padL + (ci / cols) * plotW) + 0.5;
+          var cy = Math.round(padT + (ri / rows) * plotH) + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - 2.5, cy); ctx.lineTo(cx + 2.5, cy);
+          ctx.moveTo(cx, cy - 2.5); ctx.lineTo(cx, cy + 2.5);
+          ctx.stroke();
+        }
+      }
+
+      var N = 100, pts = [], ghost = [];
+      for (var i = 0; i <= N; i++) {
+        var u = i / N;
+        var px = padL + u * plotW;
+        pts.push({ x: px, y: baseY - evalCurveNorm(u) * plotH });
+        ghost.push({ x: px, y: baseY - clamp(evalCurveNorm(clamp(u + 0.14, 0, 1)) * 0.78 + 0.08, 0.1, 0.86) * plotH });
+      }
+      var rx = padL + curve.u * plotW;
+      var rNorm = evalCurveNorm(curve.u);
+      var ry = baseY - rNorm * plotH;
+
+      // Vertical under-fill + radial illumination pool clipped beneath curve
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, baseY);
+      for (var p = 0; p < pts.length; p++) ctx.lineTo(pts[p].x, pts[p].y);
+      ctx.lineTo(pts[pts.length - 1].x, baseY);
+      ctx.closePath();
+
+      var underGrad = ctx.createLinearGradient(0, padT, 0, baseY);
+      underGrad.addColorStop(0, rgba(ACCENT.lightRgb, 0.22));
+      underGrad.addColorStop(0.6, rgba(ACCENT.deepRgb, 0.07));
+      underGrad.addColorStop(1, 'rgba(5, 6, 8, 0)');
+      ctx.fillStyle = underGrad;
+      ctx.fill();
+
+      ctx.save();
+      ctx.clip();
+      var poolGrad = ctx.createRadialGradient(rx, ry, 4, rx, ry + 24, 92);
+      poolGrad.addColorStop(0, rgba(ACCENT.lightRgb, 0.30));
+      poolGrad.addColorStop(0.55, rgba(ACCENT.warmRgb, 0.10));
+      poolGrad.addColorStop(1, 'rgba(5, 6, 8, 0)');
+      ctx.fillStyle = poolGrad;
+      ctx.fillRect(padL, padT, plotW, plotH);
+      ctx.restore();
+
+      // Secondary faint reference harmonic trace
+      ctx.beginPath();
+      for (var gIdx = 0; gIdx < ghost.length; gIdx++) {
+        if (gIdx === 0) ctx.moveTo(ghost[gIdx].x, ghost[gIdx].y);
+        else ctx.lineTo(ghost[gIdx].x, ghost[gIdx].y);
+      }
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.15)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      function tracePrimary() {
+        ctx.beginPath();
+        for (var j = 0; j < pts.length; j++) {
+          if (j === 0) ctx.moveTo(pts[j].x, pts[j].y);
+          else ctx.lineTo(pts[j].x, pts[j].y);
+        }
+      }
+
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      tracePrimary();
+      ctx.strokeStyle = rgba(ACCENT.lightRgb, 0.15);
+      ctx.lineWidth = 8.5;
+      ctx.stroke();
+
+      tracePrimary();
+      ctx.strokeStyle = rgba(ACCENT.lightRgb, 0.42);
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+
+      tracePrimary();
+      var coreGrad = ctx.createLinearGradient(padL, 0, padL + plotW, 0);
+      var ru = clamp(curve.u, 0.06, 0.94);
+      coreGrad.addColorStop(0, ACCENT.deepHex);
+      coreGrad.addColorStop(Math.max(0.02, ru - 0.18), ACCENT.lightHex);
+      coreGrad.addColorStop(ru, ACCENT.coreHex);
+      coreGrad.addColorStop(Math.min(0.98, ru + 0.18), ACCENT.lightHex);
+      coreGrad.addColorStop(1, ACCENT.deepHex);
+      ctx.strokeStyle = coreGrad;
+      ctx.lineWidth = 1.85;
+      ctx.stroke();
+
+      // Vertical optical light-sheet reticle
+      var sheetGrad = ctx.createLinearGradient(rx - 14, 0, rx + 14, 0);
+      sheetGrad.addColorStop(0, rgba(ACCENT.lightRgb, 0));
+      sheetGrad.addColorStop(0.5, rgba(ACCENT.lightRgb, 0.11));
+      sheetGrad.addColorStop(1, rgba(ACCENT.lightRgb, 0));
+      ctx.fillStyle = sheetGrad;
+      ctx.fillRect(rx - 14, padT - 4, 28, plotH + 4);
+
+      var beamGrad = ctx.createLinearGradient(0, padT - 6, 0, baseY);
+      var ryFrac = clamp((ry - (padT - 6)) / (plotH + 6), 0.05, 0.95);
+      beamGrad.addColorStop(0, rgba(ACCENT.lightRgb, 0.08));
+      beamGrad.addColorStop(ryFrac, rgba(ACCENT.coreRgb, 0.88));
+      beamGrad.addColorStop(1, rgba(ACCENT.lightRgb, 0.22));
+      ctx.beginPath();
+      ctx.moveTo(rx, padT - 6);
+      ctx.lineTo(rx, baseY);
+      ctx.strokeStyle = beamGrad;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // Intersection pinpoint glow
+      var halo = ctx.createRadialGradient(rx, ry, 1, rx, ry, 22);
+      halo.addColorStop(0, rgba(ACCENT.coreRgb, 0.92));
+      halo.addColorStop(0.3, rgba(ACCENT.lightRgb, 0.44));
+      halo.addColorStop(1, rgba(ACCENT.deepRgb, 0));
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(rx, ry, 22, 0, Math.PI * 2); ctx.fill();
+
+      ctx.beginPath(); ctx.arc(rx, ry, 4.8, 0, Math.PI * 2);
+      ctx.strokeStyle = rgba(ACCENT.lightRgb, 0.9); ctx.lineWidth = 1.25; ctx.stroke();
+
+      ctx.beginPath(); ctx.arc(rx, ry, 2.4, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+
+      // Auto-flipping plain-language mood pill
+      var moodStr = getMoodLabel(curve.u);
+      ctx.font = '500 12px "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+      var tw = ctx.measureText(moodStr).width;
+      var pillW = Math.ceil(tw + 28);
+      var pillH = 26;
+      var pillX = clamp(rx - pillW * 0.5, padL + 2, w - padR - pillW - 2);
+      var pillY = (ry - pillH - 12 < 6) ? (ry + 12) : (ry - pillH - 12);
+
+      roundedRectPath(ctx, pillX, pillY, pillW, pillH, 13);
+      ctx.fillStyle = 'rgba(11, 13, 18, 0.92)';
+      ctx.fill();
+      ctx.strokeStyle = rgba(ACCENT.lightRgb, 0.44);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(pillX + 11, pillY + pillH * 0.5, 3, 0, Math.PI * 2);
+      ctx.fillStyle = ACCENT.lightHex;
+      ctx.fill();
+
+      ctx.fillStyle = '#F5F4F1';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(moodStr, pillX + 19, pillY + pillH * 0.5 + 0.5);
+    }
+
+    // ── Bay 2: Liquid Glass Seek Scrubber ─────────────────────────────────
+    var slider = { value: 64, target: 64, vel: 0, dragging: false, lastText: '' };
+
+    function getSliderGeom() {
+      var w = sliderSurf.state.w;
+      var h = sliderSurf.state.h;
+      var padX = Math.max(24, Math.min(40, w * 0.095));
+      var trackL = padX;
+      var trackR = w - padX;
+      return {
+        w: w,
+        h: h,
+        trackL: trackL,
+        trackR: trackR,
+        trackW: Math.max(100, trackR - trackL),
+        trackY: Math.round(h * 0.44),
+        railH: 26
+      };
+    }
+
+    function syncSliderReadout(pct, force) {
+      var clamped = clamp(Math.round(pct), 0, 100);
+      var txt = formatTrackTime(clamped) + ' / 3:45';
+      if (force || txt !== slider.lastText) {
+        slider.lastText = txt;
+        if (sliderReadoutEl) sliderReadoutEl.textContent = txt;
+        sliderCanvas.setAttribute('aria-valuenow', String(clamped));
+        sliderCanvas.setAttribute('aria-valuetext', txt);
+      }
+    }
+
+    function setSliderFromX(clientX) {
+      var rect = sliderCanvas.getBoundingClientRect();
+      var g = getSliderGeom();
+      var norm = clamp((clientX - rect.left - g.trackL) / g.trackW, 0, 1);
+      slider.target = norm * 100;
+      if (isReducedMotion()) { slider.value = slider.target; slider.vel = 0; }
+      syncSliderReadout(slider.target, false);
+      requestTick();
+    }
+
+    sliderCanvas.addEventListener('pointerdown', function (e) {
+      slider.dragging = true;
+      try { sliderCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      setSliderFromX(e.clientX);
+    });
+    sliderCanvas.addEventListener('pointermove', function (e) {
+      if (!slider.dragging) return;
+      setSliderFromX(e.clientX);
+    });
+    sliderCanvas.addEventListener('pointerup', function (e) {
+      if (!slider.dragging) return;
+      slider.dragging = false;
+      try { if (sliderCanvas.hasPointerCapture(e.pointerId)) sliderCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    });
+    sliderCanvas.addEventListener('pointercancel', function () { slider.dragging = false; });
+    sliderCanvas.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 10 : 3;
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = slider.target + step;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = slider.target - step;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = 100;
+      if (next !== null) {
+        e.preventDefault();
+        slider.target = clamp(next, 0, 100);
+        if (isReducedMotion()) { slider.value = slider.target; slider.vel = 0; }
+        syncSliderReadout(slider.target, false);
+        requestTick();
+      }
+    });
+
+    function stepSlider(dt) {
+      if (isReducedMotion()) {
+        slider.value = slider.target;
+        slider.vel = 0;
+        syncSliderReadout(slider.value, false);
+        return false;
+      }
+      var k = slider.dragging ? 260 : 140;
+      var d = slider.dragging ? 24 : 18;
+      slider.vel += ((slider.target - slider.value) * k - slider.vel * d) * dt;
+      slider.value = clamp(slider.value + slider.vel * dt, 0, 100);
+      syncSliderReadout(slider.value, false);
+      var settled = Math.abs(slider.target - slider.value) < 0.04 && Math.abs(slider.vel) < 0.05;
+      if (settled) { slider.value = slider.target; slider.vel = 0; }
+      return !settled;
+    }
+
+    function drawSliderRail(ctx, g, fillEndX, isMagnified, isDark) {
+      var trackL = g.trackL, trackW = g.trackW, trackY = g.trackY, railH = g.railH;
+      var railTop = trackY - railH * 0.5;
+      var rad = railH * 0.5;
+
+      roundedRectPath(ctx, trackL, railTop, trackW, railH, rad);
+      var railGrad = ctx.createLinearGradient(0, railTop, 0, railTop + railH);
+      if (isDark) {
+        railGrad.addColorStop(0, '#10131A');
+        railGrad.addColorStop(0.55, '#191E28');
+        railGrad.addColorStop(1, '#202633');
+      } else {
+        railGrad.addColorStop(0, '#E8E6E0');
+        railGrad.addColorStop(0.55, '#F2F0EB');
+        railGrad.addColorStop(1, '#FAF9F6');
+      }
+      ctx.fillStyle = railGrad;
+      ctx.fill();
+
+      ctx.save();
+      roundedRectPath(ctx, trackL, railTop, trackW, railH, rad);
+      ctx.clip();
+
+      ctx.strokeStyle = isDark
+        ? (isMagnified ? 'rgba(226, 232, 240, 0.24)' : 'rgba(148, 163, 184, 0.16)')
+        : (isMagnified ? 'rgba(87, 91, 102, 0.28)' : 'rgba(130, 134, 146, 0.20)');
+      ctx.lineWidth = isMagnified ? 1.2 : 1;
+      for (var i = 1; i < 40; i++) {
+        var mx = trackL + (i / 40) * trackW;
+        var mh = i % 5 === 0 ? 7 : 4;
+        ctx.beginPath(); ctx.moveTo(mx, trackY - mh * 0.5); ctx.lineTo(mx, trackY + mh * 0.5); ctx.stroke();
+      }
+
+      var fillW = Math.max(0, fillEndX - trackL);
+      if (fillW > 1) {
+        var inset = 2;
+        var fh = railH - inset * 2;
+        roundedRectPath(ctx, trackL + inset, railTop + inset, Math.max(fh, fillW - inset), fh, fh * 0.5);
+        var fillGrad = ctx.createLinearGradient(trackL, 0, trackL + Math.max(60, fillW), 0);
+        fillGrad.addColorStop(0, ACCENT.deepHex);
+        fillGrad.addColorStop(0.68, ACCENT.midHex);
+        fillGrad.addColorStop(1, ACCENT.lightHex);
+        ctx.fillStyle = fillGrad;
+        ctx.fill();
+
+        roundedRectPath(ctx, trackL + inset + 3, railTop + inset + 1.5, Math.max(8, fillW - inset - 6), fh * 0.36, fh * 0.2);
+        var sheen = ctx.createLinearGradient(0, railTop + inset, 0, railTop + inset + fh * 0.45);
+        sheen.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+        sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = sheen;
+        ctx.fill();
+      }
+      ctx.restore();
+
+      roundedRectPath(ctx, trackL, railTop, trackW, railH, rad);
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(17, 18, 22, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    function renderSlider() {
+      var ctx = sliderSurf.ctx;
+      var g = getSliderGeom();
+      var w = g.w, h = g.h, trackL = g.trackL, trackW = g.trackW, trackY = g.trackY;
+      var isDark = getTheme() === 'dark';
+
+      ctx.clearRect(0, 0, w, h);
+
+      var thumbX = trackL + (slider.value / 100) * trackW;
+
+      // Ambient optical floor bounce
+      var floorGlow = ctx.createRadialGradient(thumbX, trackY + 18, 4, thumbX, trackY + 24, 88);
+      floorGlow.addColorStop(0, rgba(ACCENT.lightRgb, isDark ? 0.22 : 0.18));
+      floorGlow.addColorStop(0.55, rgba(ACCENT.deepRgb, 0.08));
+      floorGlow.addColorStop(1, rgba(ACCENT.deepRgb, 0));
+      ctx.fillStyle = floorGlow;
+      ctx.fillRect(trackL - 26, trackY - 12, trackW + 52, 72);
+
+      // Clean musical timestamp ruler (0:00, 1:15, 2:30, 3:45)
+      var tickY = trackY + 26;
+      var majorLabels = ['0:00', '1:15', '2:30', '3:45'];
+      for (var i = 0; i <= 15; i++) {
+        var u = i / 15;
+        var tx = trackL + u * trackW;
+        var isMajor = i % 5 === 0;
+        var nearThumb = Math.abs(tx - thumbX) < 32;
+        ctx.beginPath();
+        ctx.moveTo(tx, tickY);
+        ctx.lineTo(tx, tickY + (isMajor ? 8 : 4.5));
+        ctx.lineWidth = isMajor ? 1.25 : 1;
+        ctx.strokeStyle = nearThumb
+          ? rgba(ACCENT.lightRgb, isMajor ? 0.92 : 0.56)
+          : isDark
+            ? (isMajor ? 'rgba(245, 244, 241, 0.34)' : 'rgba(245, 244, 241, 0.14)')
+            : (isMajor ? 'rgba(17, 18, 22, 0.34)' : 'rgba(17, 18, 22, 0.16)');
+        ctx.stroke();
+
+        if (isMajor) {
+          var label = majorLabels[i / 5];
+          ctx.font = '500 12px "JetBrains Mono", ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = nearThumb
+            ? (isDark ? '#F5F4F1' : '#111216')
+            : (isDark ? '#9CA3AF' : '#575B66');
+          ctx.fillText(label, tx, tickY + 14);
+        }
+      }
+
+      drawSliderRail(ctx, g, thumbX, false, isDark);
+
+      // Convex Liquid-Glass Lens Capsule Thumb
+      var stretch = clamp(Math.abs(slider.vel) * 0.0018, 0, 0.13);
+      var capW = 62 * (1 + stretch);
+      var capH = 42 * (1 - stretch * 0.28);
+      var capX = thumbX - capW * 0.5;
+      var capY = trackY - capH * 0.5;
+      var capR = capH * 0.5;
+
+      // Grounded shadow + lens caustic
+      ctx.save();
+      ctx.fillStyle = isDark ? 'rgba(0, 0, 0, 0.38)' : 'rgba(17, 18, 22, 0.09)';
+      ctx.beginPath(); ctx.ellipse(thumbX, trackY + capH * 0.5 + 5, capW * 0.42, 5, 0, 0, Math.PI * 2); ctx.fill();
+      var caustic = ctx.createRadialGradient(thumbX, trackY + capH * 0.46, 2, thumbX, trackY + capH * 0.5 + 3, capW * 0.56);
+      caustic.addColorStop(0, rgba(ACCENT.lightRgb, 0.34));
+      caustic.addColorStop(0.55, rgba(ACCENT.deepRgb, 0.12));
+      caustic.addColorStop(1, rgba(ACCENT.deepRgb, 0));
+      ctx.fillStyle = caustic;
+      ctx.beginPath(); ctx.ellipse(thumbX, trackY + capH * 0.5 + 3, capW * 0.56, 8.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Clipped refracting lens interior
+      ctx.save();
+      roundedRectPath(ctx, capX, capY, capW, capH, capR);
+      ctx.clip();
+
+      ctx.fillStyle = isDark ? '#1A1F2B' : '#FFFFFF';
+      ctx.fillRect(capX, capY, capW, capH);
+
+      ctx.save();
+      var refractShift = clamp(slider.vel * 0.04, -4, 4);
+      ctx.translate(thumbX + refractShift, trackY);
+      ctx.scale(1.24, 1.14);
+      ctx.translate(-thumbX, -trackY);
+      drawSliderRail(ctx, g, thumbX + 4, true, isDark);
+      ctx.restore();
+
+      var meniscus = ctx.createRadialGradient(thumbX - 5, trackY, 2, thumbX, trackY, capW * 0.52);
+      meniscus.addColorStop(0, rgba(ACCENT.lightRgb, 0.24));
+      meniscus.addColorStop(0.55, isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.14)');
+      meniscus.addColorStop(1, isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(255, 255, 255, 0.54)');
+      ctx.fillStyle = meniscus;
+      ctx.fillRect(capX, capY, capW, capH);
+
+      var fresnel = ctx.createLinearGradient(0, capY, 0, capY + capH);
+      fresnel.addColorStop(0, isDark ? 'rgba(255, 255, 255, 0.36)' : 'rgba(255, 255, 255, 0.84)');
+      fresnel.addColorStop(0.24, 'rgba(255, 255, 255, 0.08)');
+      fresnel.addColorStop(0.76, 'rgba(255, 255, 255, 0.04)');
+      fresnel.addColorStop(1, isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(241, 240, 236, 0.68)');
+      ctx.fillStyle = fresnel;
+      ctx.fillRect(capX, capY, capW, capH);
+
+      // Specular top arc
+      var specW = capW * 0.66;
+      var specGrad = ctx.createLinearGradient(0, capY + 3, 0, capY + 12);
+      specGrad.addColorStop(0, isDark ? 'rgba(255, 255, 255, 0.52)' : 'rgba(255, 255, 255, 0.96)');
+      specGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      roundedRectPath(ctx, thumbX - specW * 0.5, capY + 3, specW, 8.5, 4);
+      ctx.fillStyle = specGrad;
+      ctx.fill();
+
+      // Delicate center reticle
+      ctx.beginPath();
+      ctx.moveTo(thumbX, trackY - 6.5);
+      ctx.lineTo(thumbX, trackY + 6.5);
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.42)' : 'rgba(17, 18, 22, 0.24)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.restore();
+
+      roundedRectPath(ctx, capX + 0.5, capY + 0.5, capW - 1, capH - 1, capR - 0.5);
+      var rimGrad = ctx.createLinearGradient(0, capY, 0, capY + capH);
+      rimGrad.addColorStop(0, isDark ? 'rgba(255, 255, 255, 0.52)' : 'rgba(255, 255, 255, 0.96)');
+      rimGrad.addColorStop(0.5, isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(17, 18, 22, 0.16)');
+      rimGrad.addColorStop(1, isDark ? 'rgba(45, 212, 158, 0.36)' : 'rgba(17, 18, 22, 0.22)');
+      ctx.strokeStyle = rimGrad;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    // ── Bay 3: Harmonic Pluckable Optical Filaments ───────────────────────
+    var strings = [];
+    for (var si = 0; si < 6; si++) {
+      strings.push({
+        index: si + 1,
+        amp: 0,
+        t: 0,
+        omega: 24 + si * 4.2,
+        gamma: 1.55,
+        beadU: 0,
+        beadDir: 1,
+        beadSpeed: 0.72 + si * 0.05
+      });
+    }
+    var strState = { down: false, prevX: null, prevY: null, keyCycle: 0, active: false };
+
+    function getStringsGeom() {
+      var w = stringsSurf.state.w;
+      var h = stringsSurf.state.h;
+      var x0 = 38;
+      var x1 = w - 20;
+      var yTop = 26;
+      var yBot = h - 22;
+      var ys = [];
+      for (var i = 0; i < strings.length; i++) {
+        ys.push(yTop + (i / (strings.length - 1)) * (yBot - yTop));
+      }
+      return { w: w, h: h, x0: x0, x1: x1, len: Math.max(80, x1 - x0), ys: ys };
+    }
+
+    function syncStringsReadout(active, force) {
+      if (!force && active === strState.active) return;
+      strState.active = active;
+      if (stringsReadoutEl) {
+        stringsReadoutEl.textContent = active
+          ? t('home.tactile.stringsActive', 'Resonating')
+          : t('home.tactile.stringsIdle', '6 strings · ready');
+      }
+    }
+
+    function pluckString(idx, strength, startU, dir) {
+      var s = strings[idx];
+      if (!s) return;
+      s.amp = clamp(strength || 15, 10, 19);
+      s.t = 0;
+      s.beadU = clamp(startU !== undefined ? startU : 0.06, 0.02, 0.98);
+      s.beadDir = dir || (s.beadU > 0.5 ? -1 : 1);
+      syncStringsReadout(true, false);
+      requestTick();
+    }
+
+    function handleStringPointer(x, y, isClick) {
+      var g = getStringsGeom();
+      var u = clamp((x - g.x0) / g.len, 0.04, 0.96);
+      if (isClick) {
+        var best = 0, bestD = Infinity;
+        for (var i = 0; i < g.ys.length; i++) {
+          var d = Math.abs(y - g.ys[i]);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        if (bestD <= 26) pluckString(best, 16, u, u > 0.5 ? -1 : 1);
+        return;
+      }
+      if (strState.prevY !== null && x >= g.x0 - 8 && x <= g.x1 + 8) {
+        var dy = Math.abs(y - strState.prevY);
+        var strength = clamp(12 + dy * 0.42, 12, 18.5);
+        for (var j = 0; j < g.ys.length; j++) {
+          var sy = g.ys[j];
+          if ((strState.prevY <= sy && y >= sy) || (strState.prevY >= sy && y <= sy)) {
+            pluckString(j, strength, u, x >= (strState.prevX || x) ? 1 : -1);
+          }
+        }
+      }
+    }
+
+    stringsCanvas.addEventListener('pointerdown', function (e) {
+      strState.down = true;
+      try { stringsCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      var r = stringsCanvas.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      strState.prevX = x; strState.prevY = y;
+      handleStringPointer(x, y, true);
+    });
+    stringsCanvas.addEventListener('pointermove', function (e) {
+      var r = stringsCanvas.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      if (strState.down || e.pointerType === 'mouse') {
+        handleStringPointer(x, y, false);
+      }
+      strState.prevX = x; strState.prevY = y;
+    });
+    stringsCanvas.addEventListener('pointerup', function (e) {
+      strState.down = false;
+      try { if (stringsCanvas.hasPointerCapture(e.pointerId)) stringsCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    });
+    stringsCanvas.addEventListener('pointerleave', function () {
+      strState.down = false; strState.prevX = null; strState.prevY = null;
+    });
+    stringsCanvas.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        var idx = strState.keyCycle % strings.length;
+        strState.keyCycle += 1;
+        pluckString(idx, 16, 0.08, 1);
+      }
+    });
+
+    function stepStrings(dt) {
+      var anyActive = false;
+      var rm = isReducedMotion();
+      for (var i = 0; i < strings.length; i++) {
+        var s = strings[i];
+        if (s.amp <= 0) continue;
+        s.t += dt;
+        if (rm) {
+          if (s.t > 0.9) s.amp = 0;
+          else anyActive = true;
+          continue;
+        }
+        s.beadU += s.beadDir * s.beadSpeed * dt;
+        if (s.beadU > 0.98) { s.beadU = 0.98; s.beadDir = -1; }
+        else if (s.beadU < 0.02) { s.beadU = 0.02; s.beadDir = 1; }
+        if (s.amp * Math.exp(-s.gamma * s.t) < 0.08) s.amp = 0;
+        else anyActive = true;
+      }
+      syncStringsReadout(anyActive, false);
+      return anyActive;
+    }
+
+    function renderStrings() {
+      var ctx = stringsSurf.ctx;
+      var g = getStringsGeom();
+      var w = g.w, h = g.h, x0 = g.x0, x1 = g.x1, len = g.len, ys = g.ys;
+      var rm = isReducedMotion();
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle vertical reference hairlines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.07)';
+      ctx.lineWidth = 1;
+      for (var k = 1; k <= 3; k++) {
+        var gx = Math.round(x0 + (k / 4) * len) + 0.5;
+        ctx.beginPath(); ctx.moveTo(gx, 14); ctx.lineTo(gx, h - 12); ctx.stroke();
+      }
+
+      for (var i = 0; i < strings.length; i++) {
+        var s = strings[i];
+        var baseY = ys[i];
+        var env = s.amp > 0
+          ? (rm ? clamp(1 - s.t / 0.9, 0, 1) * 0.72 : clamp((s.amp * Math.exp(-s.gamma * s.t)) / 14, 0, 1))
+          : 0;
+
+        ctx.font = '500 12px "JetBrains Mono", ui-monospace, monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = env > 0.05 ? '#F5F4F1' : 'rgba(156, 163, 175, 0.58)';
+        ctx.fillText(pad2(s.index), 8, baseY + 0.5);
+
+        if (env <= 0.01) {
+          ctx.beginPath();
+          ctx.moveTo(x0, baseY);
+          ctx.lineTo(x1, baseY);
+          ctx.strokeStyle = 'rgba(156, 163, 175, 0.28)';
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+        } else {
+          var waveY = function (u) {
+            if (rm) return 0;
+            var p1 = s.amp * Math.sin(Math.PI * u) * Math.cos(s.omega * s.t) * Math.exp(-s.gamma * s.t);
+            var p2 = s.amp * 0.16 * Math.sin(2 * Math.PI * u) * Math.cos(s.omega * 2.04 * s.t) * Math.exp(-s.gamma * 1.55 * s.t);
+            return p1 + p2;
+          };
+          var traceStr = function () {
+            ctx.beginPath();
+            for (var seg = 0; seg <= 64; seg++) {
+              var u = seg / 64;
+              var sx = x0 + u * len;
+              var sy = baseY + waveY(u);
+              if (seg === 0) ctx.moveTo(sx, sy);
+              else ctx.lineTo(sx, sy);
+            }
+          };
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          traceStr(); ctx.strokeStyle = rgba(ACCENT.lightRgb, 0.18 * env); ctx.lineWidth = 9; ctx.stroke();
+          traceStr(); ctx.strokeStyle = rgba(ACCENT.lightRgb, 0.28 + 0.56 * env); ctx.lineWidth = 3; ctx.stroke();
+          traceStr(); ctx.strokeStyle = rgba(ACCENT.coreRgb, 0.48 + 0.52 * env); ctx.lineWidth = 1.4; ctx.stroke();
+
+          var bx = x0 + s.beadU * len;
+          var by = baseY + waveY(s.beadU);
+          var beadGlow = ctx.createRadialGradient(bx, by, 1, bx, by, 16);
+          beadGlow.addColorStop(0, rgba(ACCENT.coreRgb, 0.94 * env));
+          beadGlow.addColorStop(0.36, rgba(ACCENT.lightRgb, 0.46 * env));
+          beadGlow.addColorStop(1, rgba(ACCENT.deepRgb, 0));
+          ctx.fillStyle = beadGlow;
+          ctx.beginPath(); ctx.arc(bx, by, 16, 0, Math.PI * 2); ctx.fill();
+
+          ctx.beginPath(); ctx.arc(bx, by, 2.6, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        }
+
+        // Endpoint anchor nodes
+        var anchors = [x0, x1];
+        for (var a = 0; a < anchors.length; a++) {
+          var ax = anchors[a];
+          ctx.beginPath(); ctx.arc(ax, baseY, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = '#08090C'; ctx.fill();
+          ctx.strokeStyle = env > 0.05 ? rgba(ACCENT.lightRgb, 0.6 + 0.4 * env) : 'rgba(156, 163, 175, 0.36)';
+          ctx.lineWidth = 1.2; ctx.stroke();
+
+          ctx.beginPath(); ctx.arc(ax, baseY, 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = env > 0.05 ? ACCENT.coreHex : 'rgba(156, 163, 175, 0.52)';
+          ctx.fill();
+        }
+      }
+    }
+
+    function renderAll() {
+      renderCurve();
+      renderSlider();
+      renderStrings();
+    }
+
+    function tick(now) {
+      rafId = 0;
+      if (!isVisible || isDocHidden) { lastTs = 0; return; }
+      var dt = lastTs ? Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000)) : 0.016;
+      lastTs = now;
+
+      var busyA = stepCurve(dt);
+      var busyB = stepSlider(dt);
+      var busyC = stepStrings(dt);
+      renderAll();
+
+      if (busyA || busyB || busyC) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        lastTs = 0; // Strict 0fps idle sleep
+      }
+    }
+
+    function requestTick() {
+      if (!isVisible || isDocHidden) return;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        if (!isVisible && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+          lastTs = 0;
+        } else if (isVisible) {
+          renderAll();
+        }
+      }, { threshold: 0.01 });
+      io.observe(root);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      isDocHidden = document.hidden;
+      if (isDocHidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        lastTs = 0;
+      } else if (!isDocHidden && isVisible) {
+        renderAll();
+      }
+    });
+
+    onThemeChange(function () { renderAll(); });
+    onLangChange(function () {
+      syncCurveReadout(curve.u, true);
+      syncSliderReadout(slider.value, true);
+      syncStringsReadout(strState.active, true);
+      renderAll();
+    });
+
+    syncCurveReadout(curve.u, true);
+    syncSliderReadout(slider.value, true);
+    syncStringsReadout(false, true);
+    renderAll();
+  }
+
+  /* ==========================================================================
      PUBLIC ENTRYPOINT
      ========================================================================== */
   var initialized = false;
@@ -2021,6 +3003,7 @@
 
     initFlutedHero();
     initParticleCards();
+    initTactileInstruments();
     var lightbox = createLightboxController();
     initDesktopDeck(lightbox);
     initMobilePortal(lightbox);
