@@ -33,8 +33,9 @@ window.MUSICO_I18N.zh = {
   "home.hero.cta": "下载 Musico",
   "home.hero.guide": "阅读使用指南",
   "home.hero.platforms": "Mac · iPhone · iPad · Android · Windows",
-  "home.hero.zoomAria": "放大查看 Mac 端界面截图",
-  "home.hero.zoomHint": "查看原图",
+  "home.hero.filmAria": "Musico 界面演示影片",
+  "home.hero.pauseAria": "暂停演示影片",
+  "home.hero.playAria": "播放演示影片",
 
   /* Home — Three Feature Pillars */
   "home.pillars.title": "为自己整理曲库的人而做",
@@ -51,7 +52,7 @@ window.MUSICO_I18N.zh = {
 
   /* Home — Tactile Sound Craft Strip */
   "home.tactile.title": "声音与触感，都调到顺手",
-  "home.tactile.sub": "拖动声学曲线、滑动玻璃进度条，或轻拂琴弦。未触碰时一切安静静止，指尖落上去才会回应。",
+  "home.tactile.sub": "拖动声学曲线、滑动玻璃进度条，或旋动睡眠定时转盘。未触碰时一切安静静止，指尖落上去才会回应。",
   "home.tactile.b1.label": "声音曲线",
   "home.tactile.b1.title": "调出顺耳的声底",
   "home.tactile.b1.desc": "在温暖、均衡、人声与明亮之间平滑切换，不必对着密密麻麻的推子犯愁。",
@@ -64,12 +65,13 @@ window.MUSICO_I18N.zh = {
   "home.tactile.b2.title": "稳稳停在想听的那一句",
   "home.tactile.b2.desc": "顺滑的玻璃滑块紧跟指尖或光标，再长的专辑曲目也能轻松跳到想听的位置。",
   "home.tactile.b2.aria": "曲目进度玻璃滑块",
-  "home.tactile.b3.label": "弦音共鸣",
-  "home.tactile.b3.title": "轻拂琴弦，感受自然回落",
-  "home.tactile.b3.desc": "划过六根光弦或按空格键拨动。画面随触碰自然起落，余韵散去便彻底安静。",
-  "home.tactile.b3.aria": "可拨动的光弦。划过、点击或按空格键即可拨动。",
-  "home.tactile.stringsIdle": "六弦待命",
-  "home.tactile.stringsActive": "共鸣中",
+  "home.tactile.b3.label": "睡眠定时",
+  "home.tactile.b3.title": "定好时间，安心入睡",
+  "home.tactile.b3.desc": "轻轻旋动玻璃转盘，按设定分钟数自动暂停，或在当前这首歌播完后安静收尾。",
+  "home.tactile.b3.aria": "睡眠定时转盘。拖动旋转、滚动滚轮或按方向键即可调节。",
+  "home.tactile.timerOff": "关闭",
+  "home.tactile.timerMin": "{n} 分钟",
+  "home.tactile.timerEnd": "播完当前曲目",
 
   /* Home — Quiet-Details 4-Column Index */
   "home.details.title": "每天听歌时用得上的小细节",

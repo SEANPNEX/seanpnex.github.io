@@ -174,88 +174,88 @@
       var h = SCENE_H;
 
       if (polarity === 'dark') {
-        // Peacock Jewel + Ocean Depths + Warm Amber Studio Rim
+        // Deep Matte Obsidian + Smoked Burnt Copper + Warm Amber Studio Rim
         var bg = ctx.createLinearGradient(w * 0.08, h * 0.94, w * 0.92, h * 0.06);
-        bg.addColorStop(0, '#070A10');
-        bg.addColorStop(0.38, '#0C232B');
-        bg.addColorStop(0.72, '#143D48');
-        bg.addColorStop(1, '#1A295E');
+        bg.addColorStop(0, '#08090D');
+        bg.addColorStop(0.42, '#131012');
+        bg.addColorStop(0.76, '#231510');
+        bg.addColorStop(1, '#120E12');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, w, h);
 
-        // Luminous Musico emerald caustic pool on upper-right
-        var emeraldGlow = ctx.createRadialGradient(w * 0.72, h * 0.42, 24, w * 0.72, h * 0.44, w * 0.48);
-        emeraldGlow.addColorStop(0, 'rgba(34, 197, 139, 0.52)');
-        emeraldGlow.addColorStop(0.42, 'rgba(20, 118, 94, 0.32)');
-        emeraldGlow.addColorStop(1, 'rgba(7, 10, 16, 0)');
-        ctx.fillStyle = emeraldGlow;
+        // Warm vermilion-copper caustic pool upper-right
+        var copperGlow = ctx.createRadialGradient(w * 0.74, h * 0.36, 24, w * 0.74, h * 0.40, w * 0.50);
+        copperGlow.addColorStop(0, 'rgba(240, 98, 24, 0.44)');
+        copperGlow.addColorStop(0.44, 'rgba(185, 55, 7, 0.24)');
+        copperGlow.addColorStop(1, 'rgba(8, 9, 13, 0)');
+        ctx.fillStyle = copperGlow;
         ctx.fillRect(0, 0, w, h);
 
-        // Warm amber-vermilion studio lamp highlight on right edge
-        var amberPillar = ctx.createRadialGradient(w * 0.90, h * 0.22, 18, w * 0.88, h * 0.28, w * 0.36);
-        amberPillar.addColorStop(0, 'rgba(244, 158, 78, 0.48)');
-        amberPillar.addColorStop(0.46, 'rgba(214, 96, 42, 0.24)');
-        amberPillar.addColorStop(1, 'rgba(7, 10, 16, 0)');
+        // Warm amber-gold architectural highlight
+        var amberPillar = ctx.createRadialGradient(w * 0.88, h * 0.22, 18, w * 0.86, h * 0.28, w * 0.36);
+        amberPillar.addColorStop(0, 'rgba(251, 191, 36, 0.36)');
+        amberPillar.addColorStop(0.48, 'rgba(217, 119, 6, 0.18)');
+        amberPillar.addColorStop(1, 'rgba(8, 9, 13, 0)');
         ctx.fillStyle = amberPillar;
         ctx.fillRect(0, 0, w, h);
 
-        // Deep cobalt-slate anchor on lower-left
-        var leftWash = ctx.createRadialGradient(w * 0.16, h * 0.82, 20, w * 0.18, h * 0.80, w * 0.44);
-        leftWash.addColorStop(0, 'rgba(38, 86, 178, 0.34)');
-        leftWash.addColorStop(1, 'rgba(7, 10, 16, 0)');
+        // Subtle warm bronze counter-glow on lower-left
+        var leftWash = ctx.createRadialGradient(w * 0.18, h * 0.82, 20, w * 0.20, h * 0.80, w * 0.42);
+        leftWash.addColorStop(0, 'rgba(168, 92, 46, 0.22)');
+        leftWash.addColorStop(1, 'rgba(8, 9, 13, 0)');
         ctx.fillStyle = leftWash;
         ctx.fillRect(0, 0, w, h);
 
         drawSilkFold(ctx, w, h, {
-          shadow: 'rgba(4, 10, 18, 0.54)',
-          veil: 'rgba(45, 212, 164, 0.22)',
-          mid: 'rgba(236, 196, 132, 0.28)',
-          core: 'rgba(255, 245, 224, 0.34)',
-          echo: 'rgba(34, 197, 139, 0.18)'
+          shadow: 'rgba(6, 7, 10, 0.58)',
+          veil: 'rgba(240, 98, 24, 0.20)',
+          mid: 'rgba(251, 191, 36, 0.26)',
+          core: 'rgba(254, 243, 199, 0.34)',
+          echo: 'rgba(217, 119, 6, 0.16)'
         });
 
         addSubtleGrain(ctx, w, h, 6, 4041);
       } else {
-        // Warm Amber Silk + Sunlit Terracotta & Sage Mineral Caustic Field
+        // Warm Mineral Porcelain + Sunlit Amber Silk & Terracotta Caustic Field
         var lbg = ctx.createLinearGradient(w * 0.10, h * 0.92, w * 0.92, h * 0.08);
         lbg.addColorStop(0, '#F7F3EA');
-        lbg.addColorStop(0.36, '#EFE0C7');
-        lbg.addColorStop(0.70, '#DFA476');
-        lbg.addColorStop(1, '#7D4B3A');
+        lbg.addColorStop(0.38, '#F1E2CA');
+        lbg.addColorStop(0.74, '#E4B184');
+        lbg.addColorStop(1, '#9E583A');
         ctx.fillStyle = lbg;
         ctx.fillRect(0, 0, w, h);
 
-        // Sunlit terracotta-amber caustic pool behind right-hand preview
-        var warmSweep = ctx.createRadialGradient(w * 0.80, h * 0.30, 22, w * 0.78, h * 0.36, w * 0.48);
-        warmSweep.addColorStop(0, 'rgba(240, 108, 44, 0.58)');
-        warmSweep.addColorStop(0.42, 'rgba(230, 148, 84, 0.38)');
-        warmSweep.addColorStop(0.76, 'rgba(196, 144, 102, 0.16)');
+        // Sunlit vermilion-amber caustic pool upper-right
+        var warmSweep = ctx.createRadialGradient(w * 0.80, h * 0.28, 22, w * 0.78, h * 0.34, w * 0.48);
+        warmSweep.addColorStop(0, 'rgba(240, 98, 24, 0.50)');
+        warmSweep.addColorStop(0.42, 'rgba(244, 152, 74, 0.34)');
+        warmSweep.addColorStop(0.76, 'rgba(214, 158, 108, 0.16)');
         warmSweep.addColorStop(1, 'rgba(247, 243, 234, 0)');
         ctx.fillStyle = warmSweep;
         ctx.fillRect(0, 0, w, h);
 
-        // Crisp alabaster-champagne mist anchoring lower-left typography
-        var ivoryCorner = ctx.createRadialGradient(w * 0.14, h * 0.84, 24, w * 0.16, h * 0.82, w * 0.52);
+        // Crisp alabaster-champagne mist anchoring center-left typography
+        var ivoryCorner = ctx.createRadialGradient(w * 0.18, h * 0.78, 24, w * 0.20, h * 0.76, w * 0.54);
         ivoryCorner.addColorStop(0, 'rgba(252, 249, 242, 0.94)');
-        ivoryCorner.addColorStop(0.55, 'rgba(247, 242, 232, 0.58)');
+        ivoryCorner.addColorStop(0.55, 'rgba(247, 242, 232, 0.62)');
         ivoryCorner.addColorStop(1, 'rgba(247, 242, 232, 0)');
         ctx.fillStyle = ivoryCorner;
         ctx.fillRect(0, 0, w, h);
 
-        // Botanical sage-emerald counter-tone on lower right
-        var sageMist = ctx.createRadialGradient(w * 0.64, h * 0.86, 20, w * 0.64, h * 0.86, w * 0.40);
-        sageMist.addColorStop(0, 'rgba(34, 168, 120, 0.34)');
-        sageMist.addColorStop(0.55, 'rgba(64, 152, 118, 0.14)');
-        sageMist.addColorStop(1, 'rgba(247, 243, 234, 0)');
-        ctx.fillStyle = sageMist;
+        // Warm honey-amber secondary bounce on lower right
+        var amberEcho = ctx.createRadialGradient(w * 0.66, h * 0.84, 20, w * 0.66, h * 0.84, w * 0.42);
+        amberEcho.addColorStop(0, 'rgba(245, 158, 11, 0.26)');
+        amberEcho.addColorStop(0.55, 'rgba(232, 166, 98, 0.14)');
+        amberEcho.addColorStop(1, 'rgba(247, 243, 234, 0)');
+        ctx.fillStyle = amberEcho;
         ctx.fillRect(0, 0, w, h);
 
         drawSilkFold(ctx, w, h, {
-          shadow: 'rgba(116, 62, 40, 0.24)',
-          veil: 'rgba(255, 246, 230, 0.44)',
-          mid: 'rgba(255, 250, 240, 0.56)',
-          core: 'rgba(255, 255, 255, 0.72)',
-          echo: 'rgba(38, 168, 122, 0.20)'
+          shadow: 'rgba(128, 64, 34, 0.22)',
+          veil: 'rgba(255, 246, 230, 0.46)',
+          mid: 'rgba(255, 250, 240, 0.58)',
+          core: 'rgba(255, 255, 255, 0.74)',
+          echo: 'rgba(240, 128, 56, 0.18)'
         });
 
         addSubtleGrain(ctx, w, h, 5, 3031);
@@ -2069,10 +2069,10 @@
   }
 
   /* ==========================================================================
-     6. PATTERN 09 — TACTILE SOUND CRAFT STRIP (SILENT CANVAS2D INSTRUMENTS)
+     6. PATTERN 09 — TACTILE PLAYBACK TRIPTYCH (UNIFIED VERMILION / AMBER)
         - Bay 1 (Obsidian): Optical Curve Sound-Shaper (plain-language moods)
         - Bay 2 (Ceramic / Smoked Slate): Liquid Glass Seek Scrubber (track time)
-        - Bay 3 (Obsidian): Harmonic Pluckable Optical Filaments (6 strings)
+        - Bay 3 (Obsidian): Radial Glass Sleep Timer Dial (Off / 5-60m / End)
         Strict 0fps idle sleep, DPR <= 2, keyboard + pointer capture, silent.
      ========================================================================== */
   function initTactileInstruments() {
@@ -2083,19 +2083,20 @@
     var curveReadoutEl = document.getElementById('inst-curve-readout');
     var sliderCanvas = document.getElementById('inst-slider-canvas');
     var sliderReadoutEl = document.getElementById('inst-slider-readout');
-    var stringsCanvas = document.getElementById('inst-strings-canvas');
-    var stringsReadoutEl = document.getElementById('inst-strings-readout');
-    if (!curveCanvas || !sliderCanvas || !stringsCanvas) return;
+    var dialCanvas = document.getElementById('inst-dial-canvas');
+    var dialReadoutEl = document.getElementById('inst-dial-readout');
+    if (!curveCanvas || !sliderCanvas || !dialCanvas) return;
 
     var ACCENT = {
-      lightHex: '#2DD49E',
-      midHex: '#22C58B',
-      deepHex: '#0F8F63',
-      coreHex: '#D1FAE5',
-      lightRgb: [45, 212, 158],
-      deepRgb: [15, 143, 99],
-      coreRgb: [209, 250, 229],
-      warmRgb: [240, 154, 88]
+      lightHex: '#FBBF24',
+      midHex: '#F06218',
+      deepHex: '#B93707',
+      coreHex: '#FEF3C7',
+      lightRgb: [251, 191, 36],
+      midRgb: [240, 98, 24],
+      deepRgb: [185, 55, 7],
+      coreRgb: [254, 243, 199],
+      warmRgb: [240, 98, 24]
     };
 
     function rgba(rgb, a) {
@@ -2169,7 +2170,7 @@
 
     var curveSurf = setupCanvas(curveCanvas);
     var sliderSurf = setupCanvas(sliderCanvas);
-    var stringsSurf = setupCanvas(stringsCanvas);
+    var dialSurf = setupCanvas(dialCanvas);
 
     // ── Bay 1: Optical Curve Sound-Shaper ─────────────────────────────────
     var curve = { u: 0.58, targetU: 0.58, vel: 0, scrubbing: false, lastText: '' };
@@ -2702,233 +2703,296 @@
       var rimGrad = ctx.createLinearGradient(0, capY, 0, capY + capH);
       rimGrad.addColorStop(0, isDark ? 'rgba(255, 255, 255, 0.52)' : 'rgba(255, 255, 255, 0.96)');
       rimGrad.addColorStop(0.5, isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(17, 18, 22, 0.16)');
-      rimGrad.addColorStop(1, isDark ? 'rgba(45, 212, 158, 0.36)' : 'rgba(17, 18, 22, 0.22)');
+      rimGrad.addColorStop(1, isDark ? rgba(ACCENT.lightRgb, 0.36) : 'rgba(17, 18, 22, 0.22)');
       ctx.strokeStyle = rimGrad;
       ctx.lineWidth = 1.2;
       ctx.stroke();
     }
 
-    // ── Bay 3: Harmonic Pluckable Optical Filaments ───────────────────────
-    var strings = [];
-    for (var si = 0; si < 6; si++) {
-      strings.push({
-        index: si + 1,
-        amp: 0,
-        t: 0,
-        omega: 24 + si * 4.2,
-        gamma: 1.55,
-        beadU: 0,
-        beadDir: 1,
-        beadSpeed: 0.72 + si * 0.05
-      });
-    }
-    var strState = { down: false, prevX: null, prevY: null, keyCycle: 0, active: false };
+    // ── Bay 3: Radial Glass Sleep Timer Dial (Pattern 09 Bay 05) ──────────
+    var dial = { angle: 168, target: 168, vel: 0, dragging: false, lastText: '' };
 
-    function getStringsGeom() {
-      var w = stringsSurf.state.w;
-      var h = stringsSurf.state.h;
-      var x0 = 38;
-      var x1 = w - 20;
-      var yTop = 26;
-      var yBot = h - 22;
-      var ys = [];
-      for (var i = 0; i < strings.length; i++) {
-        ys.push(yTop + (i / (strings.length - 1)) * (yBot - yTop));
+    function normDeg(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+
+    function shortestAngleDelta(fromDeg, toDeg) {
+      var diff = normDeg(toDeg) - normDeg(fromDeg);
+      if (diff > 180) diff -= 360;
+      if (diff < -180) diff += 360;
+      return diff;
+    }
+
+    function describeSleepTimer(deg) {
+      var d = normDeg(deg);
+      if (d < 12) {
+        return { text: t('home.tactile.timerOff', 'Off'), mins: 0 };
       }
-      return { w: w, h: h, x0: x0, x1: x1, len: Math.max(80, x1 - x0), ys: ys };
-    }
-
-    function syncStringsReadout(active, force) {
-      if (!force && active === strState.active) return;
-      strState.active = active;
-      if (stringsReadoutEl) {
-        stringsReadoutEl.textContent = active
-          ? t('home.tactile.stringsActive', 'Resonating')
-          : t('home.tactile.stringsIdle', '6 strings · ready');
+      if (d >= 336) {
+        return { text: t('home.tactile.timerEnd', 'End of track'), mins: 60 };
       }
+      var mins = clamp(Math.round((d / 336) * 60), 5, 60);
+      var tpl = t('home.tactile.timerMin', '{n} min');
+      return { text: tpl.replace('{n}', String(mins)), mins: mins };
     }
 
-    function pluckString(idx, strength, startU, dir) {
-      var s = strings[idx];
-      if (!s) return;
-      s.amp = clamp(strength || 15, 10, 19);
-      s.t = 0;
-      s.beadU = clamp(startU !== undefined ? startU : 0.06, 0.02, 0.98);
-      s.beadDir = dir || (s.beadU > 0.5 ? -1 : 1);
-      syncStringsReadout(true, false);
+    function syncDialReadout(deg, force) {
+      var info = describeSleepTimer(deg);
+      if (force || info.text !== dial.lastText) {
+        dial.lastText = info.text;
+        if (dialReadoutEl) dialReadoutEl.textContent = info.text;
+        dialCanvas.setAttribute('aria-valuetext', info.text);
+      }
+      dialCanvas.setAttribute('aria-valuenow', String(info.mins));
+    }
+
+    function setDialFromPointer(clientX, clientY) {
+      var rect = dialCanvas.getBoundingClientRect();
+      var dx = clientX - rect.left - rect.width * 0.5;
+      var dy = clientY - rect.top - rect.height * 0.5;
+      var deg = normDeg((Math.atan2(dy, dx) * 180) / Math.PI + 90);
+      dial.target = deg;
+      if (isReducedMotion()) { dial.angle = deg; dial.vel = 0; }
+      syncDialReadout(deg, false);
       requestTick();
     }
 
-    function handleStringPointer(x, y, isClick) {
-      var g = getStringsGeom();
-      var u = clamp((x - g.x0) / g.len, 0.04, 0.96);
-      if (isClick) {
-        var best = 0, bestD = Infinity;
-        for (var i = 0; i < g.ys.length; i++) {
-          var d = Math.abs(y - g.ys[i]);
-          if (d < bestD) { bestD = d; best = i; }
-        }
-        if (bestD <= 26) pluckString(best, 16, u, u > 0.5 ? -1 : 1);
-        return;
-      }
-      if (strState.prevY !== null && x >= g.x0 - 8 && x <= g.x1 + 8) {
-        var dy = Math.abs(y - strState.prevY);
-        var strength = clamp(12 + dy * 0.42, 12, 18.5);
-        for (var j = 0; j < g.ys.length; j++) {
-          var sy = g.ys[j];
-          if ((strState.prevY <= sy && y >= sy) || (strState.prevY >= sy && y <= sy)) {
-            pluckString(j, strength, u, x >= (strState.prevX || x) ? 1 : -1);
-          }
-        }
-      }
-    }
-
-    stringsCanvas.addEventListener('pointerdown', function (e) {
-      strState.down = true;
-      try { stringsCanvas.setPointerCapture(e.pointerId); } catch (err) {}
-      var r = stringsCanvas.getBoundingClientRect();
-      var x = e.clientX - r.left, y = e.clientY - r.top;
-      strState.prevX = x; strState.prevY = y;
-      handleStringPointer(x, y, true);
+    dialCanvas.addEventListener('pointerdown', function (e) {
+      dial.dragging = true;
+      try { dialCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      setDialFromPointer(e.clientX, e.clientY);
     });
-    stringsCanvas.addEventListener('pointermove', function (e) {
-      var r = stringsCanvas.getBoundingClientRect();
-      var x = e.clientX - r.left, y = e.clientY - r.top;
-      if (strState.down || e.pointerType === 'mouse') {
-        handleStringPointer(x, y, false);
-      }
-      strState.prevX = x; strState.prevY = y;
+    dialCanvas.addEventListener('pointermove', function (e) {
+      if (!dial.dragging) return;
+      setDialFromPointer(e.clientX, e.clientY);
     });
-    stringsCanvas.addEventListener('pointerup', function (e) {
-      strState.down = false;
-      try { if (stringsCanvas.hasPointerCapture(e.pointerId)) stringsCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    dialCanvas.addEventListener('pointerup', function (e) {
+      if (!dial.dragging) return;
+      dial.dragging = false;
+      try { if (dialCanvas.hasPointerCapture(e.pointerId)) dialCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
     });
-    stringsCanvas.addEventListener('pointerleave', function () {
-      strState.down = false; strState.prevX = null; strState.prevY = null;
-    });
-    stringsCanvas.addEventListener('keydown', function (e) {
-      if (e.key === ' ' || e.key === 'Enter') {
+    dialCanvas.addEventListener('pointercancel', function () { dial.dragging = false; });
+    dialCanvas.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var delta = e.deltaY > 0 ? 6 : -6;
+      dial.target = normDeg(dial.target + delta);
+      if (isReducedMotion()) { dial.angle = dial.target; dial.vel = 0; }
+      syncDialReadout(dial.target, false);
+      requestTick();
+    }, { passive: false });
+    dialCanvas.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 18 : 6;
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = normDeg(dial.target + step);
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = normDeg(dial.target - step);
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = 342;
+      if (next !== null) {
         e.preventDefault();
-        var idx = strState.keyCycle % strings.length;
-        strState.keyCycle += 1;
-        pluckString(idx, 16, 0.08, 1);
+        dial.target = next;
+        if (isReducedMotion()) { dial.angle = dial.target; dial.vel = 0; }
+        syncDialReadout(dial.target, false);
+        requestTick();
       }
     });
 
-    function stepStrings(dt) {
-      var anyActive = false;
-      var rm = isReducedMotion();
-      for (var i = 0; i < strings.length; i++) {
-        var s = strings[i];
-        if (s.amp <= 0) continue;
-        s.t += dt;
-        if (rm) {
-          if (s.t > 0.9) s.amp = 0;
-          else anyActive = true;
-          continue;
-        }
-        s.beadU += s.beadDir * s.beadSpeed * dt;
-        if (s.beadU > 0.98) { s.beadU = 0.98; s.beadDir = -1; }
-        else if (s.beadU < 0.02) { s.beadU = 0.02; s.beadDir = 1; }
-        if (s.amp * Math.exp(-s.gamma * s.t) < 0.08) s.amp = 0;
-        else anyActive = true;
+    function stepDial(dt) {
+      if (isReducedMotion()) {
+        dial.angle = normDeg(dial.target);
+        dial.vel = 0;
+        syncDialReadout(dial.angle, false);
+        return false;
       }
-      syncStringsReadout(anyActive, false);
-      return anyActive;
+      var diff = shortestAngleDelta(dial.angle, dial.target);
+      var k = dial.dragging ? 240 : 120;
+      var d = dial.dragging ? 24 : 17;
+      dial.vel += (diff * k - dial.vel * d) * dt;
+      dial.angle = normDeg(dial.angle + dial.vel * dt);
+      syncDialReadout(dial.angle, false);
+      var settled = Math.abs(diff) < 0.08 && Math.abs(dial.vel) < 0.1;
+      if (settled) { dial.angle = normDeg(dial.target); dial.vel = 0; }
+      return !settled;
     }
 
-    function renderStrings() {
-      var ctx = stringsSurf.ctx;
-      var g = getStringsGeom();
-      var w = g.w, h = g.h, x0 = g.x0, x1 = g.x1, len = g.len, ys = g.ys;
-      var rm = isReducedMotion();
-
+    function renderDial() {
+      var ctx = dialSurf.ctx;
+      var w = dialSurf.state.w;
+      var h = dialSurf.state.h;
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle vertical reference hairlines
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.07)';
-      ctx.lineWidth = 1;
-      for (var k = 1; k <= 3; k++) {
-        var gx = Math.round(x0 + (k / 4) * len) + 0.5;
-        ctx.beginPath(); ctx.moveTo(gx, 14); ctx.lineTo(gx, h - 12); ctx.stroke();
+      var cx = w * 0.5;
+      var cy = h * 0.5;
+      var rOuter = Math.min(w, h) * 0.35;
+      var rKnob = rOuter * 0.64;
+      var angleRad = ((dial.angle - 90) * Math.PI) / 180;
+
+      // 1. Warm Amber/Vermilion directional ambient fan beneath the knob
+      var fanHalf = 0.60;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, rOuter - 4, angleRad - fanHalf, angleRad + fanHalf);
+      ctx.closePath();
+      var fanGrad = ctx.createRadialGradient(cx, cy, rKnob * 0.35, cx, cy, rOuter - 2);
+      fanGrad.addColorStop(0, rgba(ACCENT.midRgb, 0.36));
+      fanGrad.addColorStop(0.55, rgba(ACCENT.lightRgb, 0.18));
+      fanGrad.addColorStop(1, rgba(ACCENT.lightRgb, 0));
+      ctx.fillStyle = fanGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Swept luminous timer progress arc
+      if (dial.angle > 2) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, rOuter - 11, -Math.PI * 0.5, angleRad);
+        ctx.strokeStyle = rgba(ACCENT.lightRgb, 0.62);
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.stroke();
       }
 
-      for (var i = 0; i < strings.length; i++) {
-        var s = strings[i];
-        var baseY = ys[i];
-        var env = s.amp > 0
-          ? (rm ? clamp(1 - s.t / 0.9, 0, 1) * 0.72 : clamp((s.amp * Math.exp(-s.gamma * s.t)) / 14, 0, 1))
-          : 0;
+      // 2. 60 fine radial vernier ticks
+      for (var i = 0; i < 60; i++) {
+        var tickDeg = i * 6;
+        var rad = ((tickDeg - 90) * Math.PI) / 180;
+        var isMajor = i % 5 === 0;
+        var tLen = isMajor ? 9 : 5;
+        var isSwept = tickDeg <= dial.angle;
+        var isHot = Math.abs(shortestAngleDelta(tickDeg, dial.angle)) < 7;
 
-        ctx.font = '500 12px "JetBrains Mono", ui-monospace, monospace';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = env > 0.05 ? '#F5F4F1' : 'rgba(156, 163, 175, 0.58)';
-        ctx.fillText(pad2(s.index), 8, baseY + 0.5);
-
-        if (env <= 0.01) {
-          ctx.beginPath();
-          ctx.moveTo(x0, baseY);
-          ctx.lineTo(x1, baseY);
-          ctx.strokeStyle = 'rgba(156, 163, 175, 0.28)';
-          ctx.lineWidth = 1.15;
-          ctx.stroke();
-        } else {
-          var waveY = function (u) {
-            if (rm) return 0;
-            var p1 = s.amp * Math.sin(Math.PI * u) * Math.cos(s.omega * s.t) * Math.exp(-s.gamma * s.t);
-            var p2 = s.amp * 0.16 * Math.sin(2 * Math.PI * u) * Math.cos(s.omega * 2.04 * s.t) * Math.exp(-s.gamma * 1.55 * s.t);
-            return p1 + p2;
-          };
-          var traceStr = function () {
-            ctx.beginPath();
-            for (var seg = 0; seg <= 64; seg++) {
-              var u = seg / 64;
-              var sx = x0 + u * len;
-              var sy = baseY + waveY(u);
-              if (seg === 0) ctx.moveTo(sx, sy);
-              else ctx.lineTo(sx, sy);
-            }
-          };
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          traceStr(); ctx.strokeStyle = rgba(ACCENT.lightRgb, 0.18 * env); ctx.lineWidth = 9; ctx.stroke();
-          traceStr(); ctx.strokeStyle = rgba(ACCENT.lightRgb, 0.28 + 0.56 * env); ctx.lineWidth = 3; ctx.stroke();
-          traceStr(); ctx.strokeStyle = rgba(ACCENT.coreRgb, 0.48 + 0.52 * env); ctx.lineWidth = 1.4; ctx.stroke();
-
-          var bx = x0 + s.beadU * len;
-          var by = baseY + waveY(s.beadU);
-          var beadGlow = ctx.createRadialGradient(bx, by, 1, bx, by, 16);
-          beadGlow.addColorStop(0, rgba(ACCENT.coreRgb, 0.94 * env));
-          beadGlow.addColorStop(0.36, rgba(ACCENT.lightRgb, 0.46 * env));
-          beadGlow.addColorStop(1, rgba(ACCENT.deepRgb, 0));
-          ctx.fillStyle = beadGlow;
-          ctx.beginPath(); ctx.arc(bx, by, 16, 0, Math.PI * 2); ctx.fill();
-
-          ctx.beginPath(); ctx.arc(bx, by, 2.6, 0, Math.PI * 2);
-          ctx.fillStyle = '#FFFFFF'; ctx.fill();
-        }
-
-        // Endpoint anchor nodes
-        var anchors = [x0, x1];
-        for (var a = 0; a < anchors.length; a++) {
-          var ax = anchors[a];
-          ctx.beginPath(); ctx.arc(ax, baseY, 3.8, 0, Math.PI * 2);
-          ctx.fillStyle = '#08090C'; ctx.fill();
-          ctx.strokeStyle = env > 0.05 ? rgba(ACCENT.lightRgb, 0.6 + 0.4 * env) : 'rgba(156, 163, 175, 0.36)';
-          ctx.lineWidth = 1.2; ctx.stroke();
-
-          ctx.beginPath(); ctx.arc(ax, baseY, 1.5, 0, Math.PI * 2);
-          ctx.fillStyle = env > 0.05 ? ACCENT.coreHex : 'rgba(156, 163, 175, 0.52)';
-          ctx.fill();
-        }
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(rad) * (rOuter - tLen), cy + Math.sin(rad) * (rOuter - tLen));
+        ctx.lineTo(cx + Math.cos(rad) * rOuter, cy + Math.sin(rad) * rOuter);
+        ctx.lineWidth = isHot ? 2 : isMajor ? 1.3 : 1;
+        ctx.strokeStyle = isHot
+          ? ACCENT.coreHex
+          : isSwept
+            ? rgba(ACCENT.midRgb, isMajor ? 0.85 : 0.48)
+            : isMajor
+              ? 'rgba(156, 163, 175, 0.42)'
+              : 'rgba(156, 163, 175, 0.18)';
+        ctx.stroke();
       }
+
+      // 3. Cardinal timer labels (Off, 15m, 30m, 45m)
+      ctx.font = '500 12px "JetBrains Mono", ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      var cardinals = [
+        { label: t('home.tactile.timerOff', 'Off'), deg: 0, dx: 0, dy: -16 },
+        { label: '15m', deg: 84, dx: 22, dy: 0 },
+        { label: '30m', deg: 168, dx: 0, dy: 16 },
+        { label: '45m', deg: 252, dx: -22, dy: 0 }
+      ];
+      for (var cIdx = 0; cIdx < cardinals.length; cIdx++) {
+        var card = cardinals[cIdx];
+        var cRad = ((card.deg - 90) * Math.PI) / 180;
+        var lx = cx + Math.cos(cRad) * rOuter + card.dx;
+        var ly = cy + Math.sin(cRad) * rOuter + card.dy;
+        var near = Math.abs(shortestAngleDelta(card.deg, dial.angle)) < 20;
+        ctx.fillStyle = near ? '#FEF3C7' : 'rgba(156, 163, 175, 0.68)';
+        ctx.fillText(card.label, lx, ly);
+      }
+
+      // 4. Smoked Obsidian Frosted Glass Rotor Knob
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy + 4, rKnob, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.44)';
+      ctx.fill();
+
+      var causticX = cx + Math.cos(angleRad) * (rKnob * 0.48);
+      var causticY = cy + Math.sin(angleRad) * (rKnob * 0.48) + 2;
+      var knobCaustic = ctx.createRadialGradient(causticX, causticY, 2, causticX, causticY, rKnob * 0.9);
+      knobCaustic.addColorStop(0, rgba(ACCENT.lightRgb, 0.34));
+      knobCaustic.addColorStop(1, rgba(ACCENT.deepRgb, 0));
+      ctx.fillStyle = knobCaustic;
+      ctx.beginPath();
+      ctx.arc(causticX, causticY, rKnob * 0.9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Clipped smoked-glass body
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, rKnob, 0, Math.PI * 2);
+      ctx.clip();
+
+      var bodyGrad = ctx.createLinearGradient(cx - rKnob, cy - rKnob, cx + rKnob, cy + rKnob);
+      bodyGrad.addColorStop(0, '#222630');
+      bodyGrad.addColorStop(0.55, '#151820');
+      bodyGrad.addColorStop(1, '#0C0E14');
+      ctx.fillStyle = bodyGrad;
+      ctx.fillRect(cx - rKnob, cy - rKnob, rKnob * 2, rKnob * 2);
+
+      // Refracted amber/vermilion light bleeding into the beveled edge
+      var refX = cx + Math.cos(angleRad) * (rKnob * 0.72);
+      var refY = cy + Math.sin(angleRad) * (rKnob * 0.72);
+      var refGrad = ctx.createRadialGradient(refX, refY, 2, refX, refY, rKnob * 0.92);
+      refGrad.addColorStop(0, rgba(ACCENT.lightRgb, 0.42));
+      refGrad.addColorStop(0.5, rgba(ACCENT.midRgb, 0.16));
+      refGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = refGrad;
+      ctx.fillRect(cx - rKnob, cy - rKnob, rKnob * 2, rKnob * 2);
+
+      // Upper specular glass crescent
+      var specGrad = ctx.createLinearGradient(cx, cy - rKnob, cx, cy - rKnob * 0.1);
+      specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+      specGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = specGrad;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - rKnob * 0.44, rKnob * 0.72, rKnob * 0.40, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Recessed inner chamfer ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, rKnob * 0.70, 0, Math.PI * 2);
+      var innerRim = ctx.createLinearGradient(cx - rKnob, cy - rKnob, cx + rKnob, cy + rKnob);
+      innerRim.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+      innerRim.addColorStop(1, 'rgba(255, 255, 255, 0.04)');
+      ctx.strokeStyle = innerRim;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.restore();
+
+      // Outer glass bezel ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, rKnob, 0, Math.PI * 2);
+      var outerRim = ctx.createLinearGradient(cx - rKnob, cy - rKnob, cx + rKnob, cy + rKnob);
+      outerRim.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+      outerRim.addColorStop(0.55, 'rgba(255, 255, 255, 0.12)');
+      outerRim.addColorStop(1, rgba(ACCENT.midRgb, 0.38));
+      ctx.strokeStyle = outerRim;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      // Directional machined vermilion notch + luminous optical pip
+      var n1 = rKnob * 0.42;
+      var n2 = rKnob * 0.80;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(angleRad) * n1, cy + Math.sin(angleRad) * n1);
+      ctx.lineTo(cx + Math.cos(angleRad) * n2, cy + Math.sin(angleRad) * n2);
+      ctx.strokeStyle = ACCENT.midHex;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      var pipX = cx + Math.cos(angleRad) * n2;
+      var pipY = cy + Math.sin(angleRad) * n2;
+      ctx.beginPath();
+      ctx.arc(pipX, pipY, 3.4, 0, Math.PI * 2);
+      ctx.fillStyle = ACCENT.lightHex;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(pipX, pipY, 1.4, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
     }
 
     function renderAll() {
       renderCurve();
       renderSlider();
-      renderStrings();
+      renderDial();
     }
 
     function tick(now) {
@@ -2939,7 +3003,7 @@
 
       var busyA = stepCurve(dt);
       var busyB = stepSlider(dt);
-      var busyC = stepStrings(dt);
+      var busyC = stepDial(dt);
       renderAll();
 
       if (busyA || busyB || busyC) {
@@ -2983,14 +3047,74 @@
     onLangChange(function () {
       syncCurveReadout(curve.u, true);
       syncSliderReadout(slider.value, true);
-      syncStringsReadout(strState.active, true);
+      syncDialReadout(dial.angle, true);
       renderAll();
     });
 
     syncCurveReadout(curve.u, true);
     syncSliderReadout(slider.value, true);
-    syncStringsReadout(false, true);
+    syncDialReadout(dial.angle, true);
     renderAll();
+  }
+
+  /* ==========================================================================
+     7. HERO MACRO SHOWCASE FILM (WCAG 2.2.2 PAUSE/PLAY + OFFSCREEN PAUSE)
+     ========================================================================== */
+  function initHeroFilm() {
+    var video = document.getElementById('hero-showcase-video');
+    var toggleBtn = document.getElementById('hero-play-toggle');
+    var iconPause = document.getElementById('hero-icon-pause');
+    var iconPlay = document.getElementById('hero-icon-play');
+    if (!video || !toggleBtn || !iconPause || !iconPlay) return;
+
+    var userPaused = isReducedMotion();
+
+    function syncUI() {
+      var paused = video.paused;
+      iconPause.toggleAttribute('hidden', paused);
+      iconPlay.toggleAttribute('hidden', !paused);
+      toggleBtn.setAttribute('aria-pressed', String(paused));
+      toggleBtn.setAttribute(
+        'aria-label',
+        paused
+          ? t('home.hero.playAria', 'Play showcase film')
+          : t('home.hero.pauseAria', 'Pause showcase film')
+      );
+    }
+
+    if (isReducedMotion()) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      if (video.paused) {
+        userPaused = false;
+        video.play().catch(function () {});
+      } else {
+        userPaused = true;
+        video.pause();
+      }
+      syncUI();
+    });
+
+    video.addEventListener('play', syncUI);
+    video.addEventListener('pause', syncUI);
+    onLangChange(syncUI);
+    syncUI();
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        var entry = entries[0];
+        if (!entry) return;
+        if (!entry.isIntersecting) {
+          video.pause();
+        } else if (!userPaused) {
+          video.play().catch(function () {});
+        }
+      }, { threshold: 0.1 });
+      io.observe(video);
+    }
   }
 
   /* ==========================================================================
@@ -3002,6 +3126,7 @@
     initialized = true;
 
     initFlutedHero();
+    initHeroFilm();
     initParticleCards();
     initTactileInstruments();
     var lightbox = createLightboxController();

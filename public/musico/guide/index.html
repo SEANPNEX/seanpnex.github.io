@@ -24,13 +24,13 @@
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang === 'zh' ? 'zh-Hans' : lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261209a:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261209b:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261209a';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261209b';
             document.head.appendChild(pre);
           }
         } else {
@@ -39,7 +39,7 @@
       } catch (e) {}
     })();
   </script>
-  <script src="../assets/latest-release.js?v=20261209a"></script>
+  <script src="../assets/latest-release.js?v=20261209b"></script>
   <script type="speculationrules">
     {
       "prerender": [
@@ -61,9 +61,15 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/styles.css?v=20261209a">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261209b">
 </head>
 <body class="page-guide">
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+    <div class="ambient-grain"></div>
+  </div>
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
 
   <header class="site-header site-header--solid">
@@ -236,13 +242,13 @@
           <defs>
             <linearGradient id="gD-base" x1="10%" y1="90%" x2="90%" y2="10%">
               <stop offset="0%" stop-color="#14161B"/>
-              <stop offset="60%" stop-color="#13222A"/>
-              <stop offset="100%" stop-color="#1A2945"/>
+              <stop offset="60%" stop-color="#1C1513"/>
+              <stop offset="100%" stop-color="#291710"/>
             </linearGradient>
             <linearGradient id="gD-rib" x1="0%" y1="80%" x2="100%" y2="20%">
-              <stop offset="0%" stop-color="#22C58B" stop-opacity="0"/>
-              <stop offset="52%" stop-color="#22C58B" stop-opacity="0.26"/>
-              <stop offset="100%" stop-color="#E8A868" stop-opacity="0.16"/>
+              <stop offset="0%" stop-color="#F06218" stop-opacity="0"/>
+              <stop offset="52%" stop-color="#F06218" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.18"/>
             </linearGradient>
             <filter id="gD-blur" filterUnits="userSpaceOnUse" x="-220" y="-220" width="1360" height="820"><feGaussianBlur stdDeviation="36"/></filter>
           </defs>
@@ -548,8 +554,8 @@
   </footer>
 
   <div id="musico-toast" class="musico-toast" role="status" aria-live="polite"></div>
-  <script src="../assets/i18n/en.js?v=20261209a"></script>
-  <script src="../assets/studio-engines.js?v=20261209a"></script>
-  <script src="../assets/app.js?v=20261209a"></script>
+  <script src="../assets/i18n/en.js?v=20261209b"></script>
+  <script src="../assets/studio-engines.js?v=20261209b"></script>
+  <script src="../assets/app.js?v=20261209b"></script>
 </body>
 </html>

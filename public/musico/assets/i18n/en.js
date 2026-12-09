@@ -33,8 +33,9 @@ window.MUSICO_I18N.en = {
   "home.hero.cta": "Download Musico",
   "home.hero.guide": "Read the User Guide",
   "home.hero.platforms": "Mac · iPhone · iPad · Android · Windows",
-  "home.hero.zoomAria": "Inspect full-size Mac screenshot",
-  "home.hero.zoomHint": "View full size",
+  "home.hero.filmAria": "Musico product showcase film",
+  "home.hero.pauseAria": "Pause showcase film",
+  "home.hero.playAria": "Play showcase film",
 
   /* Home — Three Feature Pillars */
   "home.pillars.title": "Built for people who keep their own library",
@@ -51,7 +52,7 @@ window.MUSICO_I18N.en = {
 
   /* Home — Tactile Sound Craft Strip */
   "home.tactile.title": "Sound and touch, tuned with care",
-  "home.tactile.sub": "Drag across the curve, scrub the glass track, or sweep the strings below. Every interaction stays quiet until you touch it.",
+  "home.tactile.sub": "Drag across the curve, scrub the glass track, or turn the sleep timer dial. Every control stays quiet until you touch it.",
   "home.tactile.b1.label": "Sound shape",
   "home.tactile.b1.title": "Shape the tone",
   "home.tactile.b1.desc": "Slide smoothly between warm, balanced, vocal, and bright listening moods without wrestling with dense sliders.",
@@ -64,12 +65,13 @@ window.MUSICO_I18N.en = {
   "home.tactile.b2.title": "Land on the exact bar",
   "home.tactile.b2.desc": "A smooth glass scrubber responds immediately to your thumb or cursor, making long tracks easy to navigate.",
   "home.tactile.b2.aria": "Track position glass scrubber",
-  "home.tactile.b3.label": "Resonance",
-  "home.tactile.b3.title": "Sweep to feel the settle",
-  "home.tactile.b3.desc": "Sweep across the six strings or press Space. Motion responds with natural spring decay and rests completely still when done.",
-  "home.tactile.b3.aria": "Pluckable optical strings. Sweep, click, or press Space to pluck.",
-  "home.tactile.stringsIdle": "6 strings · ready",
-  "home.tactile.stringsActive": "Resonating",
+  "home.tactile.b3.label": "Sleep timer",
+  "home.tactile.b3.title": "Set a quiet fade-out",
+  "home.tactile.b3.desc": "Turn the glass dial to pause after a chosen span of minutes, or right when the current song finishes.",
+  "home.tactile.b3.aria": "Sleep timer dial. Drag around the dial, scroll, or use arrow keys to adjust.",
+  "home.tactile.timerOff": "Off",
+  "home.tactile.timerMin": "{n} min",
+  "home.tactile.timerEnd": "End of track",
 
   /* Home — Quiet-Details 4-Column Index */
   "home.details.title": "Quiet touches for daily listening",

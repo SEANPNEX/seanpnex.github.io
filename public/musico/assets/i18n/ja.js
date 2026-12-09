@@ -33,8 +33,9 @@ window.MUSICO_I18N.ja = {
   "home.hero.cta": "Musico をダウンロード",
   "home.hero.guide": "ユーザーガイドを読む",
   "home.hero.platforms": "Mac · iPhone · iPad · Android · Windows",
-  "home.hero.zoomAria": "Mac 画面のスクリーンショットを原寸で表示",
-  "home.hero.zoomHint": "原寸で見る",
+  "home.hero.filmAria": "Musico 製品ショーケース映像",
+  "home.hero.pauseAria": "ショーケース映像を一時停止",
+  "home.hero.playAria": "ショーケース映像を再生",
 
   /* Home — Three Feature Pillars */
   "home.pillars.title": "自分の音楽ライブラリを大切にする人へ",
@@ -51,7 +52,7 @@ window.MUSICO_I18N.ja = {
 
   /* Home — Tactile Sound Craft Strip */
   "home.tactile.title": "音も手触りも、ていねいに整えて",
-  "home.tactile.sub": "カーブをなぞり、ガラスのバーを動かし、弦をそっと弾いてみてください。触れるまでは静かに休んでいます。",
+  "home.tactile.sub": "カーブをなぞり、ガラスのバーを動かし、スリープタイマーのダイヤルを回してみてください。触れるまでは静かに休んでいます。",
   "home.tactile.b1.label": "音のカーブ",
   "home.tactile.b1.title": "好みの音色に寄せる",
   "home.tactile.b1.desc": "あたたかい音、バランス、ボーカル寄り、明るい響きのあいだをなめらかに行き来できます。",
@@ -64,12 +65,13 @@ window.MUSICO_I18N.ja = {
   "home.tactile.b2.title": "聴きたい小節へぴたりと",
   "home.tactile.b2.desc": "ガラスのつまみが指やカーソルに素直に追従し、長い曲でも聴きたい箇所へ迷わず移れます。",
   "home.tactile.b2.aria": "再生位置のガラススライダー",
-  "home.tactile.b3.label": "ハーモニクス",
-  "home.tactile.b3.title": "弦を払って余韻をたしかめる",
-  "home.tactile.b3.desc": "6 本の弦をなぞるかスペースキーで弾けます。動きは自然に減衰し、収まると静かに止まります。",
-  "home.tactile.b3.aria": "弾ける光の弦。なぞる、クリック、またはスペースキーで弾けます。",
-  "home.tactile.stringsIdle": "6 本の弦 · 待機中",
-  "home.tactile.stringsActive": "共鳴中",
+  "home.tactile.b3.label": "スリープタイマー",
+  "home.tactile.b3.title": "決めた時間で静かに停止",
+  "home.tactile.b3.desc": "ガラスのダイヤルを回して分数を選ぶか、再生中の曲が終わり次第そっと一時停止できます。",
+  "home.tactile.b3.aria": "スリープタイマーダイヤル。ドラッグ、スクロール、または矢印キーで調整できます。",
+  "home.tactile.timerOff": "オフ",
+  "home.tactile.timerMin": "{n} 分",
+  "home.tactile.timerEnd": "この曲の終わりまで",
 
   /* Home — Quiet-Details 4-Column Index */
   "home.details.title": "毎日の聴き心地を支える細部",

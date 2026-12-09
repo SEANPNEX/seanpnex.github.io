@@ -5,7 +5,7 @@
   'use strict';
 
   var BASE = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
-  var ASSET_V = '20261209a';
+  var ASSET_V = '20261209b';
 
   window.MUSICO_I18N = window.MUSICO_I18N || {};
 
