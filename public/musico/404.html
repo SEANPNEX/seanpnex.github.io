@@ -24,13 +24,13 @@
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang === 'zh' ? 'zh-Hans' : lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261209b:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261209c:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261209b';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261209c';
             document.head.appendChild(pre);
           }
         } else {
@@ -45,14 +45,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link id="err-favicon" rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link id="err-styles" rel="stylesheet" href="/assets/styles.css?v=20261209b">
+  <link id="err-styles" rel="stylesheet" href="/assets/styles.css?v=20261209c">
   <script>
     (function () {
       if (location.pathname.indexOf('/musico') === 0) {
         var fav = document.getElementById('err-favicon');
         if (fav) fav.href = '/musico/assets/favicon-32.png';
         var st = document.getElementById('err-styles');
-        if (st) st.href = '/musico/assets/styles.css?v=20261209b';
+        if (st) st.href = '/musico/assets/styles.css?v=20261209c';
       }
     })();
   </script>
@@ -62,6 +62,7 @@
     <div class="ambient-orb ambient-orb--1"></div>
     <div class="ambient-orb ambient-orb--2"></div>
     <div class="ambient-orb ambient-orb--3"></div>
+    <div class="ambient-orb ambient-orb--4"></div>
     <div class="ambient-grain"></div>
   </div>
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -133,40 +134,6 @@
   </div>
 
   <main id="main" class="notfound-stage">
-    <svg class="caustic-bg caustic-bg--light" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="nfL-base" x1="12%" y1="92%" x2="88%" y2="8%">
-          <stop offset="0%" stop-color="#F7F3EA"/>
-          <stop offset="56%" stop-color="#F0E1CA"/>
-          <stop offset="100%" stop-color="#E4C19B"/>
-        </linearGradient>
-        <linearGradient id="nfL-rib" x1="0%" y1="78%" x2="100%" y2="22%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-          <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.86"/>
-          <stop offset="100%" stop-color="#F6DEC0" stop-opacity="0.22"/>
-        </linearGradient>
-        <filter id="nfL-blur" filterUnits="userSpaceOnUse" x="-220" y="-220" width="1360" height="820"><feGaussianBlur stdDeviation="40"/></filter>
-      </defs>
-      <rect width="920" height="380" fill="url(#nfL-base)"/>
-      <path d="M -80 240 C 220 278, 540 12, 1010 116" fill="none" stroke="url(#nfL-rib)" stroke-width="104" stroke-linecap="round" opacity="0.62" filter="url(#nfL-blur)"/>
-    </svg>
-    <svg class="caustic-bg caustic-bg--dark" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="nfD-base" x1="12%" y1="92%" x2="88%" y2="8%">
-          <stop offset="0%" stop-color="#0B0C0F"/>
-          <stop offset="54%" stop-color="#191311"/>
-          <stop offset="100%" stop-color="#291710"/>
-        </linearGradient>
-        <linearGradient id="nfD-rib" x1="0%" y1="78%" x2="100%" y2="22%">
-          <stop offset="0%" stop-color="#F06218" stop-opacity="0"/>
-          <stop offset="52%" stop-color="#F06218" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.20"/>
-        </linearGradient>
-        <filter id="nfD-blur" filterUnits="userSpaceOnUse" x="-220" y="-220" width="1360" height="820"><feGaussianBlur stdDeviation="40"/></filter>
-      </defs>
-      <rect width="920" height="380" fill="url(#nfD-base)"/>
-      <path d="M -80 240 C 220 278, 540 12, 1010 116" fill="none" stroke="url(#nfD-rib)" stroke-width="104" stroke-linecap="round" opacity="0.58" filter="url(#nfD-blur)"/>
-    </svg>
     <section class="notfound-panel">
       <span class="notfound-code">404</span>
       <h1 data-i18n="err404.title">Page not found</h1>
@@ -210,9 +177,9 @@
         document.body.appendChild(s);
       }
 
-      loadScript(base + 'assets/i18n/en.js?v=20261209b', function () {
-        loadScript(base + 'assets/studio-engines.js?v=20261209b', function () {
-          loadScript(base + 'assets/app.js?v=20261209b');
+      loadScript(base + 'assets/i18n/en.js?v=20261209c', function () {
+        loadScript(base + 'assets/studio-engines.js?v=20261209c', function () {
+          loadScript(base + 'assets/app.js?v=20261209c');
         });
       });
     })();

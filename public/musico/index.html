@@ -24,13 +24,13 @@
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang === 'zh' ? 'zh-Hans' : lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261209b:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261209c:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261209b';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261209c';
             document.head.appendChild(pre);
           }
         } else {
@@ -39,7 +39,7 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./assets/latest-release.js?v=20261209b"></script>
+  <script src="./assets/latest-release.js?v=20261209c"></script>
   <script type="speculationrules">
     {
       "prerender": [
@@ -65,13 +65,14 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="./assets/styles.css?v=20261209b">
+  <link rel="stylesheet" href="./assets/styles.css?v=20261209c">
 </head>
 <body class="page-home">
   <div class="ambient-field" aria-hidden="true">
     <div class="ambient-orb ambient-orb--1"></div>
     <div class="ambient-orb ambient-orb--2"></div>
     <div class="ambient-orb ambient-orb--3"></div>
+    <div class="ambient-orb ambient-orb--4"></div>
     <div class="ambient-grain"></div>
   </div>
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -149,10 +150,8 @@
   </div>
 
   <main id="main">
-    <!-- Section 1: Fluted Glass Centered Cinema Hero -->
+    <!-- Section 1: Centered Cinema Hero -->
     <section class="hero-stage">
-      <canvas id="fluted-hero-canvas" class="fluted-canvas" aria-hidden="true"></canvas>
-      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-cinema-stack">
         <div class="hero-copy">
           <h1 data-i18n="home.hero.title">Your music folders, played the way you organized them.</h1>
@@ -176,11 +175,11 @@
             loop
             playsinline
             preload="metadata"
-            poster="./assets/media/musico-showcase.webp?v=20261209b"
+            poster="./assets/media/musico-showcase.webp?v=20261209c"
             aria-label="Musico product showcase film"
             data-i18n-aria="home.hero.filmAria">
-            <source src="./assets/media/musico-showcase.av1.mp4?v=20261209b" type='video/mp4; codecs="av01.0.12M.10"'>
-            <source src="./assets/media/musico-showcase.h264.mp4?v=20261209b" type="video/mp4">
+            <source src="./assets/media/musico-showcase.av1.mp4?v=20261209c" type='video/mp4; codecs="av01.0.12M.10"'>
+            <source src="./assets/media/musico-showcase.h264.mp4?v=20261209c" type="video/mp4">
           </video>
           <button
             id="hero-play-toggle"
@@ -512,72 +511,8 @@
       </div>
     </section>
 
-    <!-- Section 6: Downloads & Plain First-Open Notes (Silky Caustic Wash) -->
+    <!-- Section 6: Downloads & Plain First-Open Notes -->
     <section id="downloads" class="downloads-section">
-      <svg class="caustic-bg caustic-bg--light" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="dlL-base" x1="12%" y1="92%" x2="88%" y2="8%">
-            <stop offset="0%" stop-color="#F7F3EA"/>
-            <stop offset="50%" stop-color="#F2E4CE"/>
-            <stop offset="100%" stop-color="#E7C6A2"/>
-          </linearGradient>
-          <radialGradient id="dlL-orbTR" cx="84%" cy="16%" r="58%">
-            <stop offset="0%" stop-color="#E89A62" stop-opacity="0.44"/>
-            <stop offset="56%" stop-color="#E8B88A" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#E8B88A" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="dlL-orbBL" cx="14%" cy="84%" r="62%">
-            <stop offset="0%" stop-color="#FAF7F0" stop-opacity="0.96"/>
-            <stop offset="54%" stop-color="#F5EFE3" stop-opacity="0.54"/>
-            <stop offset="100%" stop-color="#F5EFE3" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="dlL-rib" x1="0%" y1="78%" x2="100%" y2="22%">
-            <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0"/>
-            <stop offset="44%" stop-color="#FFFFFF" stop-opacity="0.86"/>
-            <stop offset="76%" stop-color="#FDEFD8" stop-opacity="0.72"/>
-            <stop offset="100%" stop-color="#F4D4AE" stop-opacity="0.18"/>
-          </linearGradient>
-          <filter id="dlL-b1" filterUnits="userSpaceOnUse" x="-220" y="-220" width="1360" height="820"><feGaussianBlur stdDeviation="44"/></filter>
-          <filter id="dlL-b2" filterUnits="userSpaceOnUse" x="-220" y="-220" width="1360" height="820"><feGaussianBlur stdDeviation="20"/></filter>
-        </defs>
-        <rect width="920" height="380" fill="url(#dlL-base)"/>
-        <rect width="920" height="380" fill="url(#dlL-orbTR)"/>
-        <rect width="920" height="380" fill="url(#dlL-orbBL)"/>
-        <path d="M -90 236 C 210 278, 535 6, 1010 118" fill="none" stroke="url(#dlL-rib)" stroke-width="112" stroke-linecap="round" opacity="0.62" filter="url(#dlL-b1)"/>
-        <path d="M -90 236 C 210 278, 535 6, 1010 118" fill="none" stroke="url(#dlL-rib)" stroke-width="38" stroke-linecap="round" opacity="0.72" filter="url(#dlL-b2)"/>
-      </svg>
-      <svg class="caustic-bg caustic-bg--dark" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="dlD-base" x1="12%" y1="92%" x2="88%" y2="8%">
-            <stop offset="0%" stop-color="#0B0C0F"/>
-            <stop offset="50%" stop-color="#191311"/>
-            <stop offset="100%" stop-color="#291710"/>
-          </linearGradient>
-          <radialGradient id="dlD-orbTR" cx="84%" cy="16%" r="58%">
-            <stop offset="0%" stop-color="#F06218" stop-opacity="0.28"/>
-            <stop offset="56%" stop-color="#B93707" stop-opacity="0.15"/>
-            <stop offset="100%" stop-color="#B93707" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="dlD-orbBL" cx="14%" cy="84%" r="62%">
-            <stop offset="0%" stop-color="#0B0C0F" stop-opacity="0.92"/>
-            <stop offset="54%" stop-color="#141010" stop-opacity="0.54"/>
-            <stop offset="100%" stop-color="#141010" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="dlD-rib" x1="0%" y1="78%" x2="100%" y2="22%">
-            <stop offset="0%" stop-color="#F06218" stop-opacity="0"/>
-            <stop offset="46%" stop-color="#F06218" stop-opacity="0.30"/>
-            <stop offset="78%" stop-color="#FBBF24" stop-opacity="0.24"/>
-            <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0.08"/>
-          </linearGradient>
-          <filter id="dlD-b1" filterUnits="userSpaceOnUse" x="-220" y="-220" width="1360" height="820"><feGaussianBlur stdDeviation="44"/></filter>
-          <filter id="dlD-b2" filterUnits="userSpaceOnUse" x="-220" y="-220" width="1360" height="820"><feGaussianBlur stdDeviation="20"/></filter>
-        </defs>
-        <rect width="920" height="380" fill="url(#dlD-base)"/>
-        <rect width="920" height="380" fill="url(#dlD-orbTR)"/>
-        <rect width="920" height="380" fill="url(#dlD-orbBL)"/>
-        <path d="M -90 236 C 210 278, 535 6, 1010 118" fill="none" stroke="url(#dlD-rib)" stroke-width="112" stroke-linecap="round" opacity="0.56" filter="url(#dlD-b1)"/>
-        <path d="M -90 236 C 210 278, 535 6, 1010 118" fill="none" stroke="url(#dlD-rib)" stroke-width="38" stroke-linecap="round" opacity="0.64" filter="url(#dlD-b2)"/>
-      </svg>
       <div class="container">
         <div class="section-head">
           <h2>
@@ -719,8 +654,8 @@
   </dialog>
 
   <div id="musico-toast" class="musico-toast" role="status" aria-live="polite"></div>
-  <script src="./assets/i18n/en.js?v=20261209b"></script>
-  <script src="./assets/studio-engines.js?v=20261209b"></script>
-  <script src="./assets/app.js?v=20261209b"></script>
+  <script src="./assets/i18n/en.js?v=20261209c"></script>
+  <script src="./assets/studio-engines.js?v=20261209c"></script>
+  <script src="./assets/app.js?v=20261209c"></script>
 </body>
 </html>
