@@ -24,13 +24,13 @@
         var lang = p || localStorage.getItem('musico-lang') || 'en';
         if (lang === 'zh' || lang === 'ja' || lang === 'fr') {
           root.lang = lang === 'zh' ? 'zh-Hans' : lang;
-          var cached = sessionStorage.getItem('musico-i18n:20261209a:' + lang);
+          var cached = sessionStorage.getItem('musico-i18n:20261209b:' + lang);
           if (!cached) {
             var base = location.pathname.indexOf('/musico') === 0 ? '/musico/' : '/';
             var pre = document.createElement('link');
             pre.rel = 'preload';
             pre.as = 'script';
-            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261209a';
+            pre.href = base + 'assets/i18n/' + lang + '.js?v=20261209b';
             document.head.appendChild(pre);
           }
         } else {
@@ -45,19 +45,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link id="err-favicon" rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link id="err-styles" rel="stylesheet" href="/assets/styles.css?v=20261209a">
+  <link id="err-styles" rel="stylesheet" href="/assets/styles.css?v=20261209b">
   <script>
     (function () {
       if (location.pathname.indexOf('/musico') === 0) {
         var fav = document.getElementById('err-favicon');
         if (fav) fav.href = '/musico/assets/favicon-32.png';
         var st = document.getElementById('err-styles');
-        if (st) st.href = '/musico/assets/styles.css?v=20261209a';
+        if (st) st.href = '/musico/assets/styles.css?v=20261209b';
       }
     })();
   </script>
 </head>
 <body class="page-404">
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+    <div class="ambient-grain"></div>
+  </div>
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
 
   <header class="site-header site-header--solid">
@@ -148,13 +154,13 @@
       <defs>
         <linearGradient id="nfD-base" x1="12%" y1="92%" x2="88%" y2="8%">
           <stop offset="0%" stop-color="#0B0C0F"/>
-          <stop offset="54%" stop-color="#0E2129"/>
-          <stop offset="100%" stop-color="#17274B"/>
+          <stop offset="54%" stop-color="#191311"/>
+          <stop offset="100%" stop-color="#291710"/>
         </linearGradient>
         <linearGradient id="nfD-rib" x1="0%" y1="78%" x2="100%" y2="22%">
-          <stop offset="0%" stop-color="#22C58B" stop-opacity="0"/>
-          <stop offset="52%" stop-color="#22C58B" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="#E8A868" stop-opacity="0.18"/>
+          <stop offset="0%" stop-color="#F06218" stop-opacity="0"/>
+          <stop offset="52%" stop-color="#F06218" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.20"/>
         </linearGradient>
         <filter id="nfD-blur" filterUnits="userSpaceOnUse" x="-220" y="-220" width="1360" height="820"><feGaussianBlur stdDeviation="40"/></filter>
       </defs>
@@ -204,9 +210,9 @@
         document.body.appendChild(s);
       }
 
-      loadScript(base + 'assets/i18n/en.js?v=20261209a', function () {
-        loadScript(base + 'assets/studio-engines.js?v=20261209a', function () {
-          loadScript(base + 'assets/app.js?v=20261209a');
+      loadScript(base + 'assets/i18n/en.js?v=20261209b', function () {
+        loadScript(base + 'assets/studio-engines.js?v=20261209b', function () {
+          loadScript(base + 'assets/app.js?v=20261209b');
         });
       });
     })();

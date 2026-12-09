@@ -33,8 +33,9 @@ window.MUSICO_I18N.fr = {
   "home.hero.cta": "Télécharger Musico",
   "home.hero.guide": "Lire le guide utilisateur",
   "home.hero.platforms": "Mac · iPhone · iPad · Android · Windows",
-  "home.hero.zoomAria": "Afficher la capture Mac en taille réelle",
-  "home.hero.zoomHint": "Voir en grand",
+  "home.hero.filmAria": "Film de présentation de Musico",
+  "home.hero.pauseAria": "Mettre le film en pause",
+  "home.hero.playAria": "Lire le film de présentation",
 
   /* Home — Three Feature Pillars */
   "home.pillars.title": "Pensé pour celles et ceux qui tiennent à leur bibliothèque",
@@ -51,7 +52,7 @@ window.MUSICO_I18N.fr = {
 
   /* Home — Tactile Sound Craft Strip */
   "home.tactile.title": "Le son et le toucher, réglés avec soin",
-  "home.tactile.sub": "Glissez sur la courbe, déplacez le curseur de verre ou effleurez les cordes ci-dessous. Tout reste calme tant que vous n’y touchez pas.",
+  "home.tactile.sub": "Glissez sur la courbe, déplacez le curseur de verre ou tournez le cadran du minuteur. Chaque commande reste calme tant que vous n’y touchez pas.",
   "home.tactile.b1.label": "Courbe sonore",
   "home.tactile.b1.title": "Ajuster la couleur du son",
   "home.tactile.b1.desc": "Passez en douceur d’un rendu chaleureux, équilibré, vocal ou clair, sans vous perdre dans des réglages complexes.",
@@ -64,12 +65,13 @@ window.MUSICO_I18N.fr = {
   "home.tactile.b2.title": "Tomber sur la bonne mesure",
   "home.tactile.b2.desc": "Un curseur de verre suit le doigt ou le pointeur sans à-coup pour parcourir facilement les morceaux longs.",
   "home.tactile.b2.aria": "Curseur de lecture en verre",
-  "home.tactile.b3.label": "Résonance",
-  "home.tactile.b3.title": "Effleurer pour sentir la détente",
-  "home.tactile.b3.desc": "Balayez les six cordes ou appuyez sur Espace. Le mouvement s’amortit naturellement puis s’arrête tout à fait.",
-  "home.tactile.b3.aria": "Cordes optiques à pincer. Balayez, cliquez ou appuyez sur Espace.",
-  "home.tactile.stringsIdle": "6 cordes · prêt",
-  "home.tactile.stringsActive": "En résonance",
+  "home.tactile.b3.label": "Minuteur",
+  "home.tactile.b3.title": "Programmer un arrêt en douceur",
+  "home.tactile.b3.desc": "Tournez le cadran de verre pour mettre en pause après quelques minutes ou dès la fin du morceau en cours.",
+  "home.tactile.b3.aria": "Cadran du minuteur de mise en veille. Tournez-le, faites défiler ou utilisez les touches fléchées.",
+  "home.tactile.timerOff": "Désactivé",
+  "home.tactile.timerMin": "{n} min",
+  "home.tactile.timerEnd": "Fin du morceau",
 
   /* Home — Quiet-Details 4-Column Index */
   "home.details.title": "Des attentions discrètes au quotidien",
