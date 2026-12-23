@@ -55,7 +55,7 @@ Locales are configured in [`.vitepress/config.mjs`](.vitepress/config.mjs) (`LOC
 
 ## Deployment
 
-Pull requests targeting `main` trigger [`.github/workflows/ci.yml`](.github/workflows/ci.yml) using the shared composite action [`.github/actions/build-site/action.yml`](.github/actions/build-site/action.yml) to syntax-check, build, and verify `.vitepress/dist`. Production updates to **[seanpnex.win](https://seanpnex.win)** are built locally with `npm run docs:build` and uploaded directly to the host (the legacy GitHub Pages deploy workflow has been removed). A separate workflow, [`commit_log.yml`](.github/workflows/commit_log.yml), appends each push to `workflow.log` and commits it back, so pull before pushing.
+All GitHub Pages and GitHub Actions workflows have been removed from this repository. CI/CD runs locally (`node --check` on `.vitepress/*.mjs` and `npm run docs:build` to build and verify `.vitepress/dist`), and production updates are deployed directly to **[seanpnex.win](https://seanpnex.win)** on GCP.
 
 ## Fork it and make it your own
 
@@ -88,7 +88,6 @@ cd <your-repo> && npm install && npm run docs:dev
 | `zh/`, `jp/`, `fr/` | Translations. Delete the locales you don't need, and remove them from `locales` in `config.mjs` |
 | `public/` | Images, PDFs, `favicon.ico`, charts, and flashcards |
 | `coverletters/`, `workflow.log`, `index.md.bak` | Sean's personal files. Delete them |
-| `.github/workflows/commit_log.yml` | Optional push log. Delete it if you don't want a bot commit after every push |
 
 The home page and the Learning Base page read the CFA folder through `.vitepress/theme/notes.data.js`. If you remove `blogs/CFA/`, update `notes.data.js` and the CFA card in `index.md` too, or the build fails.
 
@@ -133,9 +132,8 @@ If you are an agent working in this repo or a fork of it, follow these rules.
 
 **Git**
 
-- Run `git pull` before `git push`, because the `commit_log` workflow adds a commit after every push.
 - Commit message style is `<Track> <module>: <change>`, for example `CFA C2 M2: add saving-rate shift chart` or `JLPT: add Nでございます note`.
-- Never commit `node_modules/`, `.vitepress/dist/`, `.vitepress/cache/`, `.claude/`, or `.docx` files. Never edit `workflow.log` by hand.
+- Never commit `context.md`, `node_modules/`, `.vitepress/dist/`, `.vitepress/cache/`, `.claude/`, or `.docx` files. Never edit `workflow.log` by hand.
 - Ask before deleting or rewriting someone's existing notes. They are personal study material, not generated output.
 
 ## License
