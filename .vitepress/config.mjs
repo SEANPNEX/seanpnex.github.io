@@ -114,6 +114,7 @@ export default withMermaid(
       "coverletters/**",
       "examples/**",
       "README.md",
+      "context.md",
       ...["/blogs", "/zh/blogs", "/jp/blogs", "/fr/blogs"].flatMap(unpublishedNotes),
     ],
     head: [
