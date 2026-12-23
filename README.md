@@ -1,6 +1,6 @@
 # seanpnex.github.io
 
-Sean Guo's personal site and public learning base, built with [VitePress](https://vitepress.dev) and deployed to GitHub Pages at **[seanpnex.github.io](https://seanpnex.github.io)**.
+Sean Guo's personal site and public learning base, built with [VitePress](https://vitepress.dev) and deployed at **[seanpnex.win](https://seanpnex.win)**.
 
 It hosts research projects plus evolving study notes for CFA Level II, JLPT N2, and Business German, available in English, 简体中文, 日本語, and Français.
 
@@ -55,18 +55,16 @@ Locales are configured in [`.vitepress/config.mjs`](.vitepress/config.mjs) (`LOC
 
 ## Deployment
 
-Pull requests targeting `main` trigger [`.github/workflows/ci.yml`](.github/workflows/ci.yml) to syntax-check, build, and verify the site. Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds and verifies `.vitepress/dist` using the shared composite action [`.github/actions/build-site/action.yml`](.github/actions/build-site/action.yml) and publishes it to the `gh-pages` branch. A separate workflow, [`commit_log.yml`](.github/workflows/commit_log.yml), appends each push to `workflow.log` and commits it back, so pull before pushing.
+Pull requests targeting `main` trigger [`.github/workflows/ci.yml`](.github/workflows/ci.yml) using the shared composite action [`.github/actions/build-site/action.yml`](.github/actions/build-site/action.yml) to syntax-check, build, and verify `.vitepress/dist`. Production updates to **[seanpnex.win](https://seanpnex.win)** are built locally with `npm run docs:build` and uploaded directly to the host (the legacy GitHub Pages deploy workflow has been removed). A separate workflow, [`commit_log.yml`](.github/workflows/commit_log.yml), appends each push to `workflow.log` and commits it back, so pull before pushing.
 
 ## Fork it and make it your own
 
 The site's code is free to reuse under GPL-3.0. The notes, projects, and personal details are Sean's, so replace them with your own.
 
-### 1. Fork and set up GitHub Pages
+### 1. Fork and host it
 
-1. Fork this repo. To serve it at `https://<your-username>.github.io`, name your fork `<your-username>.github.io`.
-2. In your fork, open **Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, and save. The deploy workflow needs this to push the `gh-pages` branch.
-3. Push any commit to `main`, or re-run the **Deploy** workflow from the **Actions** tab. When it finishes, a `gh-pages` branch exists.
-4. Open **Settings → Pages**, set **Source** to **Deploy from a branch**, then select `gh-pages` and `/ (root)`. Your site goes live a minute later.
+1. Fork this repo, install dependencies, and run `npm run docs:build` to generate `.vitepress/dist`.
+2. Deploy `.vitepress/dist` to any static host (such as Caddy, Nginx, Cloudflare Pages, or your own GitHub Pages workflow).
 
 If you keep a different repo name, the site is served at `https://<your-username>.github.io/<repo>/`. In that case, set `base: "/<repo>/"` in `.vitepress/config.mjs`. VitePress adds the base to Markdown links automatically, but not to raw HTML, so you also need to prefix the absolute `href` and `src` paths in HTML blocks. That includes `<iframe>` chart embeds, the home page, and the directory cards in `blogs/0-start.md`.
 
@@ -137,7 +135,7 @@ If you are an agent working in this repo or a fork of it, follow these rules.
 
 - Run `git pull` before `git push`, because the `commit_log` workflow adds a commit after every push.
 - Commit message style is `<Track> <module>: <change>`, for example `CFA C2 M2: add saving-rate shift chart` or `JLPT: add Nでございます note`.
-- Never commit `node_modules/`, `.vitepress/dist/`, `.vitepress/cache/`, `.claude/`, or `.docx` files. Never edit `workflow.log` or the `gh-pages` branch by hand.
+- Never commit `node_modules/`, `.vitepress/dist/`, `.vitepress/cache/`, `.claude/`, or `.docx` files. Never edit `workflow.log` by hand.
 - Ask before deleting or rewriting someone's existing notes. They are personal study material, not generated output.
 
 ## License
