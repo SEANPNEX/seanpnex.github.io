@@ -61,7 +61,24 @@ function getGrainTile() {
   return grainTile
 }
 
-function tracePocketPath(ctx, w, h) {
+function isWideHorizontal() {
+  return Boolean(props.project.wide) && typeof window !== 'undefined' && window.innerWidth > 860
+}
+
+function tracePocketPath(ctx, w, h, wideMode) {
+  if (wideMode) {
+    const r = Math.min(20, w * 0.06, h * 0.08)
+    ctx.beginPath()
+    ctx.moveTo(r, 0)
+    ctx.lineTo(w, 0)
+    ctx.lineTo(w, h)
+    ctx.lineTo(r, h)
+    ctx.quadraticCurveTo(0, h, 0, h - r)
+    ctx.lineTo(0, r)
+    ctx.quadraticCurveTo(0, 0, r, 0)
+    ctx.closePath()
+    return
+  }
   const rTop = Math.min(18, w * 0.06, h * 0.14)
   const rBot = Math.min(22, w * 0.08, h * 0.16)
   const leftY = Math.min(16, h * 0.09)
@@ -84,7 +101,15 @@ function tracePocketPath(ctx, w, h) {
   ctx.closePath()
 }
 
-function traceTopRim(ctx, w, h, yOffset = 0.5) {
+function traceTopRim(ctx, w, h, yOffset = 0.5, wideMode = false) {
+  if (wideMode) {
+    const r = Math.min(20, w * 0.06, h * 0.08)
+    ctx.beginPath()
+    ctx.moveTo(0.75, h - r)
+    ctx.lineTo(0.75, r)
+    ctx.quadraticCurveTo(0.75, 0.75, r, 0.75)
+    return
+  }
   const rTop = Math.min(18, w * 0.06, h * 0.14)
   const leftY = Math.min(16, h * 0.09) + yOffset
   const rightY = 2 + yOffset
@@ -124,11 +149,12 @@ function drawPocket() {
   if (!ctx) return
 
   const dark = isDark.value
+  const wideMode = isWideHorizontal()
   ctx.save()
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   ctx.clearRect(0, 0, w, h)
 
-  tracePocketPath(ctx, w, h)
+  tracePocketPath(ctx, w, h, wideMode)
   ctx.clip()
 
   // 1. Sample downsampled 64x48 blurred bleed from same-origin project artwork
@@ -202,8 +228,10 @@ function drawPocket() {
     }
   }
 
-  // 3. Crisp 1px specular meniscus lip curve along the stepped S-rim
-  const rimGrad = ctx.createLinearGradient(0, 0, w, 0)
+  // 3. Crisp 1px specular meniscus lip curve along the stepped S-rim (or left architectural seam on wide cards)
+  const rimGrad = wideMode
+    ? ctx.createLinearGradient(0, 0, 0, h)
+    : ctx.createLinearGradient(0, 0, w, 0)
   if (dark) {
     rimGrad.addColorStop(0, 'rgba(255, 250, 242, 0.12)')
     rimGrad.addColorStop(0.44, 'rgba(255, 252, 246, 0.34)')
@@ -213,7 +241,7 @@ function drawPocket() {
     rimGrad.addColorStop(0.44, 'rgba(255, 255, 255, 0.96)')
     rimGrad.addColorStop(1, 'rgba(255, 255, 255, 0.62)')
   }
-  traceTopRim(ctx, w, h, 0.75)
+  traceTopRim(ctx, w, h, 0.75, wideMode)
   ctx.strokeStyle = rimGrad
   ctx.lineWidth = 1.25
   ctx.stroke()
@@ -223,7 +251,7 @@ function drawPocket() {
   // Whisper-thin outer pocket edge hairline
   ctx.save()
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-  tracePocketPath(ctx, w, h)
+  tracePocketPath(ctx, w, h, wideMode)
   ctx.strokeStyle = dark ? 'rgba(240, 239, 235, 0.08)' : 'rgba(28, 28, 26, 0.07)'
   ctx.lineWidth = 0.8
   ctx.stroke()
@@ -380,7 +408,11 @@ onBeforeUnmount(() => {
     ref="cardEl"
     :href="project.link"
     class="folio-card"
-    :class="{ 'folio-card--wide': project.wide }"
+    :class="{
+      'folio-card--wide': project.wide,
+      'folio-card--lead': !project.wide && project.span === 'lead',
+      'folio-card--compact': !project.wide && project.span === 'compact',
+    }"
     @pointermove="onPointerMove"
     @pointerleave="onPointerLeave"
   >
@@ -423,12 +455,17 @@ onBeforeUnmount(() => {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: var(--lf-radius, 24px);
+  border-radius: var(--lf-radius, 22px);
   background: var(--lf-panel);
   color: var(--lf-ink);
   text-decoration: none;
   overflow: hidden;
   will-change: transform;
+}
+
+.folio-card--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
 }
 
 .folio-card__media {
@@ -437,15 +474,21 @@ onBeforeUnmount(() => {
   background: var(--lf-paper);
 }
 
+.folio-card__media.contain {
+  background: #faf9f6;
+}
+
 .folio-card__media img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
 }
 
 .folio-card__media.contain img {
   object-fit: contain;
+  object-position: center center;
 }
 
 .folio-card__pocket {
@@ -454,6 +497,33 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+
+.folio-card--wide .folio-card__media {
+  height: auto;
+  min-height: 300px;
+}
+
+.folio-card--wide .folio-card__pocket {
+  margin-top: 0;
+  margin-left: -14px;
+  border-radius: 20px 0 0 20px;
+}
+
+@media (max-width: 860px) {
+  .folio-card--wide {
+    display: flex;
+    flex-direction: column;
+  }
+  .folio-card--wide .folio-card__media {
+    height: 220px;
+    min-height: 0;
+  }
+  .folio-card--wide .folio-card__pocket {
+    margin-left: 0;
+    margin-top: -18px;
+    border-radius: 20px 20px 0 0;
+  }
 }
 
 .folio-card__frost {

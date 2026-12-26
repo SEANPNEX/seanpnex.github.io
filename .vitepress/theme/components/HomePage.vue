@@ -1,9 +1,9 @@
 <script setup>
-import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useData, withBase } from 'vitepress'
 import { data as notes } from '../notes.data.js'
 import { getHomeContent } from '../home.js'
-import FlutedGlassHero from './FlutedGlassHero.vue'
+import LightBeamHero from './LightBeamHero.vue'
 import FrostedProjectCard from './FrostedProjectCard.vue'
 
 const { lang } = useData()
@@ -11,22 +11,80 @@ const content = computed(() => getHomeContent(lang.value))
 
 const cfaNotes = notes.cfa.flatMap((topic) => topic.notes)
 const cfaOpened = cfaNotes.filter((note) => note.status !== 'planned').length
+const decks = notes.decks || []
+const totalCards = decks.reduce((sum, deck) => sum + (deck.cardCount || 0), 0)
+
+const masteredCount = ref(0)
+
+function readSrsSummary() {
+  if (typeof window === 'undefined') return
+  try {
+    let got = 0
+    for (const deck of decks) {
+      const raw = window.localStorage.getItem(`flash:${deck.key}`)
+      if (!raw) continue
+      const marks = JSON.parse(raw)
+      if (!marks || typeof marks !== 'object') continue
+      for (const val of Object.values(marks)) {
+        if (val === 'got') got++
+      }
+    }
+    masteredCount.value = got
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
+function onStorage(e) {
+  if (!e.key || e.key.startsWith('flash:')) readSrsSummary()
+}
+
+onMounted(() => {
+  readSrsSummary()
+  window.addEventListener('storage', onStorage)
+})
+
+onBeforeUnmount(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('storage', onStorage)
+  }
+})
+
+const dispatches = computed(() =>
+  content.value.buildDispatches(content.value.prefix, {
+    cfaOpened,
+    cfaTotal: cfaNotes.length,
+    decksCount: decks.length,
+  }),
+)
+
+const cfaMetaStat = computed(() => {
+  const base = content.value.cfaStat(cfaOpened, cfaNotes.length)
+  const srs =
+    masteredCount.value > 0
+      ? content.value.srsLiveStat(masteredCount.value, decks.length)
+      : content.value.srsReadyStat(decks.length, totalCards)
+  return `${base} · ${srs}`
+})
 
 const learning = computed(() => [
   {
+    index: '01',
     title: content.value.cfaTitle,
     detail: content.value.cfaDetail,
     link: `${content.value.prefix}/blogs/0-start#cfa-level-ii-directory`,
-    stat: content.value.cfaStat(cfaOpened, cfaNotes.length),
+    stat: cfaMetaStat.value,
     ticks: cfaNotes,
   },
   {
+    index: '02',
     title: content.value.jlptTitle,
     detail: content.value.jlptDetail,
     link: `${content.value.prefix}/blogs/JLPT-N2/grammars`,
     stat: content.value.jlptStat,
   },
   {
+    index: '03',
     title: content.value.techTitle,
     detail: content.value.techDetail,
     link: notes.coding?.[0]?.link ?? `${content.value.prefix}/projects/musico`,
@@ -37,36 +95,7 @@ const learning = computed(() => [
 
 <template>
   <div class="home-shell">
-    <section class="profile-hero">
-      <div class="hero-copy">
-        <h1>{{ content.headline }}<em>{{ content.headlineEm }}</em></h1>
-        <p class="hero-intro">{{ content.intro }}</p>
-        <div class="hero-actions">
-          <a class="primary-action" href="#selected-work">{{ content.ctaPrimary }} <span aria-hidden="true">↓</span></a>
-          <a class="text-action" :href="`${content.prefix}/blogs/0-start`">{{ content.ctaSecondary }} <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="hero-byline">
-          <img
-            class="hero-byline__avatar"
-            src="https://github.com/SEANPNEX.png"
-            :alt="content.portraitAlt"
-            width="44"
-            height="44"
-            decoding="async"
-          />
-          <div class="hero-byline__meta">
-            <strong>{{ content.kicker }}</strong>
-            <span>{{ content.portraitCaption }}</span>
-          </div>
-        </div>
-      </div>
-
-      <FlutedGlassHero
-        :caption="content.plateCaption"
-        :hint="content.plateHint"
-        :colophon="content.portraitCaption"
-      />
-    </section>
+    <LightBeamHero :content="content" :dispatches="dispatches" />
 
     <section class="learning-strip">
       <div class="section-heading compact">
@@ -74,11 +103,19 @@ const learning = computed(() => [
           <p class="section-number">{{ content.nowLabel }}</p>
           <h2>{{ content.nowHeading }}</h2>
         </div>
-        <a :href="`${content.prefix}/blogs/0-start`">{{ content.nowLink }} <span aria-hidden="true">→</span></a>
+        <a :href="withBase(`${content.prefix}/blogs/0-start`)">
+          {{ content.nowLink }} <span aria-hidden="true">→</span>
+        </a>
       </div>
       <div class="learning-grid learning-grid--three">
-        <a v-for="item in learning" :key="item.link" :href="item.link" class="learning-card">
-          <div class="learning-card__top"><strong>{{ item.title }}</strong><span class="card-arrow" aria-hidden="true">↗</span></div>
+        <a v-for="item in learning" :key="item.link" :href="withBase(item.link)" class="learning-card">
+          <div class="learning-card__top">
+            <span class="learning-card__title-group">
+              <span class="learning-card__index">{{ item.index }}</span>
+              <strong>{{ item.title }}</strong>
+            </span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
           <small>{{ item.detail }}</small>
           <span v-if="item.ticks" class="learning-card__ticks" aria-hidden="true">
             <i v-for="(note, i) in item.ticks" :key="note.link" class="tick" :class="note.status" :style="{ '--i': i }" />
@@ -107,8 +144,14 @@ const learning = computed(() => [
     </section>
 
     <section class="home-footer-cta">
-      <p>{{ content.footerText }}</p>
-      <a :href="`${content.prefix}/blogs/0-start`">{{ content.footerLink }} <span aria-hidden="true">→</span></a>
+      <div class="home-footer-cta__copy">
+        <span class="home-footer-cta__eyebrow">{{ content.footerEyebrow }}</span>
+        <p>{{ content.footerText }}</p>
+      </div>
+      <a class="home-footer-cta__btn" :href="withBase(`${content.prefix}/blogs/0-start`)">
+        <span>{{ content.footerLink }}</span>
+        <span aria-hidden="true">→</span>
+      </a>
     </section>
   </div>
 </template>
