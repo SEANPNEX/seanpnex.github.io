@@ -17,13 +17,13 @@ Choisissez un parcours selon ce dont vous avez besoin aujourd’hui.
   <a class="directory-card directory-card--primary" href="#cfa-level-ii-directory">
     <span class="directory-card__number">01 · CFA NIVEAU II</span>
     <strong>Commencer les notes CFA</strong>
-    <span class="directory-card__description">Sprint intensif jusqu’à l’examen du 18 nov. Ouvrez le sommaire, puis suivez « Page suivante » dans l’ordre du programme.</span>
+    <span class="directory-card__description">Notes thématiques, exemples résolus et fiches du niveau II. Ouvrez le sommaire, puis suivez « Page suivante » dans l’ordre du programme.</span>
     <span class="directory-card__action">Ouvrir les notes <b>→</b></span>
   </a>
   <a class="directory-card" href="/fr/blogs/JLPT-N2/grammars">
     <span class="directory-card__number">02 · JLPT N2</span>
     <strong>Notes de grammaire japonaise</strong>
-    <span class="directory-card__description">Vocabulaire, vidéo, grammaire et exercices en rotation, en vue de l’examen du 6 déc.</span>
+    <span class="directory-card__description">Vocabulaire, vidéo, grammaire et exercices en rotation pour le JLPT N2.</span>
     <span class="directory-card__action">Ouvrir les notes <b>↗</b></span>
   </a>
 </div>

@@ -2,7 +2,7 @@
 import { defineConfig } from 'vitepress';
 import { set_sidebar, unpublishedNotes } from "./auto-sidebar.mjs";
 import { TOPIC_LABELS } from "./topics.mjs";
-import { withMermaid } from "vitepress-plugin-mermaid";
+import { katex } from "@mdit/plugin-katex";
 
 // One learning sidebar for every page under /blogs/: Learning Base, then CFA and
 // JLPT as top-level groups, so the full tree stays visible inside a track.
@@ -106,8 +106,7 @@ function localeConfig(key, lang) {
 }
 
 // https://vitepress.dev/reference/site-config
-export default withMermaid(
-  defineConfig({
+export default defineConfig({
     base:"/",
     // Empty or `draft: true` notes stay in the vault but are not published.
     srcExclude: [
@@ -123,16 +122,18 @@ export default withMermaid(
     ],
     title: "Sean's Homepage",
     description: "Projects, research, and notes by Sean Guo.",
-    // mermaid 11.17+ imports fastdom, a CommonJS module; pre-bundle it so the dev
-    // server can serve it as ESM (otherwise the whole site renders blank in dev).
-    vite: {
-      optimizeDeps: {
-        include: ["mermaid > fastdom", "mermaid > fastdom/extensions/fastdom-promised.js"],
-      },
-    },
     markdown: {
-      math: true,
       theme: { light: "min-light", dark: "min-dark" },
+      config(md) {
+        md.use(katex, {
+          strict: false,
+          throwOnError: false,
+          transformer: (content, isDisplayMode) =>
+            isDisplayMode
+              ? `<div class="math-block" v-pre>${content}</div>\n`
+              : `<span class="math-inline" v-pre>${content}</span>`,
+        });
+      },
     },
     themeConfig: {
       outline: { level: [2, 6], label: "Outline" },
@@ -186,12 +187,4 @@ export default withMermaid(
       jp: { label: '日本語', lang: 'ja', ...localeConfig('jp', 'ja') },
       fr: { label: 'Français', lang: 'fr', ...localeConfig('fr', 'fr') },
     },
-
-    mermaid: {
-      theme: 'neutral',
-    },
-    mermaidPlugin: {
-      class: 'mermaid my-class',
-    },
-  })
-);
+});

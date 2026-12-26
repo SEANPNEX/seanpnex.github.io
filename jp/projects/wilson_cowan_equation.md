@@ -4,38 +4,6 @@ title: Wilson–Cowan 方程式
 order: 2
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="02"
   eyebrow="計算論的神経科学 · 力学系"
@@ -44,7 +12,7 @@ order: 2
   year="2022"
   role="数理解析・シミュレーション"
   methods="微分方程式 · 分岐解析 · Python"
-  image="/images/wilson_cowan/Nullclines.png"
+  image="/images/wilson_cowan/Nullclines.webp"
   image-alt="Wilson-Cowan 力学系のヌルクライン"
   report="/Wilson_Cowan_Equation.pdf"
 />
@@ -97,22 +65,22 @@ y_g(x) = \frac{1}{d} \cdot \frac{cx + J}{\sqrt{1 + (cx + J)^2}}
 $$
 
 <div class="figure">
-    <img src="/images/wilson_cowan/Nullclines.png" alt="系のヌルクライン">
+    <img src="/images/wilson_cowan/Nullclines.webp" alt="系のヌルクライン">
     <p class="caption">図：a=0.1、b=1、c=1、d=0.1、w=1、I=6、J=4 のときのヌルクライン。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/StabilitySketch00.png" alt="T-D 平面">
+    <img src="/images/wilson_cowan/StabilitySketch00.webp" alt="T-D 平面">
     <p class="caption">図：T-D 平面と安定領域。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/GeneralCase01_0.png" alt="シミュレーション例 1">
+    <img src="/images/wilson_cowan/GeneralCase01_0.webp" alt="シミュレーション例 1">
     <p class="caption">図：w = 0.1、2.7、1 のときのシミュレーション結果。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/RminRmax.png" alt="環状の領域">
+    <img src="/images/wilson_cowan/RminRmax.webp" alt="環状の領域">
     <p class="caption">図：パラメータ例における環状の領域とリミットサイクル。</p>
 </div>
 
@@ -140,27 +108,27 @@ $$
 - 行列式 \( \Delta > 0 \)
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PeriodExplanation.png" alt="周期と w の関係">
+    <img src="/images/wilson_cowan/PeriodExplanation.webp" alt="周期と w の関係">
     <p class="caption">図：周期と w の関係（Monteiro ほか、2002 より）。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PythonSimulation00.png" alt="位相図の例">
+    <img src="/images/wilson_cowan/PythonSimulation00.webp" alt="位相図の例">
     <p class="caption">図：w=0.6 のときの系のダイナミクス。リミットサイクルが形成される様子。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PythonSimulation01.png" alt="E と I の時系列">
+    <img src="/images/wilson_cowan/PythonSimulation01.webp" alt="E と I の時系列">
     <p class="caption">図：興奮性細胞と抑制性細胞の振動。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/I-exp.png" alt="周期と I の関係">
+    <img src="/images/wilson_cowan/I-exp.webp" alt="周期と I の関係">
     <p class="caption">図：周期と I の関係（Monteiro ほか、2002 より）。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/J-exp.png" alt="周期と J の関係">
+    <img src="/images/wilson_cowan/J-exp.webp" alt="周期と J の関係">
     <p class="caption">図：周期と J の関係（Monteiro ほか、2002 より）。</p>
 </div>
 

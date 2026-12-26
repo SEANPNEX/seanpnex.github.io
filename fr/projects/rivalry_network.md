@@ -4,38 +4,6 @@ title: Réseaux de rivalité
 order: 4
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="04"
   eyebrow="Neurosciences computationnelles · Dynamique des réseaux"
@@ -44,7 +12,7 @@ order: 4
   year="2022"
   role="Modélisation, simulation et synthèse"
   methods="Oscillateurs couplés · Symétrie · Bifurcation de Hopf"
-  image="/images/rivalry_network/wilson_network.png"
+  image="/images/rivalry_network/wilson_network.webp"
   image-alt="Schéma du réseau de rivalité de Wilson généralisé"
   report="/Rivalry_Network.pdf"
 />
@@ -79,7 +47,7 @@ $$
 $$
 
 <div class="figure">
-    <img src="/images/rivalry_network/wilson_network.png" alt="Exemple de réseau de Wilson">
+    <img src="/images/rivalry_network/wilson_network.webp" alt="Exemple de réseau de Wilson">
     <p class="caption">Figure : modèle de réseau de Wilson avec nœuds excitateurs et inhibiteurs.</p>
 </div>
 
@@ -89,7 +57,7 @@ $$
 - Intègre des opérations de symétrie (groupes Z2, Z4, etc.) pour prédire les schémas perceptifs dans des expériences comme **« singe-texte »** et **« 24 points »**.
 
 <div class="figure">
-    <img src="/images/rivalry_network/binocular.png" alt="Expérience de rivalité binoculaire">
+    <img src="/images/rivalry_network/binocular.webp" alt="Expérience de rivalité binoculaire">
     <p class="caption">Figure : dispositif classique d’expérience de rivalité binoculaire.</p>
 </div>
 
@@ -98,7 +66,7 @@ $$
 - Une analyse fondée sur la symétrie modélise l’effet de la force de couplage et des bifurcations sur les changements d’allure.
 
 <div class="figure">
-    <img src="/images/rivalry_network/monkey_text1.png" alt="Expérience singe-texte">
+    <img src="/images/rivalry_network/monkey_text1.webp" alt="Expérience singe-texte">
     <p class="caption">Figure : l’expérience « singe-texte », qui met en évidence la perception multistable.</p>
 </div>
 
@@ -110,7 +78,7 @@ $$
 L’étude souligne l’efficacité des réseaux de rivalité et de l’analyse de symétrie pour expliquer des phénomènes biologiques périodiques. Elle en montre aussi les limites, comme l’écart entre prédictions théoriques et résultats expérimentaux. Les travaux futurs devraient viser la validation empirique et l’extension des modèles à des illusions visuelles plus complexes.
 
 <div class="figure">
-    <img src="/images/rivalry_network/3.4.2.png" alt="Modèle de symétrie des allures quadrupèdes">
+    <img src="/images/rivalry_network/3.4.2.webp" alt="Modèle de symétrie des allures quadrupèdes">
     <p class="caption">Figure : analyse de symétrie des allures quadrupèdes prédites par le réseau de rivalité.</p>
 </div>
 

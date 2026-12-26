@@ -4,39 +4,6 @@ title: Hurricane Helene Impact
 order: 1
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
-
 <ProjectHero
   index="01"
   eyebrow="Urban analytics · Disaster recovery"
@@ -45,7 +12,7 @@ order: 1
   year="2024"
   role="Data analysis & research"
   methods="Geospatial analysis · Public data · Resilience indicators"
-  image="/images/NCCP/precipitation.png"
+  image="/images/NCCP/precipitation.webp"
   image-alt="Map of Hurricane Helene precipitation and affected counties"
   report="/NCCP_slides.pdf"
 />
@@ -89,67 +56,67 @@ Pre-Helene, counties exhibited varying levels of resiliency based on:
 
 ## Impact Summary
 <div class="figure">
-    <img src="/images/NCCP/precipitation.png" alt="Map of Most Impacted Counties">
+    <img src="/images/NCCP/precipitation.webp" alt="Map of Most Impacted Counties">
     <p class="caption">Map showing the most impacted counties with complex repair and disaster rebuild zones.</p>
 </div>
 
 ## Lookback Analysis
 <div class="figure">
-    <img src="/images/NCCP/housing.png" alt="Housing Ratio Analysis">
+    <img src="/images/NCCP/housing.webp" alt="Housing Ratio Analysis">
     <p class="caption">Chart showing owner-to-renter ratios, home value growth, and rent burden across counties.</p>
 </div>
 
 ## Business Impact
 <div class="figure">
-    <img src="/images/NCCP/small_to_all_rat.png" alt="Small vs Large Business Distribution">
+    <img src="/images/NCCP/small_to_all_rat.webp" alt="Small vs Large Business Distribution">
     <p class="caption">Graph illustrating the distribution of small and large businesses and their impact on resilience.</p>
 </div>
 
 ## Go-Forward Considerations
 <div class="figure">
-    <img src="/images/NCCP/bus_distro.png" alt="Go-Forward Recovery Framework">
+    <img src="/images/NCCP/bus_distro.webp" alt="Go-Forward Recovery Framework">
     <p class="caption">Framework summarizing key considerations for policy and funding initiatives post-Helene.</p>
 </div>
 
 ## Forest Damage Overview
 <div class="figure">
-    <img src="/images/NCCP/forest.png" alt="Forest Damage Overview">
+    <img src="/images/NCCP/forest.webp" alt="Forest Damage Overview">
     <p class="caption">Forest damage areas across impacted counties.</p>
 </div>
 
 ## Forest Damage Details
 <div class="figure">
-    <img src="/images/NCCP/forest_2.png" alt="Detailed Forest Damage">
+    <img src="/images/NCCP/forest_2.webp" alt="Detailed Forest Damage">
     <p class="caption">Detailed breakdown of forest damage in Western NC.</p>
 </div>
 
 ## Home Value Growth
 <div class="figure">
-    <img src="/images/NCCP/home_growth.png" alt="Home Value Growth">
+    <img src="/images/NCCP/home_growth.webp" alt="Home Value Growth">
     <p class="caption">Chart showing home value growth trends by county.</p>
 </div>
 
 ## Home Price to Income Disparity
 <div class="figure">
-    <img src="/images/NCCP/home_price.png" alt="Home Price Disparity">
+    <img src="/images/NCCP/home_price.webp" alt="Home Price Disparity">
     <p class="caption">Disparity between home prices and median income.</p>
 </div>
 
 ## Rent Burden
 <div class="figure">
-    <img src="/images/NCCP/rent.png" alt="Rent Burden Chart">
+    <img src="/images/NCCP/rent.webp" alt="Rent Burden Chart">
     <p class="caption">Percentage of population facing high rent burdens.</p>
 </div>
 
 ## Large Business Distribution
 <div class="figure">
-    <img src="/images/NCCP/large_bus_distro.png" alt="Large Business Distribution">
+    <img src="/images/NCCP/large_bus_distro.webp" alt="Large Business Distribution">
     <p class="caption">Distribution of large businesses across impacted counties.</p>
 </div>
 
 ## Power Infrastructure Damage
 <div class="figure">
-    <img src="/images/NCCP/power.png" alt="Power Infrastructure Damage">
+    <img src="/images/NCCP/power.webp" alt="Power Infrastructure Damage">
     <p class="caption">Map showing power infrastructure damage zones.</p>
 </div>
 

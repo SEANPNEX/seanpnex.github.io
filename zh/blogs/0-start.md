@@ -17,13 +17,13 @@ title: 学习库
   <a class="directory-card directory-card--primary" href="#cfa-level-ii-directory">
     <span class="directory-card__number">01 · CFA 二级</span>
     <strong>开始 CFA 笔记</strong>
-    <span class="directory-card__description">冲刺 11 月 18 日考试。打开目录，再点“下一页”按课程顺序读下去。</span>
+    <span class="directory-card__description">二级专题笔记、例题与闪卡。打开目录，再点“下一页”按课程顺序读下去。</span>
     <span class="directory-card__action">打开笔记 <b>→</b></span>
   </a>
   <a class="directory-card" href="/zh/blogs/JLPT-N2/grammars">
     <span class="directory-card__number">02 · JLPT N2</span>
     <strong>日语语法笔记</strong>
-    <span class="directory-card__description">词汇、视频、语法和轮换练习，面向 12 月 6 日考试。</span>
+    <span class="directory-card__description">JLPT N2 的词汇、视频、语法与轮换练习笔记。</span>
     <span class="directory-card__action">打开笔记 <b>↗</b></span>
   </a>
 </div>

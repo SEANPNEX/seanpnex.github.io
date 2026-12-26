@@ -4,38 +4,6 @@ title: Équations de Wilson–Cowan
 order: 2
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="02"
   eyebrow="Neurosciences computationnelles · Systèmes dynamiques"
@@ -44,7 +12,7 @@ order: 2
   year="2022"
   role="Analyse mathématique et simulation"
   methods="Équations différentielles · Analyse de bifurcation · Python"
-  image="/images/wilson_cowan/Nullclines.png"
+  image="/images/wilson_cowan/Nullclines.webp"
   image-alt="Isoclines nulles d’un système dynamique de Wilson-Cowan"
   report="/Wilson_Cowan_Equation.pdf"
 />
@@ -97,22 +65,22 @@ y_g(x) = \frac{1}{d} \cdot \frac{cx + J}{\sqrt{1 + (cx + J)^2}}
 $$
 
 <div class="figure">
-    <img src="/images/wilson_cowan/Nullclines.png" alt="Isoclines nulles du système">
+    <img src="/images/wilson_cowan/Nullclines.webp" alt="Isoclines nulles du système">
     <p class="caption">Figure : isoclines nulles pour a=0,1, b=1, c=1, d=0,1, w=1, I=6, J=4.</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/StabilitySketch00.png" alt="Plan T-D">
+    <img src="/images/wilson_cowan/StabilitySketch00.webp" alt="Plan T-D">
     <p class="caption">Figure : plan T-D et régions de stabilité.</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/GeneralCase01_0.png" alt="Cas de simulation 1">
+    <img src="/images/wilson_cowan/GeneralCase01_0.webp" alt="Cas de simulation 1">
     <p class="caption">Figure : résultats de simulation pour w = 0,1, 2,7 et 1 respectivement.</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/RminRmax.png" alt="Région annulaire">
+    <img src="/images/wilson_cowan/RminRmax.webp" alt="Région annulaire">
     <p class="caption">Figure : région annulaire et cycle limite pour des paramètres donnés en exemple.</p>
 </div>
 
@@ -140,27 +108,27 @@ Pour une bifurcation de Hopf :
 - Déterminant \( \Delta > 0 \)
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PeriodExplanation.png" alt="Période en fonction de w">
+    <img src="/images/wilson_cowan/PeriodExplanation.webp" alt="Période en fonction de w">
     <p class="caption">Figure : période en fonction de w, d’après Monteiro et al. (2002).</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PythonSimulation00.png" alt="Exemple de portrait de phase">
+    <img src="/images/wilson_cowan/PythonSimulation00.webp" alt="Exemple de portrait de phase">
     <p class="caption">Figure : dynamique du système pour w=0,6, montrant la formation d’un cycle limite.</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PythonSimulation01.png" alt="Séries temporelles de E et I">
+    <img src="/images/wilson_cowan/PythonSimulation01.webp" alt="Séries temporelles de E et I">
     <p class="caption">Figure : comportement oscillatoire des cellules excitatrices et inhibitrices.</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/I-exp.png" alt="Période en fonction de I">
+    <img src="/images/wilson_cowan/I-exp.webp" alt="Période en fonction de I">
     <p class="caption">Figure : période en fonction de I, d’après Monteiro et al. (2002).</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/J-exp.png" alt="Période en fonction de J">
+    <img src="/images/wilson_cowan/J-exp.webp" alt="Période en fonction de J">
     <p class="caption">Figure : période en fonction de J, d’après Monteiro et al. (2002).</p>
 </div>
 

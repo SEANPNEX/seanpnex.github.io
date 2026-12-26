@@ -4,38 +4,6 @@ title: ライバルリー・ネットワーク
 order: 4
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="04"
   eyebrow="計算論的神経科学 · ネットワーク・ダイナミクス"
@@ -44,7 +12,7 @@ order: 4
   year="2022"
   role="モデリング、シミュレーション、総合"
   methods="結合振動子 · 対称性 · ホップ分岐"
-  image="/images/rivalry_network/wilson_network.png"
+  image="/images/rivalry_network/wilson_network.webp"
   image-alt="一般化 Wilson ライバルリー・ネットワークの図"
   report="/Rivalry_Network.pdf"
 />
@@ -79,7 +47,7 @@ $$
 $$
 
 <div class="figure">
-    <img src="/images/rivalry_network/wilson_network.png" alt="Wilson ネットワークの例">
+    <img src="/images/rivalry_network/wilson_network.webp" alt="Wilson ネットワークの例">
     <p class="caption">図：興奮性ノードと抑制性ノードからなる Wilson ネットワークモデル。</p>
 </div>
 
@@ -89,7 +57,7 @@ $$
 - 対称操作（Z2、Z4 群など）を取り入れ、**「サル・テキスト」**や**「24 ドット」**といった実験での知覚パターンを予測する。
 
 <div class="figure">
-    <img src="/images/rivalry_network/binocular.png" alt="両眼視野闘争の実験">
+    <img src="/images/rivalry_network/binocular.webp" alt="両眼視野闘争の実験">
     <p class="caption">図：古典的な両眼視野闘争の実験設定。</p>
 </div>
 
@@ -98,7 +66,7 @@ $$
 - 対称性に基づく解析で、結合の強さと分岐が歩容の切り替えにどう影響するかをモデル化する。
 
 <div class="figure">
-    <img src="/images/rivalry_network/monkey_text1.png" alt="サル・テキスト実験">
+    <img src="/images/rivalry_network/monkey_text1.webp" alt="サル・テキスト実験">
     <p class="caption">図：多安定知覚を示す「サル・テキスト」実験。</p>
 </div>
 
@@ -110,7 +78,7 @@ $$
 この研究は、ライバルリー・ネットワークと対称性解析が周期的な生物現象の説明に有効であることを示しました。一方で、理論的な予測と実験結果のずれといった限界も明らかになりました。今後は実証的な検証と、より複雑な錯視を説明できるモデルへの拡張に取り組むべきです。
 
 <div class="figure">
-    <img src="/images/rivalry_network/3.4.2.png" alt="四足歩行の対称性モデル">
+    <img src="/images/rivalry_network/3.4.2.webp" alt="四足歩行の対称性モデル">
     <p class="caption">図：ライバルリー・ネットワークが予測する四足歩行パターンの対称性解析。</p>
 </div>
 

@@ -4,38 +4,6 @@ title: Rivalry Network
 order: 4
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="04"
   eyebrow="Computational neuroscience · Network dynamics"
@@ -44,7 +12,7 @@ order: 4
   year="2022"
   role="Modeling, simulation & synthesis"
   methods="Coupled oscillators · Symmetry · Hopf bifurcation"
-  image="/images/rivalry_network/wilson_network.png"
+  image="/images/rivalry_network/wilson_network.webp"
   image-alt="Diagram of the generalized Wilson rivalry network"
   report="/Rivalry_Network.pdf"
 />
@@ -79,7 +47,7 @@ $$
 $$
 
 <div class="figure">
-    <img src="/images/rivalry_network/wilson_network.png" alt="Wilson Network Example">
+    <img src="/images/rivalry_network/wilson_network.webp" alt="Wilson Network Example">
     <p class="caption">Figure: Wilson network model with excitatory and inhibitory nodes.</p>
 </div>
 
@@ -89,7 +57,7 @@ $$
 - Incorporates symmetry operations (e.g., Z2, Z4 groups) to predict perceptual patterns in experiments like the **"Monkey-Text"** and **"24-dot"** experiments.
 
 <div class="figure">
-    <img src="/images/rivalry_network/binocular.png" alt="Binocular Rivalry Experiment">
+    <img src="/images/rivalry_network/binocular.webp" alt="Binocular Rivalry Experiment">
     <p class="caption">Figure: Classic binocular rivalry experiment setup.</p>
 </div>
 
@@ -98,7 +66,7 @@ $$
 - Uses symmetry-based analysis to model how coupling strength and bifurcations affect gait transitions.
 
 <div class="figure">
-    <img src="/images/rivalry_network/monkey_text1.png" alt="Monkey-Text Experiment">
+    <img src="/images/rivalry_network/monkey_text1.webp" alt="Monkey-Text Experiment">
     <p class="caption">Figure: The Monkey-Text experiment demonstrating multi-stable perception.</p>
 </div>
 
@@ -110,7 +78,7 @@ $$
 The study highlights the effectiveness of rivalry networks and symmetry analysis in explaining periodic biological phenomena. However, it also identifies limitations, such as gaps between theoretical predictions and experimental outcomes. Future research should focus on empirical validation and extending models to explain more complex visual illusions.
 
 <div class="figure">
-    <img src="/images/rivalry_network/3.4.2.png" alt="Quadrupedal Gaits Symmetry Model">
+    <img src="/images/rivalry_network/3.4.2.webp" alt="Quadrupedal Gaits Symmetry Model">
     <p class="caption">Figure: Symmetry analysis in quadrupedal gait patterns predicted by the rivalry network.</p>
 </div>
 

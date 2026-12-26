@@ -4,38 +4,6 @@ title: Chatbot TTS
 order: 3
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="03"
   eyebrow="Apprentissage automatique · Systèmes conversationnels"
@@ -44,7 +12,7 @@ order: 3
   year="2023"
   role="Recherche, évaluation de modèles et développement"
   methods="VITS · Tacotron 2 · NoneBot · MOSNet · MCD"
-  image="/images/chatbot/mel_s.png"
+  image="/images/chatbot/mel_s.webp"
   image-alt="Spectrogramme mel produit par le système de synthèse vocale"
   report="/chatbot_report.pdf"
 />
@@ -66,7 +34,7 @@ Ce projet présente le développement d’un **chatbot multiplateforme doté de 
   - La **distance mel-cepstrale (MCD)**, pour mesurer la ressemblance entre la parole générée et des échantillons de voix humaine réelle.
   
   <div class="figure">
-    <img src="/images/chatbot/statistical_synthesis.png" alt="Tableau 2.1 : aperçu de la synthèse paramétrique statistique">
+    <img src="/images/chatbot/statistical_synthesis.webp" alt="Tableau 2.1 : aperçu de la synthèse paramétrique statistique">
     <p class="caption">Tableau 2.1 : algorithmes des tâches de synthèse vocale (TTS)</p>
   </div>
 
@@ -76,12 +44,12 @@ Ce projet présente le développement d’un **chatbot multiplateforme doté de 
   - La MCD indique que la parole générée par VITS est plus proche des voix humaines réelles.
   
   <div class="figure">
-    <img src="/images/chatbot/mel_s.png" alt="Figure 4.1 : spectrogramme mel des données d’échantillon">
+    <img src="/images/chatbot/mel_s.webp" alt="Figure 4.1 : spectrogramme mel des données d’échantillon">
     <p class="caption">Figure 4.1 : spectrogramme mel des données d’échantillon</p>
   </div>
 
   <div class="figure">
-    <img src="/images/chatbot/mel_n.png" alt="Figure 4.2 : spectrogramme mel des données d’inférence">
+    <img src="/images/chatbot/mel_n.webp" alt="Figure 4.2 : spectrogramme mel des données d’inférence">
     <p class="caption">Figure 4.2 : spectrogramme mel des données d’inférence</p>
   </div>
 
@@ -143,7 +111,7 @@ Le projet montre que les systèmes TTS fondés sur l’apprentissage profond peu
 </div>
 
 <div class="figure">
-  <img src="/images/chatbot/GAN.png" alt="Figure 3.3 : structure d’un GAN">
+  <img src="/images/chatbot/GAN.webp" alt="Figure 3.3 : structure d’un GAN">
   <p class="caption">Figure 3.3 : structure d’un GAN</p>
 </div>
 

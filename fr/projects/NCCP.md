@@ -4,39 +4,6 @@ title: Impact de l’ouragan Helene
 order: 1
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
-
 <ProjectHero
   index="01"
   eyebrow="Analyse urbaine · Reconstruction après catastrophe"
@@ -45,7 +12,7 @@ order: 1
   year="2024"
   role="Analyse de données et recherche"
   methods="Analyse géospatiale · Données publiques · Indicateurs de résilience"
-  image="/images/NCCP/precipitation.png"
+  image="/images/NCCP/precipitation.webp"
   image-alt="Carte des précipitations de l’ouragan Helene et des comtés touchés"
   report="/NCCP_slides.pdf"
 />
@@ -89,67 +56,67 @@ Avant Helene, la résilience des comtés variait selon :
 
 ## Synthèse des impacts
 <div class="figure">
-    <img src="/images/NCCP/precipitation.png" alt="Carte des comtés les plus touchés">
+    <img src="/images/NCCP/precipitation.webp" alt="Carte des comtés les plus touchés">
     <p class="caption">Carte des comtés les plus touchés, avec les zones de réparation complexe et de reconstruction.</p>
 </div>
 
 ## Analyse rétrospective
 <div class="figure">
-    <img src="/images/NCCP/housing.png" alt="Analyse des ratios de logement">
+    <img src="/images/NCCP/housing.webp" alt="Analyse des ratios de logement">
     <p class="caption">Ratios propriétaires/locataires, hausse des prix immobiliers et taux d’effort locatif par comté.</p>
 </div>
 
 ## Impact sur les entreprises
 <div class="figure">
-    <img src="/images/NCCP/small_to_all_rat.png" alt="Répartition des petites et grandes entreprises">
+    <img src="/images/NCCP/small_to_all_rat.webp" alt="Répartition des petites et grandes entreprises">
     <p class="caption">Répartition des petites et grandes entreprises et effet sur la résilience.</p>
 </div>
 
 ## Pistes pour la suite
 <div class="figure">
-    <img src="/images/NCCP/bus_distro.png" alt="Cadre pour la reprise">
+    <img src="/images/NCCP/bus_distro.webp" alt="Cadre pour la reprise">
     <p class="caption">Cadre résumant les points clés pour les politiques et les financements après Helene.</p>
 </div>
 
 ## Vue d’ensemble des dégâts forestiers
 <div class="figure">
-    <img src="/images/NCCP/forest.png" alt="Vue d’ensemble des dégâts forestiers">
+    <img src="/images/NCCP/forest.webp" alt="Vue d’ensemble des dégâts forestiers">
     <p class="caption">Zones forestières endommagées dans les comtés touchés.</p>
 </div>
 
 ## Détail des dégâts forestiers
 <div class="figure">
-    <img src="/images/NCCP/forest_2.png" alt="Détail des dégâts forestiers">
+    <img src="/images/NCCP/forest_2.webp" alt="Détail des dégâts forestiers">
     <p class="caption">Ventilation détaillée des dégâts forestiers dans l’ouest de la Caroline du Nord.</p>
 </div>
 
 ## Hausse des prix immobiliers
 <div class="figure">
-    <img src="/images/NCCP/home_growth.png" alt="Hausse des prix immobiliers">
+    <img src="/images/NCCP/home_growth.webp" alt="Hausse des prix immobiliers">
     <p class="caption">Évolution des prix immobiliers par comté.</p>
 </div>
 
 ## Écart entre prix immobiliers et revenus
 <div class="figure">
-    <img src="/images/NCCP/home_price.png" alt="Écart entre prix immobiliers et revenus">
+    <img src="/images/NCCP/home_price.webp" alt="Écart entre prix immobiliers et revenus">
     <p class="caption">Écart entre les prix immobiliers et le revenu médian.</p>
 </div>
 
 ## Taux d’effort locatif
 <div class="figure">
-    <img src="/images/NCCP/rent.png" alt="Graphique du taux d’effort locatif">
+    <img src="/images/NCCP/rent.webp" alt="Graphique du taux d’effort locatif">
     <p class="caption">Part de la population supportant un taux d’effort locatif élevé.</p>
 </div>
 
 ## Répartition des grandes entreprises
 <div class="figure">
-    <img src="/images/NCCP/large_bus_distro.png" alt="Répartition des grandes entreprises">
+    <img src="/images/NCCP/large_bus_distro.webp" alt="Répartition des grandes entreprises">
     <p class="caption">Répartition des grandes entreprises dans les comtés touchés.</p>
 </div>
 
 ## Dégâts sur le réseau électrique
 <div class="figure">
-    <img src="/images/NCCP/power.png" alt="Dégâts sur le réseau électrique">
+    <img src="/images/NCCP/power.webp" alt="Dégâts sur le réseau électrique">
     <p class="caption">Carte des zones où le réseau électrique a été endommagé.</p>
 </div>
 

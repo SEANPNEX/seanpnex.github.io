@@ -14,3 +14,4 @@ System Design Interview An Insider’s Guide by Alex Xu (z-lib.org).pdf
 .obsidian/
 .claude/.scratch/
 context.md
+.deploy.env

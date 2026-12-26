@@ -4,39 +4,6 @@ title: ハリケーン・ヘリーンの影響
 order: 1
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
-
 <ProjectHero
   index="01"
   eyebrow="都市分析 · 災害復興"
@@ -45,7 +12,7 @@ order: 1
   year="2024"
   role="データ分析・リサーチ"
   methods="地理空間分析 · 公開データ · レジリエンス指標"
-  image="/images/NCCP/precipitation.png"
+  image="/images/NCCP/precipitation.webp"
   image-alt="ハリケーン・ヘリーンの降水量と被災郡の地図"
   report="/NCCP_slides.pdf"
 />
@@ -89,67 +56,67 @@ order: 1
 
 ## 影響の概要
 <div class="figure">
-    <img src="/images/NCCP/precipitation.png" alt="最も被害の大きかった郡の地図">
+    <img src="/images/NCCP/precipitation.webp" alt="最も被害の大きかった郡の地図">
     <p class="caption">最も被害の大きかった郡と、復旧の難しいエリア・災害再建エリアを示す地図。</p>
 </div>
 
 ## ルックバック分析
 <div class="figure">
-    <img src="/images/NCCP/housing.png" alt="住宅比率の分析">
+    <img src="/images/NCCP/housing.webp" alt="住宅比率の分析">
     <p class="caption">郡ごとの持ち家と賃貸の比率、住宅価格の伸び、家賃負担。</p>
 </div>
 
 ## 事業への影響
 <div class="figure">
-    <img src="/images/NCCP/small_to_all_rat.png" alt="小規模事業者と大規模事業者の分布">
+    <img src="/images/NCCP/small_to_all_rat.webp" alt="小規模事業者と大規模事業者の分布">
     <p class="caption">小規模・大規模事業者の分布と、レジリエンスへの影響。</p>
 </div>
 
 ## 今後に向けた論点
 <div class="figure">
-    <img src="/images/NCCP/bus_distro.png" alt="今後の復興フレームワーク">
+    <img src="/images/NCCP/bus_distro.webp" alt="今後の復興フレームワーク">
     <p class="caption">ヘリーン後の政策と資金支援の主な論点をまとめたフレームワーク。</p>
 </div>
 
 ## 森林被害の概要
 <div class="figure">
-    <img src="/images/NCCP/forest.png" alt="森林被害の概要">
+    <img src="/images/NCCP/forest.webp" alt="森林被害の概要">
     <p class="caption">被災郡全体の森林被害エリア。</p>
 </div>
 
 ## 森林被害の詳細
 <div class="figure">
-    <img src="/images/NCCP/forest_2.png" alt="森林被害の詳細">
+    <img src="/images/NCCP/forest_2.webp" alt="森林被害の詳細">
     <p class="caption">ノースカロライナ州西部における森林被害の内訳。</p>
 </div>
 
 ## 住宅価格の伸び
 <div class="figure">
-    <img src="/images/NCCP/home_growth.png" alt="住宅価格の伸び">
+    <img src="/images/NCCP/home_growth.webp" alt="住宅価格の伸び">
     <p class="caption">郡別の住宅価格の推移。</p>
 </div>
 
 ## 住宅価格と所得の格差
 <div class="figure">
-    <img src="/images/NCCP/home_price.png" alt="住宅価格の格差">
+    <img src="/images/NCCP/home_price.webp" alt="住宅価格の格差">
     <p class="caption">住宅価格と所得中央値の格差。</p>
 </div>
 
 ## 家賃負担
 <div class="figure">
-    <img src="/images/NCCP/rent.png" alt="家賃負担のグラフ">
+    <img src="/images/NCCP/rent.webp" alt="家賃負担のグラフ">
     <p class="caption">重い家賃負担を抱える人口の割合。</p>
 </div>
 
 ## 大規模事業者の分布
 <div class="figure">
-    <img src="/images/NCCP/large_bus_distro.png" alt="大規模事業者の分布">
+    <img src="/images/NCCP/large_bus_distro.webp" alt="大規模事業者の分布">
     <p class="caption">被災郡全体の大規模事業者の分布。</p>
 </div>
 
 ## 電力インフラの被害
 <div class="figure">
-    <img src="/images/NCCP/power.png" alt="電力インフラの被害">
+    <img src="/images/NCCP/power.webp" alt="電力インフラの被害">
     <p class="caption">電力インフラの被害エリアを示す地図。</p>
 </div>
 

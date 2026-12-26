@@ -4,38 +4,6 @@ title: TTS チャットボット
 order: 3
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="03"
   eyebrow="機械学習 · 対話システム"
@@ -44,7 +12,7 @@ order: 3
   year="2023"
   role="リサーチ、モデル評価、開発"
   methods="VITS · Tacotron 2 · NoneBot · MOSNet · MCD"
-  image="/images/chatbot/mel_s.png"
+  image="/images/chatbot/mel_s.webp"
   image-alt="音声合成システムが生成したメルスペクトログラム"
   report="/chatbot_report.pdf"
 />
@@ -66,7 +34,7 @@ order: 3
   - **メルケプストラム距離（MCD）**で、生成音声と実際の人の音声サンプルとの類似度を測定。
   
   <div class="figure">
-    <img src="/images/chatbot/statistical_synthesis.png" alt="表 2.1：統計的パラメトリック音声合成の概要">
+    <img src="/images/chatbot/statistical_synthesis.webp" alt="表 2.1：統計的パラメトリック音声合成の概要">
     <p class="caption">表 2.1：テキスト読み上げ（TTS）タスクのアルゴリズム</p>
   </div>
 
@@ -76,12 +44,12 @@ order: 3
   - MCD からも、VITS の生成音声のほうが実際の人の声に近いことが示された。
   
   <div class="figure">
-    <img src="/images/chatbot/mel_s.png" alt="図 4.1：サンプルデータのメルスペクトログラム">
+    <img src="/images/chatbot/mel_s.webp" alt="図 4.1：サンプルデータのメルスペクトログラム">
     <p class="caption">図 4.1：サンプルデータのメルスペクトログラム</p>
   </div>
 
   <div class="figure">
-    <img src="/images/chatbot/mel_n.png" alt="図 4.2：推論データのメルスペクトログラム">
+    <img src="/images/chatbot/mel_n.webp" alt="図 4.2：推論データのメルスペクトログラム">
     <p class="caption">図 4.2：推論データのメルスペクトログラム</p>
   </div>
 
@@ -143,7 +111,7 @@ $$
 </div>
 
 <div class="figure">
-  <img src="/images/chatbot/GAN.png" alt="図 3.3：GAN の構造">
+  <img src="/images/chatbot/GAN.webp" alt="図 3.3：GAN の構造">
   <p class="caption">図 3.3：GAN の構造</p>
 </div>
 
