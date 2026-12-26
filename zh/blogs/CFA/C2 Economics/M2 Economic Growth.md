@@ -171,7 +171,7 @@ $$
 
 <iframe
   class="fx-concept-chart dmp-chart"
-  src="/charts/diminishing-marginal-productivity.html"
+  src="/charts/diminishing-marginal-productivity.html?lang=zh"
   loading="lazy"
   title="边际生产率递减"
 ></iframe>
@@ -205,7 +205,7 @@ $$
 
 <iframe
   class="fx-concept-chart alpha-chart"
-  src="/charts/alpha-diminishing-productivity.html"
+  src="/charts/alpha-diminishing-productivity.html?lang=zh"
   loading="lazy"
   title="α 越小，生产曲线越早弯曲"
 ></iframe>
@@ -221,7 +221,7 @@ $$
 
 <iframe
   class="fx-concept-chart tfp-chart"
-  src="/charts/tfp-shift-capital-deepening.html"
+  src="/charts/tfp-shift-capital-deepening.html?lang=zh"
   loading="lazy"
   title="资本深化与 TFP 提高的对比"
 ></iframe>
@@ -314,14 +314,14 @@ $$
 
 <iframe
   class="fx-concept-chart solow-chart"
-  src="/charts/solow-steady-state.html"
+  src="/charts/solow-steady-state.html?lang=zh"
   loading="lazy"
   title="索洛稳态：储蓄与所需投资"
 ></iframe>
 
 <iframe
   class="fx-concept-chart solow-s-chart"
-  src="/charts/solow-saving-rate-shift.html"
+  src="/charts/solow-saving-rate-shift.html?lang=zh"
   loading="lazy"
   title="储蓄率提高使稳态移动"
 ></iframe>
@@ -330,7 +330,7 @@ $$
 
 <iframe
   class="fx-concept-chart solow-n-chart"
-  src="/charts/solow-labor-growth-shift.html"
+  src="/charts/solow-labor-growth-shift.html?lang=zh"
   loading="lazy"
   title="劳动力增长加快使稳态下降"
 ></iframe>

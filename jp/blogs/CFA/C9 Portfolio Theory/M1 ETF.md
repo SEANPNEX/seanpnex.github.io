@@ -182,7 +182,7 @@ $$t=\frac{0.20\%}{0.11\%}=1.82\text{ years}$$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/etf-holding-cost.html"
+  src="/charts/etf-holding-cost.html?lang=ja"
   title="保有期間に対する 2 つの ETF の総コスト"
   loading="lazy"
 ></iframe>

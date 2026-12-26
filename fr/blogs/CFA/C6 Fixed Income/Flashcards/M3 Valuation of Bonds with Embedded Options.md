@@ -8,7 +8,7 @@ Révision de l’unité [M3 Obligations à options incorporées](../M3%20Valuati
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c6-m3-embedded-options-review.html"
+  src="/flashcards/cfa-c6-m3-embedded-options-review.html?lang=fr"
   title="Fiches de révision : M3 Obligations à options incorporées"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

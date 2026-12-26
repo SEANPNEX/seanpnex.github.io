@@ -144,6 +144,7 @@
       'font-size': size, 'font-weight': o.weight || 700, fill: o.fill || C.INK, 'text-anchor': o.anchor || 'end',
       style: 'paint-order:stroke;stroke:' + C.PAPER + ';stroke-width:3px;stroke-linejoin:round',
     });
+    s = T(s);
     rich(text, s, size);
     return text;
   }
@@ -241,7 +242,7 @@
           rows.push(T(s.name) + ' = ' + fmt(v));
         });
         g.setAttribute('visibility', 'visible');
-        return { text: (o.xName || 'k') + ' = ' + fmt(k) + '\n' + rows.join('\n'), x: box.left + px * scale, y: box.top + (top - 8) * scale, bottom: box.top + (top + 8) * scale };
+        return { text: T(o.xName || 'k') + ' = ' + fmt(k) + '\n' + rows.join('\n'), x: box.left + px * scale, y: box.top + (top - 8) * scale, bottom: box.top + (top + 8) * scale };
       },
       leave: function () { g.setAttribute('visibility', 'hidden'); },
     };

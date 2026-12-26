@@ -8,7 +8,7 @@ title: M3 资本成本
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c4-m3-cost-of-capital-review.html"
+  src="/flashcards/cfa-c4-m3-cost-of-capital-review.html?lang=zh"
   title="M3 资本成本 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

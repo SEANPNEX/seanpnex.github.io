@@ -8,7 +8,7 @@ Révision de l’unité [M3 Erreurs de spécification](../M3%20Model%20Misspecif
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c1-m3-model-misspecification-review.html"
+  src="/flashcards/cfa-c1-m3-model-misspecification-review.html?lang=fr"
   title="Fiches de révision : M3 Erreurs de spécification"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

@@ -274,14 +274,14 @@ Les taux de change réagissent aux conditions économiques relatives, et non à 
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/currency-exchange-concepts.html?view=parity"
+  src="/charts/currency-exchange-concepts.html?view=parity&lang=fr"
   title="Liens entre les conditions de parité internationale"
   loading="lazy"
 ></iframe>
 
 <iframe
   class="fx-concept-chart parity-chart"
-  src="/charts/international-parity-conditions.html"
+  src="/charts/international-parity-conditions.html?lang=fr"
   title="Carte des relations entre les conditions de parité internationale"
   loading="lazy"
 ></iframe>
@@ -454,7 +454,7 @@ Deux canaux de plus long terme :
 
 <iframe
   class="fx-concept-chart models-chart"
-  src="/charts/monetary-fiscal-policy-models.html"
+  src="/charts/monetary-fiscal-policy-models.html?lang=fr"
   loading="lazy"
   title="Comparaison des modèles de politique monétaire et budgétaire"
 ></iframe>
@@ -466,7 +466,7 @@ Le cadre de Mundell–Fleming étend l’analyse macroéconomique de court terme
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/currency-exchange-concepts.html?view=policy"
+  src="/charts/currency-exchange-concepts.html?view=policy&lang=fr"
   title="Transmission de court terme des politiques monétaire et budgétaire au taux de change"
   loading="lazy"
 ></iframe>
@@ -523,7 +523,7 @@ Lorsque les prix des biens s’ajustent lentement mais que les marchés financie
 
 <iframe
   class="fx-concept-chart overshoot-chart"
-  src="/charts/exchange-rate-overshooting.html"
+  src="/charts/exchange-rate-overshooting.html?lang=fr"
   loading="lazy"
   title="Surréaction du taux de change après une expansion monétaire"
 ></iframe>
@@ -532,7 +532,7 @@ Lorsque les prix des biens s’ajustent lentement mais que les marchés financie
 
 <iframe
   class="fx-concept-chart portfolio-chart"
-  src="/charts/portfolio-balance-approach.html"
+  src="/charts/portfolio-balance-approach.html?lang=fr"
   loading="lazy"
   title="Approche par l’équilibre de portefeuille : trajectoires d’une expansion budgétaire"
 ></iframe>

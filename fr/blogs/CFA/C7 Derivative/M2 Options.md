@@ -226,7 +226,7 @@ $P_0 = C_0 + PV(X) - S_0 = 9.71 + \frac{50}{(1.05)^2} - 50 = 5.06$.
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/binomial-trees.html"
+  src="/charts/binomial-trees.html?lang=fr"
   title="Arbres binomiaux : taux d’intérêt, valeur de l’obligation, cours de l’action et valeur du call"
   loading="lazy"
 ></iframe>
@@ -347,7 +347,7 @@ Un rendement plus élevé baisse la valeur du call et augmente celle du put : le
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/derivative-timelines.html?view=futopt"
+  src="/charts/derivative-timelines.html?view=futopt&lang=fr"
   title="Frise d’une option sur futures : vie de l’option, puis le contrat futures"
   loading="lazy"
 ></iframe>
@@ -420,7 +420,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/derivative-timelines.html?view=swaption"
+  src="/charts/derivative-timelines.html?view=swaption&lang=fr"
   title="Frise d’une swaption : vie de l’option, puis les dates de paiement du swap"
   loading="lazy"
 ></iframe>
@@ -483,7 +483,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/option-greeks.html"
+  src="/charts/option-greeks.html?lang=fr"
   title="Delta d’un call et d’un put, et gamma à un an et à un mois de l’échéance"
   loading="lazy"
 ></iframe>

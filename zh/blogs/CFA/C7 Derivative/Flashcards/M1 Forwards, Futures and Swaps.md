@@ -8,7 +8,7 @@ title: M1 期货
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c7-m1-forwards-futures-swaps-review.html"
+  src="/flashcards/cfa-c7-m1-forwards-futures-swaps-review.html?lang=zh"
   title="M1 期货 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

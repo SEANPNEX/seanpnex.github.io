@@ -8,7 +8,7 @@ Révision de l’unité [M3 Titres immobiliers](../M3%20Real%20Estate%20Securiti
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c8-m3-real-estate-securities-review.html"
+  src="/flashcards/cfa-c8-m3-real-estate-securities-review.html?lang=fr"
   title="Fiches de révision : M3 Titres immobiliers"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

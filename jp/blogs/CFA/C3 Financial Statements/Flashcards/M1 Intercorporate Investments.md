@@ -8,7 +8,7 @@ title: M1 企業間投資
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c3-m1-intercorporate-investments-review.html"
+  src="/flashcards/cfa-c3-m1-intercorporate-investments-review.html?lang=ja"
   title="M1 企業間投資 復習フラッシュカード"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

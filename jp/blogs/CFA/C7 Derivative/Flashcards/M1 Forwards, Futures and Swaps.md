@@ -8,7 +8,7 @@ title: M1 先物
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c7-m1-forwards-futures-swaps-review.html"
+  src="/flashcards/cfa-c7-m1-forwards-futures-swaps-review.html?lang=ja"
   title="M1 先物 復習フラッシュカード"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

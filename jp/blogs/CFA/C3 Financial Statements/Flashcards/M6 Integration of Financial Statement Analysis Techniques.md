@@ -8,7 +8,7 @@ title: M6 財務諸表分析手法の統合
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c3-m6-integration-of-financial-statement-analysis-techniques-review.html"
+  src="/flashcards/cfa-c3-m6-integration-of-financial-statement-analysis-techniques-review.html?lang=ja"
   title="M6 財務諸表分析手法の統合 復習フラッシュカード"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

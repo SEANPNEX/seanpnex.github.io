@@ -268,7 +268,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/derivative-timelines.html?view=fra"
+  src="/charts/derivative-timelines.html?view=fra&lang=zh"
   title="FRA 时间线：签约、估值日、利率确定和贷款到期"
   loading="lazy"
 ></iframe>

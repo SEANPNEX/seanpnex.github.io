@@ -8,7 +8,7 @@ Révision de l’unité [M4 Restructuration d’entreprise](../M4%20Corporate%20
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c4-m4-corporate-restructuring-review.html"
+  src="/flashcards/cfa-c4-m4-corporate-restructuring-review.html?lang=fr"
   title="Fiches de révision : M4 Restructuration d’entreprise"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

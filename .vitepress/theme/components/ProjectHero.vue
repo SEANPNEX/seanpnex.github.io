@@ -1,9 +1,12 @@
 <script setup>
+import { computed } from 'vue'
+import { useData } from 'vitepress'
 import { useText } from '../i18n.js'
 
 const { t } = useText()
+const { lang } = useData()
 
-defineProps({
+const props = defineProps({
   index: String,
   eyebrow: String,
   title: String,
@@ -18,6 +21,13 @@ defineProps({
   docs: String,
   report: String,
   repo: String
+})
+
+const chartSrc = computed(() => {
+  if (!props.chart) return ''
+  const l = lang.value
+  if (!['zh', 'ja', 'fr'].includes(l) || /[?&]lang=/.test(props.chart)) return props.chart
+  return `${props.chart}${props.chart.includes('?') ? '&' : '?'}lang=${l}`
 })
 </script>
 
@@ -39,7 +49,7 @@ defineProps({
       <div><dt>{{ t.methods }}</dt><dd>{{ methods }}</dd></div>
     </dl>
     <figure v-if="chart" class="case-hero__visual case-hero__visual--chart">
-      <iframe class="case-hero__chart" :src="chart" :title="imageAlt || title" loading="lazy"></iframe>
+      <iframe class="case-hero__chart" :src="chartSrc" :title="imageAlt || title" loading="lazy"></iframe>
       <figcaption>{{ eyebrow }} · {{ t.view }}</figcaption>
     </figure>
     <figure v-else-if="image" class="case-hero__visual" :class="imageFit">

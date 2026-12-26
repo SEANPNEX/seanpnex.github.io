@@ -49,7 +49,7 @@ title: 公司间投资
 
 <iframe
   class="fx-concept-chart fsa-tree-chart"
-  src="/charts/intercorporate-investment-tree.html"
+  src="/charts/intercorporate-investment-tree.html?lang=zh"
   title="公司间投资的类别（树状图）"
   loading="lazy"
 ></iframe>
@@ -67,7 +67,7 @@ title: 公司间投资
 
 <iframe
   class="fx-concept-chart fsa-own-chart"
-  src="/charts/intercorporate-ownership-control.html"
+  src="/charts/intercorporate-ownership-control.html?lang=zh"
   title="持股比例与控制力"
   loading="lazy"
 ></iframe>
@@ -102,7 +102,7 @@ title: 公司间投资
 
 <iframe
   class="fx-concept-chart fsa-classify-chart"
-  src="/charts/financial-asset-classification.html"
+  src="/charts/financial-asset-classification.html?lang=zh"
   title="金融资产分类决策流程"
   loading="lazy"
 ></iframe>
@@ -158,14 +158,14 @@ title: 公司间投资
 
 <iframe
   class="fx-concept-chart fsa-measure-chart"
-  src="/charts/financial-asset-measurement-bs.html"
+  src="/charts/financial-asset-measurement-bs.html?lang=zh"
   title="金融资产计量的资产负债表路径（AMC、FVOCI、FVPL）"
   loading="lazy"
 ></iframe>
 
 <iframe
   class="fx-concept-chart fsa-timeline-chart"
-  src="/charts/financial-asset-measurement-timeline.html"
+  src="/charts/financial-asset-measurement-timeline.html?lang=zh"
   title="金融资产计量的三条时间线（AMC、FVOCI、FVPL）"
   loading="lazy"
 ></iframe>
@@ -215,7 +215,7 @@ AMC 减值的计量与存货减值的做法相同。
 
 <iframe
   class="fx-concept-chart fsa-impair-chart"
-  src="/charts/financial-asset-impairment-bs.html"
+  src="/charts/financial-asset-impairment-bs.html?lang=zh"
   title="AMC 与 FVOCI 的减值：资产负债表和利润表两个视角"
   loading="lazy"
 ></iframe>
@@ -282,7 +282,7 @@ AMC 减值的计量与存货减值的做法相同。
 
 <iframe
   class="fx-concept-chart fsa-equity-ex-chart"
-  src="/charts/equity-method-basic-example.html"
+  src="/charts/equity-method-basic-example.html?lang=zh"
   title="权益法：确认净利润份额，再收到股息，投资变为 118"
   loading="lazy"
 ></iframe>
@@ -306,7 +306,7 @@ AMC 减值的计量与存货减值的做法相同。
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/excess-purchase-price.html"
+  src="/charts/excess-purchase-price.html?lang=zh"
   title="超额购买价款：公允价值增值加商誉"
   loading="lazy"
 ></iframe>
@@ -357,7 +357,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/fv-appreciation-amortization.html"
+  src="/charts/fv-appreciation-amortization.html?lang=zh"
   title="权益法：摊销公允价值增值，300 变为 299.7"
   loading="lazy"
 ></iframe>
@@ -475,7 +475,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/upstream-downstream-profit.html"
+  src="/charts/upstream-downstream-profit.html?lang=zh"
   title="逆流与顺流：抵销 A 享有的 30% 未实现利润"
   loading="lazy"
 ></iframe>
@@ -1062,7 +1062,7 @@ S 主导 SPE 的关键活动（收取应收账款），并通过担保承担其�
 
 <iframe
   class="fx-concept-chart fsa-methods-chart"
-  src="/charts/intercorporate-accounting-methods.html"
+  src="/charts/intercorporate-accounting-methods.html?lang=zh"
   title="影响程度与会计处理：单行合并与逐行合并"
   loading="lazy"
 ></iframe>
@@ -1098,7 +1098,7 @@ S 主导 SPE 的关键活动（收取应收账款），并通过担保承担其�
 
 <iframe
   class="fx-concept-chart fsa-ni-eq-chart"
-  src="/charts/method-ni-equity.html"
+  src="/charts/method-ni-equity.html?lang=zh"
   title="三种方法下的净利润和股东权益"
   loading="lazy"
 ></iframe>
@@ -1111,7 +1111,7 @@ S 主导 SPE 的关键活动（收取应收账款），并通过担保承担其�
 
 <iframe
   class="fx-concept-chart fsa-ratio-chart"
-  src="/charts/method-ratios.html"
+  src="/charts/method-ratios.html?lang=zh"
   title="三种方法下的净利润率、ROA 和 ROE"
   loading="lazy"
 ></iframe>

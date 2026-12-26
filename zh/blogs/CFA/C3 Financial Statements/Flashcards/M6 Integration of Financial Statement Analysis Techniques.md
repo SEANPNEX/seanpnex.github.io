@@ -8,7 +8,7 @@ title: M6 财务报表分析技术的综合运用
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c3-m6-integration-of-financial-statement-analysis-techniques-review.html"
+  src="/flashcards/cfa-c3-m6-integration-of-financial-statement-analysis-techniques-review.html?lang=zh"
   title="M6 财务报表分析技术的综合运用 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

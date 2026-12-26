@@ -8,7 +8,7 @@ title: M5 财务报告质量评估
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c3-m5-evaluating-quality-of-financial-reports-review.html"
+  src="/flashcards/cfa-c3-m5-evaluating-quality-of-financial-reports-review.html?lang=zh"
   title="M5 财务报告质量评估 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

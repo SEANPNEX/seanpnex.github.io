@@ -171,7 +171,7 @@ $$
 
 <iframe
   class="fx-concept-chart dmp-chart"
-  src="/charts/diminishing-marginal-productivity.html"
+  src="/charts/diminishing-marginal-productivity.html?lang=ja"
   loading="lazy"
   title="限界生産力の逓減"
 ></iframe>
@@ -205,7 +205,7 @@ $$
 
 <iframe
   class="fx-concept-chart alpha-chart"
-  src="/charts/alpha-diminishing-productivity.html"
+  src="/charts/alpha-diminishing-productivity.html?lang=ja"
   loading="lazy"
   title="α が小さいほど生産曲線は早く曲がる"
 ></iframe>
@@ -221,7 +221,7 @@ $$
 
 <iframe
   class="fx-concept-chart tfp-chart"
-  src="/charts/tfp-shift-capital-deepening.html"
+  src="/charts/tfp-shift-capital-deepening.html?lang=ja"
   loading="lazy"
   title="資本深化と TFP の上昇の比較"
 ></iframe>
@@ -314,14 +314,14 @@ $sy=sAk^{\alpha}$（これは仮定なしに定義から成り立つ）と、$sy
 
 <iframe
   class="fx-concept-chart solow-chart"
-  src="/charts/solow-steady-state.html"
+  src="/charts/solow-steady-state.html?lang=ja"
   loading="lazy"
   title="ソローの定常状態：貯蓄と必要投資"
 ></iframe>
 
 <iframe
   class="fx-concept-chart solow-s-chart"
-  src="/charts/solow-saving-rate-shift.html"
+  src="/charts/solow-saving-rate-shift.html?lang=ja"
   loading="lazy"
   title="貯蓄率の上昇による定常状態の移動"
 ></iframe>
@@ -330,7 +330,7 @@ $sy=sAk^{\alpha}$（これは仮定なしに定義から成り立つ）と、$sy
 
 <iframe
   class="fx-concept-chart solow-n-chart"
-  src="/charts/solow-labor-growth-shift.html"
+  src="/charts/solow-labor-growth-shift.html?lang=ja"
   loading="lazy"
   title="労働力の伸びの上昇による定常状態の低下"
 ></iframe>

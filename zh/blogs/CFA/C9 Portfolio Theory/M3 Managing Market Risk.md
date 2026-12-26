@@ -28,7 +28,7 @@ title: "管理市场风险"
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/var-distribution.html"
+  src="/charts/var-distribution.html?lang=zh"
   title="回报分布、VaR 切分点和条件 VaR"
   loading="lazy"
 ></iframe>

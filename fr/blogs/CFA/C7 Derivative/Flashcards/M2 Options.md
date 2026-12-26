@@ -8,7 +8,7 @@ Révision de l’unité [M2 Options](../M2%20Options.md) : 23 fiches sur les dé
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c7-m2-options-review.html"
+  src="/flashcards/cfa-c7-m2-options-review.html?lang=fr"
   title="Fiches de révision : M2 Options"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

@@ -182,7 +182,7 @@ $$t=\frac{0.20\%}{0.11\%}=1.82\text{ years}$$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/etf-holding-cost.html"
+  src="/charts/etf-holding-cost.html?lang=fr"
   title="Coût total de deux ETF selon la durée de détention"
   loading="lazy"
 ></iframe>

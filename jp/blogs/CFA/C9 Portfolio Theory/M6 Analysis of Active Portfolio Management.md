@@ -108,7 +108,7 @@ $$\text{SR}_P=\frac{R_P-R_f}{\sigma_P}$$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/efficient-frontier-cml.html"
+  src="/charts/efficient-frontier-cml.html?lang=ja"
   title="効率的フロンティアと資本市場線、および傾きの小さい資本配分線"
   loading="lazy"
 ></iframe>
@@ -171,7 +171,7 @@ $$\text{SR}_P=\sqrt{0.40^2+0.25^2}=0.472$$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/correlation-triangle.html"
+  src="/charts/correlation-triangle.html?lang=ja"
   title="予想、アクティブ・ウェイト、実現アクティブ・リターンの相関の三角形"
   loading="lazy"
 ></iframe>

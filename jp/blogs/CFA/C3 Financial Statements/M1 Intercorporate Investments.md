@@ -49,7 +49,7 @@ title: 企業間投資
 
 <iframe
   class="fx-concept-chart fsa-tree-chart"
-  src="/charts/intercorporate-investment-tree.html"
+  src="/charts/intercorporate-investment-tree.html?lang=ja"
   title="企業間投資の区分（ツリー）"
   loading="lazy"
 ></iframe>
@@ -67,7 +67,7 @@ title: 企業間投資
 
 <iframe
   class="fx-concept-chart fsa-own-chart"
-  src="/charts/intercorporate-ownership-control.html"
+  src="/charts/intercorporate-ownership-control.html?lang=ja"
   title="持株比率と支配力"
   loading="lazy"
 ></iframe>
@@ -102,7 +102,7 @@ title: 企業間投資
 
 <iframe
   class="fx-concept-chart fsa-classify-chart"
-  src="/charts/financial-asset-classification.html"
+  src="/charts/financial-asset-classification.html?lang=ja"
   title="金融資産の分類の判定フロー"
   loading="lazy"
 ></iframe>
@@ -158,14 +158,14 @@ FVPL に*指定*できるのは負債性投資だけである（持分投資は�
 
 <iframe
   class="fx-concept-chart fsa-measure-chart"
-  src="/charts/financial-asset-measurement-bs.html"
+  src="/charts/financial-asset-measurement-bs.html?lang=ja"
   title="金融資産の測定による貸借対照表の推移（AMC、FVOCI、FVPL）"
   loading="lazy"
 ></iframe>
 
 <iframe
   class="fx-concept-chart fsa-timeline-chart"
-  src="/charts/financial-asset-measurement-timeline.html"
+  src="/charts/financial-asset-measurement-timeline.html?lang=ja"
   title="金融資産の測定の 3 つのタイムライン（AMC、FVOCI、FVPL）"
   loading="lazy"
 ></iframe>
@@ -215,7 +215,7 @@ AMC の減損の測定は、棚卸資産の評価減と同じ方法で行う。
 
 <iframe
   class="fx-concept-chart fsa-impair-chart"
-  src="/charts/financial-asset-impairment-bs.html"
+  src="/charts/financial-asset-impairment-bs.html?lang=ja"
   title="AMC と FVOCI の減損：貸借対照表と損益計算書の 2 つの見方"
   loading="lazy"
 ></iframe>
@@ -282,7 +282,7 @@ AMC の減損の測定は、棚卸資産の評価減と同じ方法で行う。
 
 <iframe
   class="fx-concept-chart fsa-equity-ex-chart"
-  src="/charts/equity-method-basic-example.html"
+  src="/charts/equity-method-basic-example.html?lang=ja"
   title="持分法：純利益の持分を計上し、配当を受けて投資は 118 に"
   loading="lazy"
 ></iframe>
@@ -306,7 +306,7 @@ AMC の減損の測定は、棚卸資産の評価減と同じ方法で行う。
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/excess-purchase-price.html"
+  src="/charts/excess-purchase-price.html?lang=ja"
   title="超過購入価格：公正価値の評価増とのれん"
   loading="lazy"
 ></iframe>
@@ -357,7 +357,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/fv-appreciation-amortization.html"
+  src="/charts/fv-appreciation-amortization.html?lang=ja"
   title="持分法：公正価値の評価増を償却し、300 が 299.7 に"
   loading="lazy"
 ></iframe>
@@ -475,7 +475,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/upstream-downstream-profit.html"
+  src="/charts/upstream-downstream-profit.html?lang=ja"
   title="アップストリームとダウンストリーム：未実現利益のうち A の 30% を消去"
   loading="lazy"
 ></iframe>
@@ -1062,7 +1062,7 @@ S は SPE の主要な活動（売掛金の回収）を指図し、保証を通�
 
 <iframe
   class="fx-concept-chart fsa-methods-chart"
-  src="/charts/intercorporate-accounting-methods.html"
+  src="/charts/intercorporate-accounting-methods.html?lang=ja"
   title="影響力の程度と会計処理：一行連結と項目ごとの連結"
   loading="lazy"
 ></iframe>
@@ -1098,7 +1098,7 @@ S は SPE の主要な活動（売掛金の回収）を指図し、保証を通�
 
 <iframe
   class="fx-concept-chart fsa-ni-eq-chart"
-  src="/charts/method-ni-equity.html"
+  src="/charts/method-ni-equity.html?lang=ja"
   title="3 つの方法による純利益と株主資本"
   loading="lazy"
 ></iframe>
@@ -1111,7 +1111,7 @@ S は SPE の主要な活動（売掛金の回収）を指図し、保証を通�
 
 <iframe
   class="fx-concept-chart fsa-ratio-chart"
-  src="/charts/method-ratios.html"
+  src="/charts/method-ratios.html?lang=ja"
   title="3 つの方法による純利益率、ROA、ROE"
   loading="lazy"
 ></iframe>

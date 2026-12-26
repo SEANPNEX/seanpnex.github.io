@@ -49,7 +49,7 @@ Le schéma suivant présente les catégories d’investissement du point de vue 
 
 <iframe
   class="fx-concept-chart fsa-tree-chart"
-  src="/charts/intercorporate-investment-tree.html"
+  src="/charts/intercorporate-investment-tree.html?lang=fr"
   title="Catégories d’investissements intersociétés (arbre)"
   loading="lazy"
 ></iframe>
@@ -67,7 +67,7 @@ Le **pourcentage de détention** sert généralement à déterminer la catégori
 
 <iframe
   class="fx-concept-chart fsa-own-chart"
-  src="/charts/intercorporate-ownership-control.html"
+  src="/charts/intercorporate-ownership-control.html?lang=fr"
   title="Pourcentage de détention et pouvoir de contrôle"
   loading="lazy"
 ></iframe>
@@ -102,7 +102,7 @@ Le **pourcentage de détention** sert généralement à déterminer la catégori
 
 <iframe
   class="fx-concept-chart fsa-classify-chart"
-  src="/charts/financial-asset-classification.html"
+  src="/charts/financial-asset-classification.html?lang=fr"
   title="Arbre de décision du classement des actifs financiers"
   loading="lazy"
 ></iframe>
@@ -158,14 +158,14 @@ On calcule d’abord le taux effectif `rate` de l’investissement à la calcula
 
 <iframe
   class="fx-concept-chart fsa-measure-chart"
-  src="/charts/financial-asset-measurement-bs.html"
+  src="/charts/financial-asset-measurement-bs.html?lang=fr"
   title="Évolution au bilan selon l’évaluation de l’actif financier (AMC, FVOCI, FVPL)"
   loading="lazy"
 ></iframe>
 
 <iframe
   class="fx-concept-chart fsa-timeline-chart"
-  src="/charts/financial-asset-measurement-timeline.html"
+  src="/charts/financial-asset-measurement-timeline.html?lang=fr"
   title="Les trois chronologies de l’évaluation des actifs financiers (AMC, FVOCI, FVPL)"
   loading="lazy"
 ></iframe>
@@ -215,7 +215,7 @@ La dépréciation en AMC s’évalue comme celle des stocks.
 
 <iframe
   class="fx-concept-chart fsa-impair-chart"
-  src="/charts/financial-asset-impairment-bs.html"
+  src="/charts/financial-asset-impairment-bs.html?lang=fr"
   title="Dépréciation en AMC et en FVOCI : deux lectures, bilan et compte de résultat"
   loading="lazy"
 ></iframe>
@@ -282,7 +282,7 @@ Selon la mise en équivalence, la participation est d’abord inscrite au bilan 
 
 <iframe
   class="fx-concept-chart fsa-equity-ex-chart"
-  src="/charts/equity-method-basic-example.html"
+  src="/charts/equity-method-basic-example.html?lang=fr"
   title="Mise en équivalence : quote-part de résultat puis dividende, participation à 118"
   loading="lazy"
 ></iframe>
@@ -306,7 +306,7 @@ Dans toutes les normes comptables, le prix d’acquisition (PP) d’une particip
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/excess-purchase-price.html"
+  src="/charts/excess-purchase-price.html?lang=fr"
   title="Excédent du prix d’acquisition : réévaluations à la juste valeur plus goodwill"
   loading="lazy"
 ></iframe>
@@ -357,7 +357,7 @@ La réévaluation à la juste valeur est amortie selon la même méthode que l�
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/fv-appreciation-amortization.html"
+  src="/charts/fv-appreciation-amortization.html?lang=fr"
   title="Mise en équivalence : amortir la réévaluation à la juste valeur, de 300 à 299.7"
   loading="lazy"
 ></iframe>
@@ -475,7 +475,7 @@ L’idée clé est d’éviter de gonfler les bénéfices par des transactions a
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/upstream-downstream-profit.html"
+  src="/charts/upstream-downstream-profit.html?lang=fr"
   title="Ascendant ou descendant : éliminer la quote-part de 30 % de A dans le profit latent"
   loading="lazy"
 ></iframe>
@@ -1062,7 +1062,7 @@ La consolidation montre l’opération pour ce qu’elle est : un **emprunt gara
 
 <iframe
   class="fx-concept-chart fsa-methods-chart"
-  src="/charts/intercorporate-accounting-methods.html"
+  src="/charts/intercorporate-accounting-methods.html?lang=fr"
   title="Degré d’influence et traitement comptable : consolidation sur une ligne ou ligne à ligne"
   loading="lazy"
 ></iframe>
@@ -1098,7 +1098,7 @@ Le total des capitaux propres de l’investisseur est le même en mise en équiv
 
 <iframe
   class="fx-concept-chart fsa-ni-eq-chart"
-  src="/charts/method-ni-equity.html"
+  src="/charts/method-ni-equity.html?lang=fr"
   title="Résultat net et capitaux propres selon les trois méthodes"
   loading="lazy"
 ></iframe>
@@ -1111,7 +1111,7 @@ Les méthodes ne diffèrent que par **la part de JV qu’elles font entrer dans 
 
 <iframe
   class="fx-concept-chart fsa-ratio-chart"
-  src="/charts/method-ratios.html"
+  src="/charts/method-ratios.html?lang=fr"
   title="Marge nette, ROA et ROE selon les trois méthodes"
   loading="lazy"
 ></iframe>

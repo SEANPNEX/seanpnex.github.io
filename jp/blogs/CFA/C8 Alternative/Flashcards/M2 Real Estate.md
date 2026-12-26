@@ -8,7 +8,7 @@ title: M2 不動産
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c8-m2-real-estate-review.html"
+  src="/flashcards/cfa-c8-m2-real-estate-review.html?lang=ja"
   title="M2 不動産 復習フラッシュカード"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

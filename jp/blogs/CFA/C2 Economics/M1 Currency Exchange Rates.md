@@ -272,14 +272,14 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/currency-exchange-concepts.html?view=parity"
+  src="/charts/currency-exchange-concepts.html?view=parity&lang=ja"
   title="国際パリティ条件どうしのつながり"
   loading="lazy"
 ></iframe>
 
 <iframe
   class="fx-concept-chart parity-chart"
-  src="/charts/international-parity-conditions.html"
+  src="/charts/international-parity-conditions.html?lang=ja"
   title="国際パリティ条件の関係図"
   loading="lazy"
 ></iframe>
@@ -454,7 +454,7 @@ $$
 
 <iframe
   class="fx-concept-chart models-chart"
-  src="/charts/monetary-fiscal-policy-models.html"
+  src="/charts/monetary-fiscal-policy-models.html?lang=ja"
   loading="lazy"
   title="金融政策と財政政策のモデル比較"
 ></iframe>
@@ -466,7 +466,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/currency-exchange-concepts.html?view=policy"
+  src="/charts/currency-exchange-concepts.html?view=policy&lang=ja"
   title="金融政策と財政政策の為替レートへの短期的な波及"
   loading="lazy"
 ></iframe>
@@ -523,7 +523,7 @@ $$
 
 <iframe
   class="fx-concept-chart overshoot-chart"
-  src="/charts/exchange-rate-overshooting.html"
+  src="/charts/exchange-rate-overshooting.html?lang=ja"
   loading="lazy"
   title="金融緩和後の為替レートのオーバーシューティング"
 ></iframe>
@@ -532,7 +532,7 @@ $$
 
 <iframe
   class="fx-concept-chart portfolio-chart"
-  src="/charts/portfolio-balance-approach.html"
+  src="/charts/portfolio-balance-approach.html?lang=ja"
   loading="lazy"
   title="ポートフォリオ・バランス・アプローチ：財政拡張の経路"
 ></iframe>

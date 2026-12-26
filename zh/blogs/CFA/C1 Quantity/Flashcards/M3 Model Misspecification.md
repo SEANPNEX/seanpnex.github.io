@@ -8,7 +8,7 @@ title: M3 模型设定错误
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c1-m3-model-misspecification-review.html"
+  src="/flashcards/cfa-c1-m3-model-misspecification-review.html?lang=zh"
   title="M3 模型设定错误 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

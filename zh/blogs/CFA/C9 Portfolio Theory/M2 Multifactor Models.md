@@ -68,7 +68,7 @@ $$\alpha_i=R_i-\left[R_f+\beta_i\left(R_M-R_f\right)\right]$$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/security-market-line.html"
+  src="/charts/security-market-line.html?lang=zh"
   title="证券市场线，以及位于其上方和下方的股票"
   loading="lazy"
 ></iframe>

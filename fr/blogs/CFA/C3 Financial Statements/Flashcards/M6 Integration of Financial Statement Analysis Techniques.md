@@ -8,7 +8,7 @@ Révision de l’unité [M6 Intégration des techniques d’analyse financière]
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c3-m6-integration-of-financial-statement-analysis-techniques-review.html"
+  src="/flashcards/cfa-c3-m6-integration-of-financial-statement-analysis-techniques-review.html?lang=fr"
   title="Fiches de révision : M6 Intégration des techniques d’analyse financière"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

@@ -54,7 +54,7 @@ title: "金利の期間構造と金利の動き"
 
 <iframe
   class="fx-concept-chart ts-spot-chart"
-  src="/charts/term-structure-curves.html?view=spot"
+  src="/charts/term-structure-curves.html?view=spot&lang=ja"
   title="スポット・カーブと割引係数"
   loading="lazy"
 ></iframe>
@@ -86,7 +86,7 @@ $$F(j,k)=\frac{1}{\left(1+f(j,k)\right)^k}$$
 
 <iframe
   class="fx-concept-chart ts-forward-chart"
-  src="/charts/term-structure-curves.html?view=forward"
+  src="/charts/term-structure-curves.html?view=forward&lang=ja"
   title="開始日 j ごとのフォワード・カーブ f(j, k)"
   loading="lazy"
 ></iframe>
@@ -95,7 +95,7 @@ $$F(j,k)=\frac{1}{\left(1+f(j,k)\right)^k}$$
 
 <iframe
   class="fx-concept-chart ts-calendar-chart"
-  src="/charts/term-structure-curves.html?view=calendar"
+  src="/charts/term-structure-curves.html?view=calendar&lang=ja"
   title="暦年上のフォワード・カーブ"
   loading="lazy"
 ></iframe>
@@ -169,7 +169,7 @@ $$f(j,k)\simeq s_{j+k}+\frac{j}{k}\left(s_{j+k}-s_j\right)$$
 
 <iframe
   class="fx-concept-chart ts-relation-chart"
-  src="/charts/term-structure-curves.html?view=relation"
+  src="/charts/term-structure-curves.html?view=relation&lang=ja"
   title="右上がりのスポット・カーブの上、右下がりの下にあるフォワード・カーブ"
   loading="lazy"
 ></iframe>
@@ -189,7 +189,7 @@ $$f'(t)=2\,s'(t)+t\,s''(t)$$
 
 <iframe
   class="fx-concept-chart ts-convexity-chart"
-  src="/charts/term-structure-curves.html?view=convexity"
+  src="/charts/term-structure-curves.html?view=convexity&lang=ja"
   title="スポット・カーブの凸性とフォワード・カーブの形"
   loading="lazy"
 ></iframe>
@@ -221,7 +221,7 @@ $$\text{par}_n=\frac{1-P(n)}{\sum_{i=1}^{n}P(i)}$$
 
 <iframe
   class="fx-concept-chart ts-par-chart"
-  src="/charts/term-structure-curves.html?view=par"
+  src="/charts/term-structure-curves.html?view=par&lang=ja"
   title="パー・カーブとスポット・カーブ"
   loading="lazy"
 ></iframe>
@@ -353,7 +353,7 @@ $$P=\sum_{t=1}^{N}\frac{CF_t}{(1+s_t+Z)^t}$$
 
 <iframe
   class="fx-concept-chart ts-z-chart"
-  src="/charts/term-structure-curves.html?view=zspread"
+  src="/charts/term-structure-curves.html?view=zspread&lang=ja"
   title="スポット・カーブの平行移動としての Z スプレッド"
   loading="lazy"
 ></iframe>
@@ -457,7 +457,7 @@ $$\Delta y(t)\approx\Delta X_L+\Delta X_S\,\sigma(t)+\Delta X_C\,\kappa(t)$$
 
 <iframe
   class="fx-concept-chart ts-factor-chart"
-  src="/charts/term-structure-curves.html?view=factors"
+  src="/charts/term-structure-curves.html?view=factors&lang=ja"
   title="水準・傾き・曲率に分解したイールドカーブの動き"
   loading="lazy"
 ></iframe>
@@ -648,7 +648,7 @@ $$\text{KRD}_1=\tfrac{1}{3},\quad\text{KRD}_5=\tfrac{5}{3},\quad\text{KRD}_{10}=
 
 <iframe
   class="fx-concept-chart ts-shape-chart"
-  src="/charts/term-structure-curves.html?view=shapes"
+  src="/charts/term-structure-curves.html?view=shapes&lang=ja"
   title="キーレートでのファクターの形と例のカーブの動き"
   loading="lazy"
 ></iframe>
@@ -777,7 +777,7 @@ $T=1$ に債券の価値は $100/(1+s_1')$ となる。$s_1'$ はそのとき実
 
 <iframe
   class="fx-concept-chart ts-macro-chart"
-  src="/charts/term-structure-curves.html?view=macro"
+  src="/charts/term-structure-curves.html?view=macro&lang=ja"
   title="ベア・フラット化、ブル・スティープ化、ブル・フラット化、ベア・スティープ化"
   loading="lazy"
 ></iframe>

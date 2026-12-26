@@ -294,7 +294,7 @@ La valeur actuelle de la dette risquée est donc celle d’un zéro-coupon sans 
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/structural-model-payoffs.html"
+  src="/charts/structural-model-payoffs.html?lang=fr"
   title="Gains des capitaux propres et de la dette selon la valeur des actifs à l’échéance"
   loading="lazy"
 ></iframe>

@@ -57,7 +57,7 @@ title: 员工薪酬
 
 <iframe
   class="fx-concept-chart comp-timeline-chart"
-  src="/charts/compensation-vesting-timeline.html"
+  src="/charts/compensation-vesting-timeline.html?lang=zh"
   title="员工薪酬时间线：授予日、等待期、可行权日与结算日"
   loading="lazy"
 ></iframe>
@@ -215,7 +215,7 @@ $$\text{Expense}_{Y2}=1{,}030\times \$50-\$25{,}000=\$26{,}500$$
 
 <iframe
   class="fx-concept-chart comp-rsu-chart"
-  src="/charts/rsu-plans-expense.html"
+  src="/charts/rsu-plans-expense.html?lang=zh"
   title="RSU 计划：各计划各年的费用与储备余额"
   loading="lazy"
 ></iframe>
@@ -425,7 +425,7 @@ $$\begin{aligned}\text{PBO}_{\text{end}}=\ &\text{PBO}_{\text{beg}}+\text{Intere
 
 <iframe
   class="fx-concept-chart pen-pbo-chart"
-  src="/charts/pension-db-accounting.html?view=pbo"
+  src="/charts/pension-db-accounting.html?view=pbo&lang=zh"
   title="PBO 变动表：利息成本、服务成本、精算损失与支付的福利"
   loading="lazy"
 ></iframe>
@@ -450,7 +450,7 @@ $$\begin{aligned}\text{Plan assets}_{\text{end}}=\ &\text{Plan assets}_{\text{be
 
 <iframe
   class="fx-concept-chart pen-assets-chart"
-  src="/charts/pension-db-accounting.html?view=assets"
+  src="/charts/pension-db-accounting.html?view=assets&lang=zh"
   title="计划资产变动表：缴款、实际回报与支付的福利"
   loading="lazy"
 ></iframe>
@@ -476,7 +476,7 @@ $$\text{Funded status}=\text{Fair value of plan assets}-\text{PBO}$$
 
 <iframe
   class="fx-concept-chart pen-status-chart"
-  src="/charts/pension-db-accounting.html?view=status"
+  src="/charts/pension-db-accounting.html?view=status&lang=zh"
   title="从年初到年末的融资状况桥接，以及 TPPC"
   loading="lazy"
 ></iframe>
@@ -523,7 +523,7 @@ US GAAP 损益中的养老金费用：$60+50-63+2=49$。OCI：$(20-2)+3+30=51$�
 
 <iframe
   class="fx-concept-chart pen-tppc-chart"
-  src="/charts/pension-db-accounting.html?view=tppc"
+  src="/charts/pension-db-accounting.html?view=tppc&lang=zh"
   title="IFRS 与 US GAAP 下的 TPPC：哪些计入损益，哪些计入 OCI"
   loading="lazy"
 ></iframe>

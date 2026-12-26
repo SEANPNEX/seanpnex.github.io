@@ -215,7 +215,7 @@ La courbe de crédit est en général croissante : une protection plus longue co
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/credit-curve-trade.html"
+  src="/charts/credit-curve-trade.html?lang=fr"
   title="Courbe de crédit aujourd’hui et après pentification, avec les deux jambes d’un steepener"
   loading="lazy"
 ></iframe>

@@ -8,7 +8,7 @@ title: M2 無裁定評価
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c6-m2-arbitrage-free-valuation-review.html"
+  src="/flashcards/cfa-c6-m2-arbitrage-free-valuation-review.html?lang=ja"
   title="M2 無裁定評価 復習フラッシュカード"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

@@ -8,7 +8,7 @@ Révision de l’unité [M2 Croissance économique](../M2%20Economic%20Growth.md
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c2-m2-economic-growth-review.html"
+  src="/flashcards/cfa-c2-m2-economic-growth-review.html?lang=fr"
   title="Fiches de révision : M2 Croissance économique"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"
