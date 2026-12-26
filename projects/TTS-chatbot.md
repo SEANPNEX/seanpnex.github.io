@@ -124,6 +124,7 @@ The project demonstrates the potential of deep learning TTS systems to significa
 ## The original report
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/chatbot_report.pdf#zoom=fitH" 
       type="application/pdf" 
       width="100%" 

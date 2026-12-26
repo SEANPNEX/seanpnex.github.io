@@ -124,6 +124,7 @@ order: 1
 ## 元のスライド（英語）
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/NCCP_slides.pdf#zoom=fitW" 
       type="application/pdf" 
       width="80%" 

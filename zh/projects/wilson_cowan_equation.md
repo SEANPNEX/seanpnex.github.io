@@ -139,6 +139,7 @@ Hopf 分岔的条件：
 ## 原始报告（英文）
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/Wilson_Cowan_Equation.pdf#zoom=fitH" 
       type="application/pdf" 
       width="100%" 

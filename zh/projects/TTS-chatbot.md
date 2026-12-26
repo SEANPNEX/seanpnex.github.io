@@ -124,6 +124,7 @@ $$
 ## 原始报告（英文）
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/chatbot_report.pdf#zoom=fitH" 
       type="application/pdf" 
       width="100%" 
