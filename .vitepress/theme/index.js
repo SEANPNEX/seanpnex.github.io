@@ -20,6 +20,7 @@ import FrostedProjectCard from './components/FrostedProjectCard.vue'
 import EclipseThemeToggle from './components/EclipseThemeToggle.vue'
 import LocaleSwitcher from './components/LocaleSwitcher.vue'
 import { data as notes } from './notes.data.js'
+import { installRouteTransitions } from './transitions.js'
 
 // Learning notes are written in English first. When the language menu points
 // at a translation that does not exist yet, open the English page instead of a 404.
@@ -64,5 +65,7 @@ export default {
         return false
       }
     }
+
+    installRouteTransitions(router)
   },
 }

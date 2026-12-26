@@ -4,6 +4,7 @@ import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute } from 'vitepress'
 import { useText } from './i18n.js'
 import { prefersReducedMotion } from './continuity.js'
+import { installSmoothAnchors, createSidebarRail, createScrollReveals } from './transitions.js'
 import EclipseThemeToggle from './components/EclipseThemeToggle.vue'
 import LocaleSwitcher from './components/LocaleSwitcher.vue'
 
@@ -94,15 +95,27 @@ function toggleRevealAll() {
   docEl.classList.toggle('study-revealed', allRevealed.value)
 }
 
+let destroyAnchors = null
+let sidebarRail = null
+let scrollReveals = null
+
 onMounted(() => {
   syncStudyBlocks()
   updateProgress()
+  destroyAnchors = installSmoothAnchors()
+  sidebarRail = createSidebarRail()
+  scrollReveals = createScrollReveals()
+  sidebarRail.sync(true)
+  scrollReveals.refresh()
   window.addEventListener('scroll', scheduleProgress, { passive: true })
   window.addEventListener('resize', scheduleProgress, { passive: true })
 })
 
 onBeforeUnmount(() => {
   if (rafId) cancelAnimationFrame(rafId)
+  if (destroyAnchors) destroyAnchors()
+  if (sidebarRail) sidebarRail.destroy()
+  if (scrollReveals) scrollReveals.destroy()
   window.removeEventListener('scroll', scheduleProgress)
   window.removeEventListener('resize', scheduleProgress)
 })
@@ -113,6 +126,8 @@ watch(
     await nextTick()
     syncStudyBlocks()
     updateProgress()
+    sidebarRail?.sync(false)
+    scrollReveals?.refresh()
   },
 )
 </script>
