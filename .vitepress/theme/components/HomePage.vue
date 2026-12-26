@@ -3,6 +3,8 @@ import { computed } from 'vue'
 import { useData } from 'vitepress'
 import { data as notes } from '../notes.data.js'
 import { getHomeContent } from '../home.js'
+import FlutedGlassHero from './FlutedGlassHero.vue'
+import FrostedProjectCard from './FrostedProjectCard.vue'
 
 const { lang } = useData()
 const content = computed(() => getHomeContent(lang.value))
@@ -24,6 +26,12 @@ const learning = computed(() => [
     link: `${content.value.prefix}/blogs/JLPT-N2/grammars`,
     stat: content.value.jlptStat,
   },
+  {
+    title: content.value.techTitle,
+    detail: content.value.techDetail,
+    link: notes.coding?.[0]?.link ?? `${content.value.prefix}/projects/musico`,
+    stat: content.value.techStat,
+  },
 ])
 </script>
 
@@ -31,24 +39,33 @@ const learning = computed(() => [
   <div class="home-shell">
     <section class="profile-hero">
       <div class="hero-copy">
-        <p class="kicker"><span></span> {{ content.kicker }}</p>
         <h1>{{ content.headline }}<em>{{ content.headlineEm }}</em></h1>
         <p class="hero-intro">{{ content.intro }}</p>
         <div class="hero-actions">
           <a class="primary-action" href="#selected-work">{{ content.ctaPrimary }} <span aria-hidden="true">↓</span></a>
           <a class="text-action" :href="`${content.prefix}/blogs/0-start`">{{ content.ctaSecondary }} <span aria-hidden="true">→</span></a>
         </div>
+        <div class="hero-byline">
+          <img
+            class="hero-byline__avatar"
+            src="https://github.com/SEANPNEX.png"
+            :alt="content.portraitAlt"
+            width="44"
+            height="44"
+            decoding="async"
+          />
+          <div class="hero-byline__meta">
+            <strong>{{ content.kicker }}</strong>
+            <span>{{ content.portraitCaption }}</span>
+          </div>
+        </div>
       </div>
-      <figure class="portrait-wrap">
-        <img
-          src="https://github.com/SEANPNEX.png"
-          :alt="content.portraitAlt"
-          width="300"
-          height="366"
-          decoding="async"
-        />
-        <figcaption>{{ content.portraitCaption }}</figcaption>
-      </figure>
+
+      <FlutedGlassHero
+        :caption="content.plateCaption"
+        :hint="content.plateHint"
+        :colophon="content.portraitCaption"
+      />
     </section>
 
     <section class="learning-strip">
@@ -59,7 +76,7 @@ const learning = computed(() => [
         </div>
         <a :href="`${content.prefix}/blogs/0-start`">{{ content.nowLink }} <span aria-hidden="true">→</span></a>
       </div>
-      <div class="learning-grid">
+      <div class="learning-grid learning-grid--three">
         <a v-for="item in learning" :key="item.link" :href="item.link" class="learning-card">
           <div class="learning-card__top"><strong>{{ item.title }}</strong><span class="card-arrow" aria-hidden="true">↗</span></div>
           <small>{{ item.detail }}</small>
@@ -80,20 +97,12 @@ const learning = computed(() => [
         <p>{{ content.workIntro }}</p>
       </div>
       <div class="project-grid">
-        <a
+        <FrostedProjectCard
           v-for="project in content.projects"
           :key="project.mark"
-          :href="project.link"
-          class="project-card"
-          :class="{ 'project-card--wide': project.wide }"
-        >
-          <div class="project-image" :class="project.fit">
-            <img :src="project.image" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="project-top"><span>{{ project.eyebrow }}</span><b>{{ project.mark }}</b></div>
-          <div class="project-body"><h3>{{ project.title }}</h3><p>{{ project.copy }}</p></div>
-          <div class="project-link"><span>{{ project.meta }}</span><span>{{ content.caseStudy }} ↗</span></div>
-        </a>
+          :project="project"
+          :cta-label="content.caseStudy"
+        />
       </div>
     </section>
 

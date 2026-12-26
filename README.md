@@ -85,7 +85,7 @@ cd <your-repo> && npm install && npm run docs:dev
 
 | Where | What to change |
 | --- | --- |
-| `index.md`, `zh/`, `jp/`, `fr/` | Thin locale wrappers around `.vitepress/theme/components/HomePage.vue`; edit shared copy in `.vitepress/theme/home.js` |
+| `index.md`, `zh/`, `jp/`, `fr/` | Thin locale wrappers around `.vitepress/theme/components/HomePage.vue` (`FlutedGlassHero`, `FrostedProjectCard`) and `LearningBase.vue`; edit shared copy in `.vitepress/theme/home.js` and `learning.js` |
 | `.vitepress/config.mjs` | `title`, `description`, `nav`, `socialLinks`, `footer`, and the per-language strings in `LOCALE_TEXT` |
 | `projects/`, `blogs/` | Delete Sean's pages and add your own. The sidebar updates automatically |
 | `zh/`, `jp/`, `fr/` | Translations. Delete the locales you don't need, and remove them from `locales` in `config.mjs` |

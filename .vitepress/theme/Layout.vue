@@ -4,14 +4,16 @@ import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute } from 'vitepress'
 import { useText } from './i18n.js'
 import { prefersReducedMotion } from './continuity.js'
+import EclipseThemeToggle from './components/EclipseThemeToggle.vue'
+import LocaleSwitcher from './components/LocaleSwitcher.vue'
 
 const { Layout } = DefaultTheme
 const { isDark, frontmatter } = useData()
 const route = useRoute()
 const { t } = useText()
 
-// View Transitions API cross-fade on light/dark toggle.
-provide('toggle-appearance', async () => {
+// Origin-anchored circular View Transition fallback for any internal appearance toggle.
+provide('toggle-appearance', async (event) => {
   const canTransition =
     typeof document !== 'undefined' &&
     typeof document.startViewTransition === 'function' &&
@@ -22,11 +24,29 @@ provide('toggle-appearance', async () => {
     return
   }
 
-  const transition = document.startViewTransition(async () => {
-    isDark.value = !isDark.value
-    await nextTick()
-  })
-  await transition.ready.catch(() => {})
+  const x = event?.clientX ?? window.innerWidth / 2
+  const y = event?.clientY ?? window.innerHeight / 2
+  const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
+  const root = document.documentElement
+  root.style.setProperty('--vt-x', `${x}px`)
+  root.style.setProperty('--vt-y', `${y}px`)
+  root.style.setProperty('--vt-r', `${r}px`)
+  root.dataset.themeTransition = 'circle'
+
+  try {
+    const transition = document.startViewTransition(async () => {
+      isDark.value = !isDark.value
+      await nextTick()
+    })
+    await transition.finished
+  } catch {
+    // Graceful fallback if interrupted
+  } finally {
+    delete root.dataset.themeTransition
+    root.style.removeProperty('--vt-x')
+    root.style.removeProperty('--vt-y')
+    root.style.removeProperty('--vt-r')
+  }
 })
 
 // GPU reading progress hairline on doc / project pages.
@@ -109,6 +129,20 @@ watch(
           class="reading-progress__fill"
           :style="{ transform: `scaleX(${readingProgress})` }"
         />
+      </div>
+    </template>
+
+    <template #nav-bar-content-after>
+      <div class="studio-nav-chrome">
+        <LocaleSwitcher />
+        <EclipseThemeToggle />
+      </div>
+    </template>
+
+    <template #nav-screen-content-after>
+      <div class="studio-screen-chrome">
+        <LocaleSwitcher />
+        <EclipseThemeToggle />
       </div>
     </template>
 
