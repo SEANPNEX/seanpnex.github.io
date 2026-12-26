@@ -2,7 +2,7 @@
 
 Sean Guo's personal site and public learning base, built with [VitePress](https://vitepress.dev) and deployed at **[seanpnex.win](https://seanpnex.win)**.
 
-It hosts research projects plus evolving study notes for CFA Level II, JLPT N2, and Business German, available in English, 简体中文, 日本語, and Français.
+It hosts research projects plus evolving study notes for CFA Level II and JLPT N2, available in English, 简体中文, 日本語, and Français.
 
 ## What's inside
 
@@ -43,7 +43,7 @@ The sidebar is generated from the folder tree by [`.vitepress/auto-sidebar.mjs`]
 - **Labels** — `title:` in frontmatter sets the sidebar text. Curriculum folder names map to readable labels via `GROUP_LABELS` in `auto-sidebar.mjs` (translations live in `topics.mjs`).
 - **Publishing** — empty notes and notes with `draft: true` stay in the repo but are excluded from the build. Short notes (under ~1,500 characters) are published as outlines.
 - **Prev / next** — page sequence follows the sidebar, and each learning track has its own sidebar so navigation stays inside the track.
-- **Math and diagrams** — LaTeX math (`$…$`, `$$…$$`) and ```` ```mermaid ```` blocks are supported.
+- **Math** — LaTeX math (`$…$`, `$$…$$`) is rendered at build time with KaTeX.
 
 ### Charts
 
@@ -55,7 +55,10 @@ Locales are configured in [`.vitepress/config.mjs`](.vitepress/config.mjs) (`LOC
 
 ## Deployment
 
-All GitHub Pages and GitHub Actions workflows have been removed from this repository. CI/CD runs locally (`node --check` on `.vitepress/*.mjs` and `npm run docs:build` to build and verify `.vitepress/dist`), and production updates are deployed directly to **[seanpnex.win](https://seanpnex.win)** on GCP.
+All GitHub Pages and GitHub Actions workflows have been removed from this repository. Local CI/CD runs via:
+
+- `./scripts/local-ci.sh` — syntax-checks `.vitepress/*.mjs`, builds `.vitepress/dist` with default Node heap, verifies required/excluded outputs, scans every HTML page for `katex-error`, and enforces the dist size budget.
+- `./scripts/deploy.sh` — runs local CI and atomically deploys `.vitepress/dist` to **[seanpnex.win](https://seanpnex.win)** using settings from `.deploy.env` (gitignored) or environment variables (`DEPLOY_VM`, `DEPLOY_ZONE`, `REMOTE_DIR`). Supports `--skip-ci` and `--dry-run`.
 
 ## Fork it and make it your own
 
@@ -82,7 +85,7 @@ cd <your-repo> && npm install && npm run docs:dev
 
 | Where | What to change |
 | --- | --- |
-| `index.md` | Your name, tagline, and portrait (it uses a GitHub avatar URL), plus the project cards and learning-track cards |
+| `index.md`, `zh/`, `jp/`, `fr/` | Thin locale wrappers around `.vitepress/theme/components/HomePage.vue`; edit shared copy in `.vitepress/theme/home.js` |
 | `.vitepress/config.mjs` | `title`, `description`, `nav`, `socialLinks`, `footer`, and the per-language strings in `LOCALE_TEXT` |
 | `projects/`, `blogs/` | Delete Sean's pages and add your own. The sidebar updates automatically |
 | `zh/`, `jp/`, `fr/` | Translations. Delete the locales you don't need, and remove them from `locales` in `config.mjs` |
@@ -133,7 +136,7 @@ If you are an agent working in this repo or a fork of it, follow these rules.
 **Git**
 
 - Commit message style is `<Track> <module>: <change>`, for example `CFA C2 M2: add saving-rate shift chart` or `JLPT: add Nでございます note`.
-- Never commit `context.md`, `node_modules/`, `.vitepress/dist/`, `.vitepress/cache/`, `.claude/`, or `.docx` files. Never edit `workflow.log` by hand.
+- Never commit `context.md`, `.deploy.env`, `node_modules/`, `.vitepress/dist/`, `.vitepress/cache/`, `.claude/`, or `.docx` files. Never edit `workflow.log` by hand.
 - Ask before deleting or rewriting someone's existing notes. They are personal study material, not generated output.
 
 ## License

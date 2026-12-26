@@ -4,38 +4,6 @@ title: Wilson–Cowan Equations
 order: 2
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="02"
   eyebrow="Computational neuroscience · Dynamical systems"
@@ -44,7 +12,7 @@ order: 2
   year="2022"
   role="Mathematical analysis & simulation"
   methods="Differential equations · Bifurcation analysis · Python"
-  image="/images/wilson_cowan/Nullclines.png"
+  image="/images/wilson_cowan/Nullclines.webp"
   image-alt="Nullclines of a Wilson-Cowan dynamical system"
   report="/Wilson_Cowan_Equation.pdf"
 />
@@ -97,22 +65,22 @@ y_g(x) = \frac{1}{d} \cdot \frac{cx + J}{\sqrt{1 + (cx + J)^2}}
 $$
 
 <div class="figure">
-    <img src="/images/wilson_cowan/Nullclines.png" alt="Nullclines of the System">
+    <img src="/images/wilson_cowan/Nullclines.webp" alt="Nullclines of the System">
     <p class="caption">Figure: Nullclines at a=0.1, b=1, c=1, d=0.1, w=1, I=6, J=4.</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/StabilitySketch00.png" alt="T-D Plane">
+    <img src="/images/wilson_cowan/StabilitySketch00.webp" alt="T-D Plane">
     <p class="caption">Figure: T-D plane and regions of stability.</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/GeneralCase01_0.png" alt="Simulation Case 1">
+    <img src="/images/wilson_cowan/GeneralCase01_0.webp" alt="Simulation Case 1">
     <p class="caption">Figure: Simulation results for w = 0.1, 2.7, and 1 respectively.</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/RminRmax.png" alt="Ring-Shaped Region">
+    <img src="/images/wilson_cowan/RminRmax.webp" alt="Ring-Shaped Region">
     <p class="caption">Figure: Ring-shaped region and limit cycle with example parameters.</p>
 </div>
 
@@ -140,27 +108,27 @@ For Hopf bifurcation:
 - Determinant \( \Delta > 0 \)
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PeriodExplanation.png" alt="Period vs W">
+    <img src="/images/wilson_cowan/PeriodExplanation.webp" alt="Period vs W">
     <p class="caption">Figure: Period vs. w relationship from Monteiro et al. (2002).</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PythonSimulation00.png" alt="Phase Portrait Example">
+    <img src="/images/wilson_cowan/PythonSimulation00.webp" alt="Phase Portrait Example">
     <p class="caption">Figure: Dynamics of the system with w=0.6, showing limit cycle formation.</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PythonSimulation01.png" alt="Time Series of E and I">
+    <img src="/images/wilson_cowan/PythonSimulation01.webp" alt="Time Series of E and I">
     <p class="caption">Figure: Oscillatory behavior of excitatory and inhibitory cells.</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/I-exp.png" alt="Period vs I">
+    <img src="/images/wilson_cowan/I-exp.webp" alt="Period vs I">
     <p class="caption">Figure: Period vs. I relationship from Monteiro et al. (2002).</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/J-exp.png" alt="Period vs J">
+    <img src="/images/wilson_cowan/J-exp.webp" alt="Period vs J">
     <p class="caption">Figure: Period vs. J relationship from Monteiro et al. (2002).</p>
 </div>
 

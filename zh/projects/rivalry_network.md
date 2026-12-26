@@ -4,38 +4,6 @@ title: 竞争网络
 order: 4
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="04"
   eyebrow="计算神经科学 · 网络动力学"
@@ -44,7 +12,7 @@ order: 4
   year="2022"
   role="建模、仿真与综述"
   methods="耦合振子 · 对称性 · Hopf 分岔"
-  image="/images/rivalry_network/wilson_network.png"
+  image="/images/rivalry_network/wilson_network.webp"
   image-alt="广义 Wilson 竞争网络示意图"
   report="/Rivalry_Network.pdf"
 />
@@ -79,7 +47,7 @@ $$
 $$
 
 <div class="figure">
-    <img src="/images/rivalry_network/wilson_network.png" alt="Wilson 网络示例">
+    <img src="/images/rivalry_network/wilson_network.webp" alt="Wilson 网络示例">
     <p class="caption">图：含兴奋性和抑制性节点的 Wilson 网络模型。</p>
 </div>
 
@@ -89,7 +57,7 @@ $$
 - 引入对称操作（如 Z2、Z4 群），预测 **“猴子-文字”** 和 **“24 点”** 等实验中的知觉模式。
 
 <div class="figure">
-    <img src="/images/rivalry_network/binocular.png" alt="双眼竞争实验">
+    <img src="/images/rivalry_network/binocular.webp" alt="双眼竞争实验">
     <p class="caption">图：经典双眼竞争实验装置。</p>
 </div>
 
@@ -98,7 +66,7 @@ $$
 - 借助基于对称性的分析，建模耦合强度和分岔如何影响步态转换。
 
 <div class="figure">
-    <img src="/images/rivalry_network/monkey_text1.png" alt="猴子-文字实验">
+    <img src="/images/rivalry_network/monkey_text1.webp" alt="猴子-文字实验">
     <p class="caption">图：展示多稳态知觉的“猴子-文字”实验。</p>
 </div>
 
@@ -110,7 +78,7 @@ $$
 本研究表明，竞争网络和对称性分析能有效解释周期性的生物现象，同时也指出了局限，例如理论预测与实验结果之间的差距。未来研究应侧重实证验证，并扩展模型以解释更复杂的视错觉。
 
 <div class="figure">
-    <img src="/images/rivalry_network/3.4.2.png" alt="四足步态对称性模型">
+    <img src="/images/rivalry_network/3.4.2.webp" alt="四足步态对称性模型">
     <p class="caption">图：竞争网络预测的四足步态模式中的对称性分析。</p>
 </div>
 

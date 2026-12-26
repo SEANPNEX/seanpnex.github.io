@@ -17,13 +17,13 @@ title: 学習ベース
   <a class="directory-card directory-card--primary" href="#cfa-level-ii-directory">
     <span class="directory-card__number">01 · CFA レベル II</span>
     <strong>CFA ノートを始める</strong>
-    <span class="directory-card__description">11 月 18 日の試験に向けて集中して進めるノート。目次を開き、「次のページ」からカリキュラム順に進めます。</span>
+    <span class="directory-card__description">レベル II のトピック別ノート、例題、フラッシュカード。目次を開き、「次のページ」からカリキュラム順に進めます。</span>
     <span class="directory-card__action">ノートを開く <b>→</b></span>
   </a>
   <a class="directory-card" href="/jp/blogs/JLPT-N2/grammars">
     <span class="directory-card__number">02 · JLPT N2</span>
     <strong>日本語の文法ノート</strong>
-    <span class="directory-card__description">語彙、動画、文法、ローテーション演習。試験は 12 月 6 日。</span>
+    <span class="directory-card__description">JLPT N2 の語彙、動画、文法、ローテーション演習ノート。</span>
     <span class="directory-card__action">ノートを開く <b>↗</b></span>
   </a>
 </div>

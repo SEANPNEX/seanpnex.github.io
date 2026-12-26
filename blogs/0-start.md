@@ -17,13 +17,13 @@ Choose a track based on what you need today.
   <a class="directory-card directory-card--primary" href="#cfa-level-ii-directory">
     <span class="directory-card__number">01 · CFA LEVEL II</span>
     <strong>Start the CFA notes</strong>
-    <span class="directory-card__description">Intensive runway to the 18 Nov exam. Open the directory, then follow “Next” through the curriculum.</span>
+    <span class="directory-card__description">Level II topic notes, worked examples, and flashcards. Open the directory, then follow “Next” through the curriculum.</span>
     <span class="directory-card__action">Open the notes <b>→</b></span>
   </a>
   <a class="directory-card" href="/blogs/JLPT-N2/grammars">
     <span class="directory-card__number">02 · JLPT N2</span>
     <strong>Japanese grammar notes</strong>
-    <span class="directory-card__description">Vocab, video, grammar, and rotated practice, toward the 6 Dec exam.</span>
+    <span class="directory-card__description">Vocab, video, grammar, and rotated practice notes for JLPT N2.</span>
     <span class="directory-card__action">Open the notes <b>↗</b></span>
   </a>
 </div>

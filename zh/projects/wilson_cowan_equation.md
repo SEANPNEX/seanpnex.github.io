@@ -4,38 +4,6 @@ title: Wilson–Cowan 方程
 order: 2
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="02"
   eyebrow="计算神经科学 · 动力系统"
@@ -44,7 +12,7 @@ order: 2
   year="2022"
   role="数学分析与仿真"
   methods="微分方程 · 分岔分析 · Python"
-  image="/images/wilson_cowan/Nullclines.png"
+  image="/images/wilson_cowan/Nullclines.webp"
   image-alt="Wilson-Cowan 动力系统的零斜线"
   report="/Wilson_Cowan_Equation.pdf"
 />
@@ -97,22 +65,22 @@ y_g(x) = \frac{1}{d} \cdot \frac{cx + J}{\sqrt{1 + (cx + J)^2}}
 $$
 
 <div class="figure">
-    <img src="/images/wilson_cowan/Nullclines.png" alt="系统的零斜线">
+    <img src="/images/wilson_cowan/Nullclines.webp" alt="系统的零斜线">
     <p class="caption">图：a=0.1、b=1、c=1、d=0.1、w=1、I=6、J=4 时的零斜线。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/StabilitySketch00.png" alt="T-D 平面">
+    <img src="/images/wilson_cowan/StabilitySketch00.webp" alt="T-D 平面">
     <p class="caption">图：T-D 平面及稳定区域。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/GeneralCase01_0.png" alt="仿真情形 1">
+    <img src="/images/wilson_cowan/GeneralCase01_0.webp" alt="仿真情形 1">
     <p class="caption">图：w 分别为 0.1、2.7 和 1 时的仿真结果。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/RminRmax.png" alt="环形区域">
+    <img src="/images/wilson_cowan/RminRmax.webp" alt="环形区域">
     <p class="caption">图：示例参数下的环形区域与极限环。</p>
 </div>
 
@@ -140,27 +108,27 @@ Hopf 分岔的条件：
 - 行列式 \( \Delta > 0 \)
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PeriodExplanation.png" alt="周期与 w 的关系">
+    <img src="/images/wilson_cowan/PeriodExplanation.webp" alt="周期与 w 的关系">
     <p class="caption">图：周期与 w 的关系，引自 Monteiro 等（2002）。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PythonSimulation00.png" alt="相图示例">
+    <img src="/images/wilson_cowan/PythonSimulation00.webp" alt="相图示例">
     <p class="caption">图：w=0.6 时的系统动力学，可见极限环的形成。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/PythonSimulation01.png" alt="E 与 I 的时间序列">
+    <img src="/images/wilson_cowan/PythonSimulation01.webp" alt="E 与 I 的时间序列">
     <p class="caption">图：兴奋性与抑制性细胞的振荡行为。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/I-exp.png" alt="周期与 I 的关系">
+    <img src="/images/wilson_cowan/I-exp.webp" alt="周期与 I 的关系">
     <p class="caption">图：周期与 I 的关系，引自 Monteiro 等（2002）。</p>
 </div>
 
 <div class="figure">
-    <img src="/images/wilson_cowan/J-exp.png" alt="周期与 J 的关系">
+    <img src="/images/wilson_cowan/J-exp.webp" alt="周期与 J 的关系">
     <p class="caption">图：周期与 J 的关系，引自 Monteiro 等（2002）。</p>
 </div>
 

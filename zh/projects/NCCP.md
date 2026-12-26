@@ -4,39 +4,6 @@ title: 飓风海伦影响评估
 order: 1
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
-
 <ProjectHero
   index="01"
   eyebrow="城市分析 · 灾后恢复"
@@ -45,7 +12,7 @@ order: 1
   year="2024"
   role="数据分析与研究"
   methods="地理空间分析 · 公开数据 · 韧性指标"
-  image="/images/NCCP/precipitation.png"
+  image="/images/NCCP/precipitation.webp"
   image-alt="飓风海伦降水量与受灾县份地图"
   report="/NCCP_slides.pdf"
 />
@@ -89,67 +56,67 @@ order: 1
 
 ## 影响概要
 <div class="figure">
-    <img src="/images/NCCP/precipitation.png" alt="受灾最严重县份地图">
+    <img src="/images/NCCP/precipitation.webp" alt="受灾最严重县份地图">
     <p class="caption">受灾最严重的县份，以及修复复杂区与灾后重建区。</p>
 </div>
 
 ## 回溯分析
 <div class="figure">
-    <img src="/images/NCCP/housing.png" alt="住房比例分析">
+    <img src="/images/NCCP/housing.webp" alt="住房比例分析">
     <p class="caption">各县的自有房与租房比例、房价增长和租金负担。</p>
 </div>
 
 ## 对企业的影响
 <div class="figure">
-    <img src="/images/NCCP/small_to_all_rat.png" alt="小企业与大企业分布">
+    <img src="/images/NCCP/small_to_all_rat.webp" alt="小企业与大企业分布">
     <p class="caption">小企业与大企业的分布及其对韧性的影响。</p>
 </div>
 
 ## 后续考量
 <div class="figure">
-    <img src="/images/NCCP/bus_distro.png" alt="后续恢复框架">
+    <img src="/images/NCCP/bus_distro.webp" alt="后续恢复框架">
     <p class="caption">总结飓风后政策与资助举措关键考量的框架。</p>
 </div>
 
 ## 森林损害概览
 <div class="figure">
-    <img src="/images/NCCP/forest.png" alt="森林损害概览">
+    <img src="/images/NCCP/forest.webp" alt="森林损害概览">
     <p class="caption">各受灾县的森林损害区域。</p>
 </div>
 
 ## 森林损害详情
 <div class="figure">
-    <img src="/images/NCCP/forest_2.png" alt="森林损害详情">
+    <img src="/images/NCCP/forest_2.webp" alt="森林损害详情">
     <p class="caption">北卡西部森林损害的详细分解。</p>
 </div>
 
 ## 房价增长
 <div class="figure">
-    <img src="/images/NCCP/home_growth.png" alt="房价增长">
+    <img src="/images/NCCP/home_growth.webp" alt="房价增长">
     <p class="caption">各县房价增长趋势。</p>
 </div>
 
 ## 房价与收入的差距
 <div class="figure">
-    <img src="/images/NCCP/home_price.png" alt="房价差距">
+    <img src="/images/NCCP/home_price.webp" alt="房价差距">
     <p class="caption">房价与收入中位数之间的差距。</p>
 </div>
 
 ## 租金负担
 <div class="figure">
-    <img src="/images/NCCP/rent.png" alt="租金负担图">
+    <img src="/images/NCCP/rent.webp" alt="租金负担图">
     <p class="caption">面临高租金负担的人口比例。</p>
 </div>
 
 ## 大企业分布
 <div class="figure">
-    <img src="/images/NCCP/large_bus_distro.png" alt="大企业分布">
+    <img src="/images/NCCP/large_bus_distro.webp" alt="大企业分布">
     <p class="caption">各受灾县的大企业分布。</p>
 </div>
 
 ## 电力基础设施损害
 <div class="figure">
-    <img src="/images/NCCP/power.png" alt="电力基础设施损害">
+    <img src="/images/NCCP/power.webp" alt="电力基础设施损害">
     <p class="caption">电力基础设施受损区域地图。</p>
 </div>
 

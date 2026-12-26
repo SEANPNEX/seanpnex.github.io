@@ -4,38 +4,6 @@ title: TTS Chatbot
 order: 3
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="03"
   eyebrow="Machine learning · Conversational systems"
@@ -44,7 +12,7 @@ order: 3
   year="2023"
   role="Research, model evaluation & development"
   methods="VITS · Tacotron 2 · NoneBot · MOSNet · MCD"
-  image="/images/chatbot/mel_s.png"
+  image="/images/chatbot/mel_s.webp"
   image-alt="Mel spectrogram produced by the speech synthesis system"
   report="/chatbot_report.pdf"
 />
@@ -66,7 +34,7 @@ This project presents the development of a **cross-platform chatbot with integra
   - Utilized **Mel-Cepstral Distance (MCD)** to assess the similarity between generated speech and real human speech samples.
   
   <div class="figure">
-    <img src="/images/chatbot/statistical_synthesis.png" alt="Table 2.1: Statistical Parametric Synthesis Overview">
+    <img src="/images/chatbot/statistical_synthesis.webp" alt="Table 2.1: Statistical Parametric Synthesis Overview">
     <p class="caption">Table 2.1: Algorithms in Text-to-Speech (TTS) tasks</p>
   </div>
 
@@ -76,12 +44,12 @@ This project presents the development of a **cross-platform chatbot with integra
   - MCD indicated VITS-generated speech had greater similarity to real human voices.
   
   <div class="figure">
-    <img src="/images/chatbot/mel_s.png" alt="Figure 4.1: Mel-spectrogram of sample data">
+    <img src="/images/chatbot/mel_s.webp" alt="Figure 4.1: Mel-spectrogram of sample data">
     <p class="caption">Figure 4.1: Mel-spectrogram of sample data</p>
   </div>
 
   <div class="figure">
-    <img src="/images/chatbot/mel_n.png" alt="Figure 4.2: Mel-spectrogram of inference data">
+    <img src="/images/chatbot/mel_n.webp" alt="Figure 4.2: Mel-spectrogram of inference data">
     <p class="caption">Figure 4.2: Mel-spectrogram of inference data</p>
   </div>
 
@@ -143,7 +111,7 @@ The project demonstrates the potential of deep learning TTS systems to significa
 </div>
 
 <div class="figure">
-  <img src="/images/chatbot/GAN.png" alt="Figure 3.3: Structure of GAN">
+  <img src="/images/chatbot/GAN.webp" alt="Figure 3.3: Structure of GAN">
   <p class="caption">Figure 3.3: Structure of GAN</p>
 </div>
 

@@ -4,38 +4,6 @@ title: TTS 聊天机器人
 order: 3
 ---
 
-<style>
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1em 0;
-}
-.figure img {
-  max-width: 60%;
-}
-.caption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 0.5em;
-  font-style: italic;
-}
-
-.pdf-embed-fallback {
-  display: none;
-}
-@media (max-width: 768px) {
-  .pdf-embed iframe {
-    display: none;
-  }
-  .pdf-embed-fallback {
-    display: block;
-    text-align: center;
-    margin-top: 1em;
-  }
-}
-</style>
-
 <ProjectHero
   index="03"
   eyebrow="机器学习 · 对话系统"
@@ -44,7 +12,7 @@ order: 3
   year="2023"
   role="研究、模型评估与开发"
   methods="VITS · Tacotron 2 · NoneBot · MOSNet · MCD"
-  image="/images/chatbot/mel_s.png"
+  image="/images/chatbot/mel_s.webp"
   image-alt="语音合成系统生成的梅尔频谱图"
   report="/chatbot_report.pdf"
 />
@@ -66,7 +34,7 @@ order: 3
   - 使用**梅尔倒谱距离（MCD）**衡量合成语音与真人语音样本的相似度。
   
   <div class="figure">
-    <img src="/images/chatbot/statistical_synthesis.png" alt="表 2.1：统计参数合成概览">
+    <img src="/images/chatbot/statistical_synthesis.webp" alt="表 2.1：统计参数合成概览">
     <p class="caption">表 2.1：文本转语音（TTS）任务中的算法</p>
   </div>
 
@@ -76,12 +44,12 @@ order: 3
   - MCD 显示 VITS 生成的语音与真人声音更相似。
   
   <div class="figure">
-    <img src="/images/chatbot/mel_s.png" alt="图 4.1：样本数据的梅尔频谱图">
+    <img src="/images/chatbot/mel_s.webp" alt="图 4.1：样本数据的梅尔频谱图">
     <p class="caption">图 4.1：样本数据的梅尔频谱图</p>
   </div>
 
   <div class="figure">
-    <img src="/images/chatbot/mel_n.png" alt="图 4.2：推理数据的梅尔频谱图">
+    <img src="/images/chatbot/mel_n.webp" alt="图 4.2：推理数据的梅尔频谱图">
     <p class="caption">图 4.2：推理数据的梅尔频谱图</p>
   </div>
 
@@ -143,7 +111,7 @@ $$
 </div>
 
 <div class="figure">
-  <img src="/images/chatbot/GAN.png" alt="图 3.3：GAN 结构">
+  <img src="/images/chatbot/GAN.webp" alt="图 3.3：GAN 结构">
   <p class="caption">图 3.3：GAN 结构</p>
 </div>
 
