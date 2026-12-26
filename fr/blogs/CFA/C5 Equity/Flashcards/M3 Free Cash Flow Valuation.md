@@ -8,7 +8,7 @@ Révision de l’unité [M3 Évaluation par les flux de trésorerie disponibles]
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c5-m3-free-cash-flow-valuation-review.html"
+  src="/flashcards/cfa-c5-m3-free-cash-flow-valuation-review.html?lang=fr"
   title="Fiches de révision : M3 Évaluation par les flux de trésorerie disponibles"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

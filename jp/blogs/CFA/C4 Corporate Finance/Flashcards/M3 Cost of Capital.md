@@ -8,7 +8,7 @@ title: M3 資本コスト
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c4-m3-cost-of-capital-review.html"
+  src="/flashcards/cfa-c4-m3-cost-of-capital-review.html?lang=ja"
   title="M3 資本コスト 復習フラッシュカード"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

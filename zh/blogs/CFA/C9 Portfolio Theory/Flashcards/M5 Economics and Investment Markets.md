@@ -8,7 +8,7 @@ title: "M5 经济学与投资市场"
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c9-m5-economics-investment-markets-review.html"
+  src="/flashcards/cfa-c9-m5-economics-investment-markets-review.html?lang=zh"
   title="M5 经济学与投资市场 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

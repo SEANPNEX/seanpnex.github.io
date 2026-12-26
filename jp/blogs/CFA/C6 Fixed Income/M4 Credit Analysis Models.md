@@ -294,7 +294,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/structural-model-payoffs.html"
+  src="/charts/structural-model-payoffs.html?lang=ja"
   title="満期時の会社の資産価値に対する株主資本と負債のペイオフ"
   loading="lazy"
 ></iframe>

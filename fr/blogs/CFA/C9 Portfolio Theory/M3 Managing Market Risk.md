@@ -28,7 +28,7 @@ La **valeur à risque** est une estimation de la perte minimale, avec une probab
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/var-distribution.html"
+  src="/charts/var-distribution.html?lang=fr"
   title="Distribution des rendements avec la coupure de la VaR et la VaR conditionnelle"
   loading="lazy"
 ></iframe>

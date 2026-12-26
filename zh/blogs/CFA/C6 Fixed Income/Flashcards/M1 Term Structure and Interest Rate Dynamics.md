@@ -8,7 +8,7 @@ title: M1 利率期限结构与利率动态
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c6-m1-term-structure-review.html"
+  src="/flashcards/cfa-c6-m1-term-structure-review.html?lang=zh"
   title="M1 利率期限结构与利率动态 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

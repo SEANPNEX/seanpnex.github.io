@@ -108,7 +108,7 @@ $$\text{SR}_P=\frac{R_P-R_f}{\sigma_P}$$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/efficient-frontier-cml.html"
+  src="/charts/efficient-frontier-cml.html?lang=fr"
   title="Frontière efficiente avec la droite de marché des capitaux et une droite d’allocation du capital moins pentue"
   loading="lazy"
 ></iframe>
@@ -171,7 +171,7 @@ La valeur ajoutée par un gérant actif dépend de trois relations, représenté
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/correlation-triangle.html"
+  src="/charts/correlation-triangle.html?lang=fr"
   title="Triangle des corrélations entre prévisions, pondérations actives et rendements actifs réalisés"
   loading="lazy"
 ></iframe>

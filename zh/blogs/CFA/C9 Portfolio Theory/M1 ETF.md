@@ -182,7 +182,7 @@ $$t=\frac{0.20\%}{0.11\%}=1.82\text{ years}$$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/etf-holding-cost.html"
+  src="/charts/etf-holding-cost.html?lang=zh"
   title="两只 ETF 的总成本与持有期的关系"
   loading="lazy"
 ></iframe>

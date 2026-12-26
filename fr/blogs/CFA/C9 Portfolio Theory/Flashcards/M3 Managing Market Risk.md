@@ -8,7 +8,7 @@ Révision de l’unité [M3 Gestion du risque de marché](../M3%20Managing%20Mar
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c9-m3-managing-market-risk-review.html"
+  src="/flashcards/cfa-c9-m3-managing-market-risk-review.html?lang=fr"
   title="Fiches de révision : M3 Gestion du risque de marché"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

@@ -120,7 +120,7 @@ Un arbre binomial se ramifie **vers l’avant** dans le temps, avec un mouvement
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/binomial-trees.html"
+  src="/charts/binomial-trees.html?lang=fr"
   title="Arbres binomiaux : taux, valeur de l’obligation, cours de l’action et valeur du call"
   loading="lazy"
 ></iframe>

@@ -8,7 +8,7 @@ title: M4 金融机构分析
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c3-m4-analysis-of-financial-institutions-review.html"
+  src="/flashcards/cfa-c3-m4-analysis-of-financial-institutions-review.html?lang=zh"
   title="M4 金融机构分析 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

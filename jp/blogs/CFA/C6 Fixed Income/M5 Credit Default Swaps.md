@@ -215,7 +215,7 @@ CDS は信用の質の変化への**投機**と、信用エクスポージャー
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/credit-curve-trade.html"
+  src="/charts/credit-curve-trade.html?lang=ja"
   title="現在とスティープ化後のクレジット・カーブ、およびスティープナーの 2 つのレッグ"
   loading="lazy"
 ></iframe>

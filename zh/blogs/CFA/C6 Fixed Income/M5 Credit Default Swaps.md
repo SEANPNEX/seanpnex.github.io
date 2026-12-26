@@ -215,7 +215,7 @@ CDS 用于**投机**信用质量的变化和**对冲**信用敞口。常见策�
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/credit-curve-trade.html"
+  src="/charts/credit-curve-trade.html?lang=zh"
   title="今天和陡峭化之后的信用曲线，以及陡峭化交易的两条腿"
   loading="lazy"
 ></iframe>

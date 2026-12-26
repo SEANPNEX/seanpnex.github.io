@@ -226,7 +226,7 @@ $P_0 = C_0 + PV(X) - S_0 = 9.71 + \frac{50}{(1.05)^2} - 50 = 5.06$.
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/binomial-trees.html"
+  src="/charts/binomial-trees.html?lang=ja"
   title="二項ツリー：金利、債券価値、株価、コールの価値"
   loading="lazy"
 ></iframe>
@@ -347,7 +347,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/derivative-timelines.html?view=futopt"
+  src="/charts/derivative-timelines.html?view=futopt&lang=ja"
   title="先物オプションのタイムライン：オプションの期間、その後の先物契約"
   loading="lazy"
 ></iframe>
@@ -420,7 +420,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/derivative-timelines.html?view=swaption"
+  src="/charts/derivative-timelines.html?view=swaption&lang=ja"
   title="スワップションのタイムライン：オプションの期間、その後のスワップの支払日"
   loading="lazy"
 ></iframe>
@@ -483,7 +483,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/option-greeks.html"
+  src="/charts/option-greeks.html?lang=ja"
   title="コールとプットのデルタ、および満期まで 1 年と 1 か月のガンマ"
   loading="lazy"
 ></iframe>

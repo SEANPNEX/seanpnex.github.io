@@ -268,7 +268,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/derivative-timelines.html?view=fra"
+  src="/charts/derivative-timelines.html?view=fra&lang=ja"
   title="FRA のタイムライン：契約、評価日、金利決定、貸出の満期"
   loading="lazy"
 ></iframe>

@@ -120,7 +120,7 @@ KWF モデルは、Ho-Lee モデルを短期金利の**対数**に当てはめ�
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/binomial-trees.html"
+  src="/charts/binomial-trees.html?lang=ja"
   title="二項ツリー：金利、債券価値、株価、コール価値"
   loading="lazy"
 ></iframe>

@@ -274,14 +274,14 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/currency-exchange-concepts.html?view=parity"
+  src="/charts/currency-exchange-concepts.html?view=parity&lang=zh"
   title="国际平价条件之间的联系"
   loading="lazy"
 ></iframe>
 
 <iframe
   class="fx-concept-chart parity-chart"
-  src="/charts/international-parity-conditions.html"
+  src="/charts/international-parity-conditions.html?lang=zh"
   title="国际平价条件的关系图"
   loading="lazy"
 ></iframe>
@@ -454,7 +454,7 @@ $$
 
 <iframe
   class="fx-concept-chart models-chart"
-  src="/charts/monetary-fiscal-policy-models.html"
+  src="/charts/monetary-fiscal-policy-models.html?lang=zh"
   loading="lazy"
   title="货币政策与财政政策模型对比"
 ></iframe>
@@ -466,7 +466,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/currency-exchange-concepts.html?view=policy"
+  src="/charts/currency-exchange-concepts.html?view=policy&lang=zh"
   title="货币政策与财政政策对汇率的短期传导"
   loading="lazy"
 ></iframe>
@@ -523,7 +523,7 @@ $$
 
 <iframe
   class="fx-concept-chart overshoot-chart"
-  src="/charts/exchange-rate-overshooting.html"
+  src="/charts/exchange-rate-overshooting.html?lang=zh"
   loading="lazy"
   title="货币扩张后的汇率超调"
 ></iframe>
@@ -532,7 +532,7 @@ $$
 
 <iframe
   class="fx-concept-chart portfolio-chart"
-  src="/charts/portfolio-balance-approach.html"
+  src="/charts/portfolio-balance-approach.html?lang=zh"
   loading="lazy"
   title="资产组合平衡法：财政扩张的路径"
 ></iframe>

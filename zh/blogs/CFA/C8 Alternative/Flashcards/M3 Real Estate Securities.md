@@ -8,7 +8,7 @@ title: M3 房地产证券
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c8-m3-real-estate-securities-review.html"
+  src="/flashcards/cfa-c8-m3-real-estate-securities-review.html?lang=zh"
   title="M3 房地产证券 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

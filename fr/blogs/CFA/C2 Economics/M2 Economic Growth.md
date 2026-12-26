@@ -171,7 +171,7 @@ Doubler les intrants double la production : la fonction de production a des rend
 
 <iframe
   class="fx-concept-chart dmp-chart"
-  src="/charts/diminishing-marginal-productivity.html"
+  src="/charts/diminishing-marginal-productivity.html?lang=fr"
   loading="lazy"
   title="Productivité marginale décroissante"
 ></iframe>
@@ -205,7 +205,7 @@ Un $\alpha$ plus faible signifie donc une contribution plus faible de l’approf
 
 <iframe
   class="fx-concept-chart alpha-chart"
-  src="/charts/alpha-diminishing-productivity.html"
+  src="/charts/alpha-diminishing-productivity.html?lang=fr"
   loading="lazy"
   title="Un α plus faible courbe plus tôt la fonction de production"
 ></iframe>
@@ -221,7 +221,7 @@ la production par travailleur peut augmenter de deux façons distinctes, $\alpha
 
 <iframe
   class="fx-concept-chart tfp-chart"
-  src="/charts/tfp-shift-capital-deepening.html"
+  src="/charts/tfp-shift-capital-deepening.html?lang=fr"
   loading="lazy"
   title="Approfondissement du capital et hausse de la PGF"
 ></iframe>
@@ -314,14 +314,14 @@ Comme $sy=sAk^{\alpha}$ (vrai par définition, sans hypothèse), en le combinant
 
 <iframe
   class="fx-concept-chart solow-chart"
-  src="/charts/solow-steady-state.html"
+  src="/charts/solow-steady-state.html?lang=fr"
   loading="lazy"
   title="État stationnaire de Solow : épargne et investissement requis"
 ></iframe>
 
 <iframe
   class="fx-concept-chart solow-s-chart"
-  src="/charts/solow-saving-rate-shift.html"
+  src="/charts/solow-saving-rate-shift.html?lang=fr"
   loading="lazy"
   title="Une hausse du taux d’épargne déplace l’état stationnaire"
 ></iframe>
@@ -330,7 +330,7 @@ Une hausse du taux d’épargne $s$ déplace la courbe d’épargne $sy = sAk^{\
 
 <iframe
   class="fx-concept-chart solow-n-chart"
-  src="/charts/solow-labor-growth-shift.html"
+  src="/charts/solow-labor-growth-shift.html?lang=fr"
   loading="lazy"
   title="Une croissance plus rapide de la population active abaisse l’état stationnaire"
 ></iframe>

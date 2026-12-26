@@ -33,7 +33,7 @@ title: "オプション組込債券の評価"
 <iframe
   id="price-yield-chart"
   class="fx-concept-chart"
-  src="/charts/embedded-option-price-yield.html"
+  src="/charts/embedded-option-price-yield.html?lang=ja"
   title="普通社債、コーラブル債、プッタブル債の価格と利回り"
   loading="lazy"
 ></iframe>

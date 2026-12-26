@@ -41,6 +41,7 @@ chartI18n.use({
     'DIMINISHING MARGINAL PRODUCTIVITY · F2 HAIRLINE LINE · y = A kα': '边际生产力递减 · F2 发丝折线 · y = A kα',
     'capital intensity k →': '资本强度 k →',
     'output y': '产出 y',
+    'MPK': 'MPK',
     'same Δk, smaller Δy': '同样的 Δk，更小的 Δy',
   },
   ja: {
@@ -54,6 +55,7 @@ chartI18n.use({
     'DIMINISHING MARGINAL PRODUCTIVITY · F2 HAIRLINE LINE · y = A kα': '限界生産性逓減 · F2 ヘアライン · y = A kα',
     'capital intensity k →': '資本集約度 k →',
     'output y': '産出 y',
+    'MPK': 'MPK',
     'same Δk, smaller Δy': '同じ Δk でも Δy は縮小',
   },
   fr: {
@@ -69,6 +71,12 @@ chartI18n.use({
     'output y': 'produit y',
     'MPK': 'PMk',
     'same Δk, smaller Δy': 'même Δk, Δy plus petit',
+  },
+}, {
+  patterns: {
+    zh: [[/^k = ([\d.]+) · MPK = ([\d.]+)$/, 'k = $1 · MPK = $2']],
+    ja: [[/^k = ([\d.]+) · MPK = ([\d.]+)$/, 'k = $1 · MPK = $2']],
+    fr: [[/^k = ([\d.]+) · MPK = ([\d.]+)$/, 'k = $1 · PMk = $2']],
   },
 });
   </script>

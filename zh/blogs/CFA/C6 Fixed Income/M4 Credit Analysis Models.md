@@ -294,7 +294,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/structural-model-payoffs.html"
+  src="/charts/structural-model-payoffs.html?lang=zh"
   title="到期时股权和债务收益与公司资产价值的关系"
   loading="lazy"
 ></iframe>

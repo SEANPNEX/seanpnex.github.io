@@ -87,6 +87,8 @@ chartI18n.use({
     'RESIDUAL ↑': '残差 ↑',
     'ORDERED RESIDUAL ↑': '排序残差 ↑',
     'EVERY DOT HANGS TO THE SAME FITTED-VALUE FLOOR': '每个点都垂直连到同一条拟合值基线',
+    'PLUMB SCATTER · F8 MONO-BASIC · SIMULATED RESIDUALS': '铅垂散点图 · F8 单色基础 · 模拟残差',
+    'PLUMB SCATTER · F8 MONO-BASIC · SIMULATED QUANTILES': '铅垂散点图 · F8 单色基础 · 模拟分位数',
   },
   ja: {
     'Reading residual diagnostics': '残差診断の読み方',
@@ -111,6 +113,8 @@ chartI18n.use({
     'RESIDUAL ↑': '残差 ↑',
     'ORDERED RESIDUAL ↑': '並べた残差 ↑',
     'EVERY DOT HANGS TO THE SAME FITTED-VALUE FLOOR': 'どの点も同じ予測値の基線から垂れ下がる',
+    'PLUMB SCATTER · F8 MONO-BASIC · SIMULATED RESIDUALS': '垂線散布図 · F8 モノクロ基本 · シミュレーション残差',
+    'PLUMB SCATTER · F8 MONO-BASIC · SIMULATED QUANTILES': '垂線散布図 · F8 モノクロ基本 · シミュレーション分位点',
   },
   fr: {
     'Reading residual diagnostics': 'Lire les diagnostics des résidus',
@@ -135,20 +139,25 @@ chartI18n.use({
     'RESIDUAL ↑': 'RÉSIDU ↑',
     'ORDERED RESIDUAL ↑': 'RÉSIDU ORDONNÉ ↑',
     'EVERY DOT HANGS TO THE SAME FITTED-VALUE FLOOR': 'CHAQUE POINT PEND DEPUIS LA MÊME BASE DES VALEURS AJUSTÉES',
+    'PLUMB SCATTER · F8 MONO-BASIC · SIMULATED RESIDUALS': 'NUAGE À PLOMB · F8 MONO-BASIQUE · RÉSIDUS SIMULÉS',
+    'PLUMB SCATTER · F8 MONO-BASIC · SIMULATED QUANTILES': 'NUAGE À PLOMB · F8 MONO-BASIQUE · QUANTILES SIMULÉS',
   },
 }, {
   patterns: {
     zh: [
-      [/^Theoretical quantile (.+) · ordered residual (.+)$/, '理论分位数 $1 · 排序残差 $2'],
-      [/^Fitted value (.+) · residual position (.+)$/, '拟合值 $1 · 残差位置 $2'],
+      [/^Observation (\d+)$/, '观测值 $1'],
+      [/^[Tt]heoretical quantile (.+) · ordered residual (.+)$/, '理论分位数 $1 · 排序残差 $2'],
+      [/^[Ff]itted value (.+) · residual (.+) from zero$/, '拟合值 $1 · 残差距零 $2'],
     ],
     ja: [
-      [/^Theoretical quantile (.+) · ordered residual (.+)$/, '理論分位点 $1 · 並べた残差 $2'],
-      [/^Fitted value (.+) · residual position (.+)$/, '予測値 $1 · 残差の位置 $2'],
+      [/^Observation (\d+)$/, '観測値 $1'],
+      [/^[Tt]heoretical quantile (.+) · ordered residual (.+)$/, '理論分位点 $1 · 並べた残差 $2'],
+      [/^[Ff]itted value (.+) · residual (.+) from zero$/, '予測値 $1 · ゼロからの残差 $2'],
     ],
     fr: [
-      [/^Theoretical quantile (.+) · ordered residual (.+)$/, 'Quantile théorique $1 · résidu ordonné $2'],
-      [/^Fitted value (.+) · residual position (.+)$/, 'Valeur ajustée $1 · position du résidu $2'],
+      [/^Observation (\d+)$/, 'Observation $1'],
+      [/^[Tt]heoretical quantile (.+) · ordered residual (.+)$/, 'Quantile théorique $1 · résidu ordonné $2'],
+      [/^[Ff]itted value (.+) · residual (.+) from zero$/, 'Valeur ajustée $1 · résidu $2 par rapport à zéro'],
     ],
   },
 });

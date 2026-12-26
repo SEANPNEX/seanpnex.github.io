@@ -8,7 +8,7 @@ Révision de l’unité [M1 Fonds indiciels cotés (ETF)](../M1%20ETF.md) : 18 f
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c9-m1-etf-review.html"
+  src="/flashcards/cfa-c9-m1-etf-review.html?lang=fr"
   title="Fiches de révision : M1 Fonds indiciels cotés (ETF)"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

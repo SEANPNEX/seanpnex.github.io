@@ -8,7 +8,7 @@ title: M3 オプション組込債券の評価
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c6-m3-embedded-options-review.html"
+  src="/flashcards/cfa-c6-m3-embedded-options-review.html?lang=ja"
   title="M3 オプション組込債券の評価 復習フラッシュカード"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

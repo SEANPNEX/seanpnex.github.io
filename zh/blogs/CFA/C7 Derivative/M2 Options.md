@@ -226,7 +226,7 @@ $P_0 = C_0 + PV(X) - S_0 = 9.71 + \frac{50}{(1.05)^2} - 50 = 5.06$.
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/binomial-trees.html"
+  src="/charts/binomial-trees.html?lang=zh"
   title="二叉树：利率、债券价值、股价和看涨期权价值"
   loading="lazy"
 ></iframe>
@@ -347,7 +347,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/derivative-timelines.html?view=futopt"
+  src="/charts/derivative-timelines.html?view=futopt&lang=zh"
   title="期货期权时间线：期权存续期，然后是期货合约"
   loading="lazy"
 ></iframe>
@@ -420,7 +420,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/derivative-timelines.html?view=swaption"
+  src="/charts/derivative-timelines.html?view=swaption&lang=zh"
   title="互换期权时间线：期权存续期，然后是互换的支付日"
   loading="lazy"
 ></iframe>
@@ -483,7 +483,7 @@ $$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/option-greeks.html"
+  src="/charts/option-greeks.html?lang=zh"
   title="看涨和看跌期权的 Delta，以及距到期一年和一个月时的 Gamma"
   loading="lazy"
 ></iframe>

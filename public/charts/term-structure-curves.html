@@ -122,6 +122,10 @@ chartI18n.use({
     'before the step': '本步之前',
     'after the step': '本步之后',
     '1 · Level': '1 · 水平',
+    '1 · initial curve': '1 · 初始曲线',
+    '2 · + level (parallel)': '2 · + 水平（平行移动）',
+    '3 · + steepness': '3 · + 陡度',
+    '4 · + curvature = final': '4 · + 曲率 = 最终曲线',
     'Parallel shift: +50 bps at every maturity': '平行移动：所有期限 +50 bps',
     '2 · Steepness': '2 · 陡度',
     'Twist: short end −40 bps, long end +40 bps': '扭转：短端 −40 bps，长端 +40 bps',
@@ -169,11 +173,11 @@ chartI18n.use({
     'Level factor shape': '水平因子形状',
     'Steepness factor shape': '陡度因子形状',
     'Curvature factor shape': '曲率因子形状',
+    'factor shape': '因子形状',
     'The example’s curve move': '例中的曲线变动',
     'Key rates before (gray) and after (ink) the move': '变动前（灰色）与变动后（墨色）的关键利率',
     'Key rates before the move': '变动前的关键利率',
     'Key rates after the move': '变动后的关键利率',
-    ': ': '：',
   },
   ja: {
     'Term structure · spot and forward curves': '期間構造 · スポット・カーブとフォワード・カーブ',
@@ -267,6 +271,10 @@ chartI18n.use({
     'before the step': 'この段階の前',
     'after the step': 'この段階の後',
     '1 · Level': '1 · 水準',
+    '1 · initial curve': '1 · 初期カーブ',
+    '2 · + level (parallel)': '2 · + 水準（平行移動）',
+    '3 · + steepness': '3 · + 傾き',
+    '4 · + curvature = final': '4 · + 曲率 = 最終カーブ',
     'Parallel shift: +50 bps at every maturity': '平行移動：すべての満期で +50 bp',
     '2 · Steepness': '2 · 傾き',
     'Twist: short end −40 bps, long end +40 bps': 'ツイスト：短期 −40 bp、長期 +40 bp',
@@ -314,11 +322,11 @@ chartI18n.use({
     'Level factor shape': '水準ファクターの形',
     'Steepness factor shape': '傾きファクターの形',
     'Curvature factor shape': '曲率ファクターの形',
+    'factor shape': 'ファクターの形',
     'The example’s curve move': '例のカーブの動き',
     'Key rates before (gray) and after (ink) the move': '変化前（灰）と変化後（墨）のキーレート',
     'Key rates before the move': '変化前のキーレート',
     'Key rates after the move': '変化後のキーレート',
-    ': ': '：',
   },
   fr: {
     'Term structure · spot and forward curves': 'Structure par terme · courbes au comptant et à terme',
@@ -412,6 +420,10 @@ chartI18n.use({
     'before the step': 'avant l’étape',
     'after the step': 'après l’étape',
     '1 · Level': '1 · Niveau',
+    '1 · initial curve': '1 · courbe initiale',
+    '2 · + level (parallel)': '2 · + niveau (parallèle)',
+    '3 · + steepness': '3 · + pente',
+    '4 · + curvature = final': '4 · + courbure = finale',
     'Parallel shift: +50 bps at every maturity': 'Décalage parallèle : +50 pb à chaque maturité',
     '2 · Steepness': '2 · Pente',
     'Twist: short end −40 bps, long end +40 bps': 'Torsion : court terme −40 pb, long terme +40 pb',
@@ -459,11 +471,11 @@ chartI18n.use({
     'Level factor shape': 'Forme du facteur niveau',
     'Steepness factor shape': 'Forme du facteur pente',
     'Curvature factor shape': 'Forme du facteur courbure',
+    'factor shape': 'forme du facteur',
     'The example’s curve move': 'Mouvement de courbe de l’exemple',
     'Key rates before (gray) and after (ink) the move': 'Taux clés avant (gris) et après (encre) le mouvement',
     'Key rates before the move': 'Taux clés avant le mouvement',
     'Key rates after the move': 'Taux clés après le mouvement',
-    ': ': ' : ',
   },
 }, {
   patterns: {
@@ -473,10 +485,11 @@ chartI18n.use({
       [/^Forward curve f\((\d+), k\): loans starting in year (\d+)$/, '远期曲线 f($1, k)：第 $2 年开始的贷款'],
       [/^starts in year (\d+), ends in year (\d+)$/, '第 $1 年开始，第 $2 年结束'],
       [/^forward curve · from (\d+)$/, '远期曲线 · 始于 $1 年'],
-      [/^Spot rate for (\d+) = (.+)$/, '$1 年期即期利率 = $2'],
+      [/^Spot rate for (\d+) = (.+)$/, '$1 年即期利率 = $2'],
       [/^Forward from (\d+) to (\d+) = (.+)$/, '从 $1 年到 $2 年的远期利率 = $3'],
       [/^Forward curve starting (\d+)$/, '始于 $1 年的远期曲线'],
       [/^Initiation (\d+): the loan starts here$/, '起始年 $1：贷款自此开始'],
+      [/^Forward peak at t = ([\d.]+)$/, '远期曲线在 t = $1 见顶'],
       [/^(s[₀-₉]+ = .+) · gap ([\d.]+) bps$/, '$1 · 差值 $2 bps'],
       [/^Government spot (s[₀-₉]+ = .+)$/, '政府即期 $1'],
       [/^(\d+)y before: (.+)$/, '$1 年变动前：$2'],
@@ -496,6 +509,7 @@ chartI18n.use({
       [/^Forward from (\d+) to (\d+) = (.+)$/, '$1 年から $2 年へのフォワード・レート = $3'],
       [/^Forward curve starting (\d+)$/, '$1 年開始のフォワード・カーブ'],
       [/^Initiation (\d+): the loan starts here$/, '開始年 $1：貸付はここから始まる'],
+      [/^Forward peak at t = ([\d.]+)$/, 't = $1 でフォワードが頂点'],
       [/^(s[₀-₉]+ = .+) · gap ([\d.]+) bps$/, '$1 · 差 $2 bp'],
       [/^Government spot (s[₀-₉]+ = .+)$/, '国債スポット $1'],
       [/^(\d+)y before: (.+)$/, '$1 年変化前：$2'],
@@ -515,6 +529,7 @@ chartI18n.use({
       [/^Forward from (\d+) to (\d+) = (.+)$/, 'Taux à terme de $1 à $2 = $3'],
       [/^Forward curve starting (\d+)$/, 'Courbe à terme partant en $1'],
       [/^Initiation (\d+): the loan starts here$/, 'Départ $1 : le prêt commence ici'],
+      [/^Forward peak at t = ([\d.]+)$/, 'Pic de la courbe à terme en t = $1'],
       [/^(s[₀-₉]+ = .+) · gap ([\d.]+) bps$/, '$1 · écart $2 pb'],
       [/^Government spot (s[₀-₉]+ = .+)$/, 'Comptant d’État $1'],
       [/^(\d+)y before: (.+)$/, '$1 ans avant : $2'],
@@ -889,7 +904,9 @@ chartI18n.use({
     sec.querySelector('.hint').textContent = T(pnl.hint);
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', T(pnl.h3) + T(': ') + T(pnl.hint));
+    const lang = window.chartI18n && chartI18n.lang;
+    const sep = lang === 'fr' ? ' : ' : lang === 'zh' || lang === 'ja' ? '：' : ': ';
+    svg.setAttribute('aria-label', T(pnl.h3) + sep + T(pnl.hint));
     sec.appendChild(svg);
     host.appendChild(sec);
     mount(svg, (s, W, H) => pnl.draw(s, W, H), view.small ? (W) => Math.max(200, Math.min(240, W * 0.6)) : height);

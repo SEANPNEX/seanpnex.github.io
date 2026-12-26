@@ -28,7 +28,7 @@ title: "市場リスクの管理"
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/var-distribution.html"
+  src="/charts/var-distribution.html?lang=ja"
   title="リターンの分布、VaR の切れ目、条件付き VaR"
   loading="lazy"
 ></iframe>

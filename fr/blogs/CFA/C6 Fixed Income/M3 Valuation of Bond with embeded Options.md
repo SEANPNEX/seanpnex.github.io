@@ -33,7 +33,7 @@ Une **option incorporée** est un droit inscrit dans les conditions de l’oblig
 <iframe
   id="price-yield-chart"
   class="fx-concept-chart"
-  src="/charts/embedded-option-price-yield.html"
+  src="/charts/embedded-option-price-yield.html?lang=fr"
   title="Prix en fonction du rendement pour une obligation classique, callable et putable"
   loading="lazy"
 ></iframe>

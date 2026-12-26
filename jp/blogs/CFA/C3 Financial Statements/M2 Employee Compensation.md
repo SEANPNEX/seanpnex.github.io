@@ -57,7 +57,7 @@ title: 従業員報酬
 
 <iframe
   class="fx-concept-chart comp-timeline-chart"
-  src="/charts/compensation-vesting-timeline.html"
+  src="/charts/compensation-vesting-timeline.html?lang=ja"
   title="従業員報酬のタイムライン：付与日、権利確定期間、権利確定日、決済日"
   loading="lazy"
 ></iframe>
@@ -215,7 +215,7 @@ $$\text{Expense}_{Y2}=1{,}030\times \$50-\$25{,}000=\$26{,}500$$
 
 <iframe
   class="fx-concept-chart comp-rsu-chart"
-  src="/charts/rsu-plans-expense.html"
+  src="/charts/rsu-plans-expense.html?lang=ja"
   title="RSU プラン：プラン別・年度別の費用と準備金残高"
   loading="lazy"
 ></iframe>
@@ -425,7 +425,7 @@ $$\begin{aligned}\text{PBO}_{\text{end}}=\ &\text{PBO}_{\text{beg}}+\text{Intere
 
 <iframe
   class="fx-concept-chart pen-pbo-chart"
-  src="/charts/pension-db-accounting.html?view=pbo"
+  src="/charts/pension-db-accounting.html?view=pbo&lang=ja"
   title="PBO の増減：利息費用、勤務費用、数理計算上の損失、給付支払"
   loading="lazy"
 ></iframe>
@@ -450,7 +450,7 @@ $$\begin{aligned}\text{Plan assets}_{\text{end}}=\ &\text{Plan assets}_{\text{be
 
 <iframe
   class="fx-concept-chart pen-assets-chart"
-  src="/charts/pension-db-accounting.html?view=assets"
+  src="/charts/pension-db-accounting.html?view=assets&lang=ja"
   title="制度資産の増減：拠出、実際収益、給付支払"
   loading="lazy"
 ></iframe>
@@ -476,7 +476,7 @@ $$\text{Funded status}=\text{Fair value of plan assets}-\text{PBO}$$
 
 <iframe
   class="fx-concept-chart pen-status-chart"
-  src="/charts/pension-db-accounting.html?view=status"
+  src="/charts/pension-db-accounting.html?view=status&lang=ja"
   title="期首から期末への積立状況のブリッジと TPPC"
   loading="lazy"
 ></iframe>
@@ -523,7 +523,7 @@ US GAAP の純損益の年金費用：$60+50-63+2=49$。OCI：$(20-2)+3+30=51$�
 
 <iframe
   class="fx-concept-chart pen-tppc-chart"
-  src="/charts/pension-db-accounting.html?view=tppc"
+  src="/charts/pension-db-accounting.html?view=tppc&lang=ja"
   title="IFRS と US GAAP の TPPC：純損益に入る部分と OCI に入る部分"
   loading="lazy"
 ></iframe>

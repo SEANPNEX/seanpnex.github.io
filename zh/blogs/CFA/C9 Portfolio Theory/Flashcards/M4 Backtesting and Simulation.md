@@ -8,7 +8,7 @@ title: "M4 回测与模拟"
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c9-m4-backtesting-simulation-review.html"
+  src="/flashcards/cfa-c9-m4-backtesting-simulation-review.html?lang=zh"
   title="M4 回测与模拟 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

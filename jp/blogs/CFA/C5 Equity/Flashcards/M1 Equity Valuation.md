@@ -8,7 +8,7 @@ title: M1 株式評価
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c5-m1-equity-valuation-review.html"
+  src="/flashcards/cfa-c5-m1-equity-valuation-review.html?lang=ja"
   title="M1 株式評価 復習フラッシュカード"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

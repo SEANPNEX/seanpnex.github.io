@@ -8,7 +8,7 @@ title: M2 回归模型评估
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c1-m2-regression-model-evaluation-review.html"
+  src="/flashcards/cfa-c1-m2-regression-model-evaluation-review.html?lang=zh"
   title="M2 回归模型评估 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

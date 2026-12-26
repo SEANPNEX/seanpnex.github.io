@@ -8,7 +8,7 @@ title: "M6 主动投资组合管理分析"
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c9-m6-active-portfolio-management-review.html"
+  src="/flashcards/cfa-c9-m6-active-portfolio-management-review.html?lang=zh"
   title="M6 主动投资组合管理分析 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

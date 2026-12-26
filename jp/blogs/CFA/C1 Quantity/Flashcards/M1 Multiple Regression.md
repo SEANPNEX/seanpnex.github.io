@@ -8,7 +8,7 @@ title: M1 重回帰分析
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c1-m1-multiple-regression-review.html"
+  src="/flashcards/cfa-c1-m1-multiple-regression-review.html?lang=ja"
   title="M1 重回帰分析 復習フラッシュカード"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

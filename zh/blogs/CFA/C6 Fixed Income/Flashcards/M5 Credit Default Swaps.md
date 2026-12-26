@@ -8,7 +8,7 @@ title: M5 信用违约互换
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c6-m5-credit-default-swaps-review.html"
+  src="/flashcards/cfa-c6-m5-credit-default-swaps-review.html?lang=zh"
   title="M5 信用违约互换 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

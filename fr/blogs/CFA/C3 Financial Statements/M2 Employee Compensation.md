@@ -57,7 +57,7 @@ Le découpage des périodes ressemble aux termes d’une **option** : attribuée
 
 <iframe
   class="fx-concept-chart comp-timeline-chart"
-  src="/charts/compensation-vesting-timeline.html"
+  src="/charts/compensation-vesting-timeline.html?lang=fr"
   title="Calendrier de la rémunération : date d’attribution, période d’acquisition, date d’acquisition et date de règlement"
   loading="lazy"
 ></iframe>
@@ -215,7 +215,7 @@ Une entreprise attribue des RSU dans le cadre de trois plans. Chaque plan est ac
 
 <iframe
   class="fx-concept-chart comp-rsu-chart"
-  src="/charts/rsu-plans-expense.html"
+  src="/charts/rsu-plans-expense.html?lang=fr"
   title="Plans de RSU : charge par plan et par année, et solde de la réserve"
   loading="lazy"
 ></iframe>
@@ -425,7 +425,7 @@ $$\begin{aligned}\text{PBO}_{\text{end}}=\ &\text{PBO}_{\text{beg}}+\text{Intere
 
 <iframe
   class="fx-concept-chart pen-pbo-chart"
-  src="/charts/pension-db-accounting.html?view=pbo"
+  src="/charts/pension-db-accounting.html?view=pbo&lang=fr"
   title="Variation de la PBO : coût financier, coûts des services, perte actuarielle et prestations versées"
   loading="lazy"
 ></iframe>
@@ -450,7 +450,7 @@ $$\begin{aligned}\text{Plan assets}_{\text{end}}=\ &\text{Plan assets}_{\text{be
 
 <iframe
   class="fx-concept-chart pen-assets-chart"
-  src="/charts/pension-db-accounting.html?view=assets"
+  src="/charts/pension-db-accounting.html?view=assets&lang=fr"
   title="Variation des actifs du régime : cotisations, rendement réel et prestations versées"
   loading="lazy"
 ></iframe>
@@ -476,7 +476,7 @@ Dans l’[exemple](#financial-reporting-for-db-plans), le déficit se creuse de 
 
 <iframe
   class="fx-concept-chart pen-status-chart"
-  src="/charts/pension-db-accounting.html?view=status"
+  src="/charts/pension-db-accounting.html?view=status&lang=fr"
   title="Passage de la situation de financement du début à la fin de l’année, et TPPC"
   loading="lazy"
 ></iframe>
@@ -523,7 +523,7 @@ Charge de retraite en résultat selon les US GAAP : $60+50-63+2=49$. OCI : $(20-
 
 <iframe
   class="fx-concept-chart pen-tppc-chart"
-  src="/charts/pension-db-accounting.html?view=tppc"
+  src="/charts/pension-db-accounting.html?view=tppc&lang=fr"
   title="TPPC en IFRS et en US GAAP : ce qui va en résultat et ce qui va en OCI"
   loading="lazy"
 ></iframe>

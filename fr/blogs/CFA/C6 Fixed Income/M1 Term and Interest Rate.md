@@ -54,7 +54,7 @@ title: "Structure par terme et dynamique des taux"
 
 <iframe
   class="fx-concept-chart ts-spot-chart"
-  src="/charts/term-structure-curves.html?view=spot"
+  src="/charts/term-structure-curves.html?view=spot&lang=fr"
   title="Courbe au comptant et facteurs d’actualisation"
   loading="lazy"
 ></iframe>
@@ -86,7 +86,7 @@ Chaque date de départ a sa propre courbe à terme :
 
 <iframe
   class="fx-concept-chart ts-forward-chart"
-  src="/charts/term-structure-curves.html?view=forward"
+  src="/charts/term-structure-curves.html?view=forward&lang=fr"
   title="Courbes à terme f(j, k) par date de départ j"
   loading="lazy"
 ></iframe>
@@ -95,7 +95,7 @@ En pratique, le marché obligataire les trace en général en **années calendai
 
 <iframe
   class="fx-concept-chart ts-calendar-chart"
-  src="/charts/term-structure-curves.html?view=calendar"
+  src="/charts/term-structure-curves.html?view=calendar&lang=fr"
   title="Courbes à terme en années calendaires"
   loading="lazy"
 ></iframe>
@@ -169,7 +169,7 @@ Par exemple, $f(2,3)\simeq3.30\%+\tfrac{2}{3}(3.30\%-2.40\%)=3.90\%$, au-dessus 
 
 <iframe
   class="fx-concept-chart ts-relation-chart"
-  src="/charts/term-structure-curves.html?view=relation"
+  src="/charts/term-structure-curves.html?view=relation&lang=fr"
   title="Courbe à terme au-dessus d’une courbe au comptant croissante, en dessous d’une décroissante"
   loading="lazy"
 ></iframe>
@@ -189,7 +189,7 @@ La version discrète repose sur la même idée : le taux à terme à un an est $
 
 <iframe
   class="fx-concept-chart ts-convexity-chart"
-  src="/charts/term-structure-curves.html?view=convexity"
+  src="/charts/term-structure-curves.html?view=convexity&lang=fr"
   title="Convexité de la courbe au comptant et forme de la courbe à terme"
   loading="lazy"
 ></iframe>
@@ -221,7 +221,7 @@ La **courbe au pair** trace les taux au pair en fonction de la maturité $n$. Le
 
 <iframe
   class="fx-concept-chart ts-par-chart"
-  src="/charts/term-structure-curves.html?view=par"
+  src="/charts/term-structure-curves.html?view=par&lang=fr"
   title="Courbe au pair et courbe au comptant"
   loading="lazy"
 ></iframe>
@@ -353,7 +353,7 @@ Le déplacement **parallèle** de la courbe au comptant est une hypothèse : en 
 
 <iframe
   class="fx-concept-chart ts-z-chart"
-  src="/charts/term-structure-curves.html?view=zspread"
+  src="/charts/term-structure-curves.html?view=zspread&lang=fr"
   title="Le Z-spread comme déplacement parallèle de la courbe au comptant"
   loading="lazy"
 ></iframe>
@@ -457,7 +457,7 @@ où $\sigma(t)$ croît avec la maturité (le court baisse, le long monte) et $\k
 
 <iframe
   class="fx-concept-chart ts-factor-chart"
-  src="/charts/term-structure-curves.html?view=factors"
+  src="/charts/term-structure-curves.html?view=factors&lang=fr"
   title="Mouvement de la courbe décomposé en niveau, pente et courbure"
   loading="lazy"
 ></iframe>
@@ -648,7 +648,7 @@ Les formes des facteurs aux trois taux clés :
 
 <iframe
   class="fx-concept-chart ts-shape-chart"
-  src="/charts/term-structure-curves.html?view=shapes"
+  src="/charts/term-structure-curves.html?view=shapes&lang=fr"
   title="Formes des facteurs aux taux clés et mouvement de courbe de l’exemple"
   loading="lazy"
 ></iframe>
@@ -777,7 +777,7 @@ L’horizon de placement est de 5 ans. On ignore le réinvestissement des coupon
 
 <iframe
   class="fx-concept-chart ts-macro-chart"
-  src="/charts/term-structure-curves.html?view=macro"
+  src="/charts/term-structure-curves.html?view=macro&lang=fr"
   title="Aplatissement baissier, pentification haussière, aplatissement haussier et pentification baissière"
   loading="lazy"
 ></iframe>

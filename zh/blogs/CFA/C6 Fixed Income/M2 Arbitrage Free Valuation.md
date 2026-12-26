@@ -120,7 +120,7 @@ KWF 模型是把 Ho-Lee 模型应用于短期利率的**对数**。短期利率�
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/binomial-trees.html"
+  src="/charts/binomial-trees.html?lang=zh"
   title="二叉树：利率、债券价值、股票价格和看涨期权价值"
   loading="lazy"
 ></iframe>

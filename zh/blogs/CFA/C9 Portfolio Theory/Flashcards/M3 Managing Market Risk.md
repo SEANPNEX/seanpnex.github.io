@@ -8,7 +8,7 @@ title: "M3 管理市场风险"
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c9-m3-managing-market-risk-review.html"
+  src="/flashcards/cfa-c9-m3-managing-market-risk-review.html?lang=zh"
   title="M3 管理市场风险 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

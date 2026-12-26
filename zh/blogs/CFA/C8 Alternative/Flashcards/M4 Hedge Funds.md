@@ -8,7 +8,7 @@ title: M4 对冲基金
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c8-m4-hedge-funds-review.html"
+  src="/flashcards/cfa-c8-m4-hedge-funds-review.html?lang=zh"
   title="M4 对冲基金 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

@@ -8,7 +8,7 @@ title: M4 信用分析模型
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c6-m4-credit-analysis-models-review.html"
+  src="/flashcards/cfa-c6-m4-credit-analysis-models-review.html?lang=zh"
   title="M4 信用分析模型 复习闪卡"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

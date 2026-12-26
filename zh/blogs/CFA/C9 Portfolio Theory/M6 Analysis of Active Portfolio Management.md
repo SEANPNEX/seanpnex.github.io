@@ -108,7 +108,7 @@ $$\text{SR}_P=\frac{R_P-R_f}{\sigma_P}$$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/efficient-frontier-cml.html"
+  src="/charts/efficient-frontier-cml.html?lang=zh"
   title="有效前沿、资本市场线和一条较平的资本配置线"
   loading="lazy"
 ></iframe>
@@ -171,7 +171,7 @@ $$\text{SR}_P=\sqrt{0.40^2+0.25^2}=0.472$$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/correlation-triangle.html"
+  src="/charts/correlation-triangle.html?lang=zh"
   title="预测、主动权重和实现的主动回报之间的相关性三角"
   loading="lazy"
 ></iframe>

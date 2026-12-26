@@ -68,7 +68,7 @@ $$\alpha_i=R_i-\left[R_f+\beta_i\left(R_M-R_f\right)\right]$$
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/security-market-line.html"
+  src="/charts/security-market-line.html?lang=ja"
   title="証券市場線と、その上下にある株式"
   loading="lazy"
 ></iframe>

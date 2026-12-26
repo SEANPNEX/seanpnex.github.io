@@ -268,7 +268,7 @@ Le taux au comptant à 6 mois est de $1.5\%$ et celui à 9 mois de $1.75\%$. Cal
 
 <iframe
   class="fx-concept-chart"
-  src="/charts/derivative-timelines.html?view=fra"
+  src="/charts/derivative-timelines.html?view=fra&lang=fr"
   title="Frise du FRA : conclusion, date de valorisation, fixation du taux et échéance du prêt"
   loading="lazy"
 ></iframe>

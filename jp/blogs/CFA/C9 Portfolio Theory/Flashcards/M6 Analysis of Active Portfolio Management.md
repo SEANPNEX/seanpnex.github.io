@@ -8,7 +8,7 @@ title: "M6 アクティブ・ポートフォリオ運用の分析"
 
 <iframe
   class="flash-deck"
-  src="/flashcards/cfa-c9-m6-active-portfolio-management-review.html"
+  src="/flashcards/cfa-c9-m6-active-portfolio-management-review.html?lang=ja"
   title="M6 アクティブ・ポートフォリオ運用の分析 復習フラッシュカード"
   loading="lazy"
   style="display:block;width:100%;height:440px;margin:20px 0 28px;border:0;background:#F0EFEB"

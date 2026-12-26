@@ -33,7 +33,7 @@ title: "含权债券的估值"
 <iframe
   id="price-yield-chart"
   class="fx-concept-chart"
-  src="/charts/embedded-option-price-yield.html"
+  src="/charts/embedded-option-price-yield.html?lang=zh"
   title="普通债券、可赎回债券和可回售债券的价格与收益率"
   loading="lazy"
 ></iframe>
