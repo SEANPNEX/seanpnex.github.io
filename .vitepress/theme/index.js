@@ -15,7 +15,7 @@ import HomePage from './components/HomePage.vue'
 import LearningBase from './components/LearningBase.vue'
 import ProjectHero from './components/ProjectHero.vue'
 import NoteIndex from './components/NoteIndex.vue'
-import LightBeamHero from './components/LightBeamHero.vue'
+import ArchiveDeckHero from './components/ArchiveDeckHero.vue'
 import FrostedProjectCard from './components/FrostedProjectCard.vue'
 import EclipseThemeToggle from './components/EclipseThemeToggle.vue'
 import LocaleSwitcher from './components/LocaleSwitcher.vue'
@@ -52,7 +52,7 @@ export default {
     app.component('LearningBase', LearningBase)
     app.component('ProjectHero', ProjectHero)
     app.component('NoteIndex', NoteIndex)
-    app.component('LightBeamHero', LightBeamHero)
+    app.component('ArchiveDeckHero', ArchiveDeckHero)
     app.component('FrostedProjectCard', FrostedProjectCard)
     app.component('EclipseThemeToggle', EclipseThemeToggle)
     app.component('LocaleSwitcher', LocaleSwitcher)

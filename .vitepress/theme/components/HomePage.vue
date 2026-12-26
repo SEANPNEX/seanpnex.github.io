@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data as notes } from '../notes.data.js'
 import { getHomeContent } from '../home.js'
-import LightBeamHero from './LightBeamHero.vue'
+import ArchiveDeckHero from './ArchiveDeckHero.vue'
 import FrostedProjectCard from './FrostedProjectCard.vue'
 
 const { lang } = useData()
@@ -50,11 +50,13 @@ onBeforeUnmount(() => {
   }
 })
 
-const dispatches = computed(() =>
-  content.value.buildDispatches(content.value.prefix, {
+const abilityCards = computed(() =>
+  content.value.buildAbilityCards(content.value.prefix, {
     cfaOpened,
     cfaTotal: cfaNotes.length,
     decksCount: decks.length,
+    totalCards,
+    masteredCount: masteredCount.value,
   }),
 )
 
@@ -95,7 +97,7 @@ const learning = computed(() => [
 
 <template>
   <div class="home-shell">
-    <LightBeamHero :content="content" :dispatches="dispatches" />
+    <ArchiveDeckHero :content="content" :cards="abilityCards" :cfa-ticks="cfaNotes" />
 
     <section class="learning-strip">
       <div class="section-heading compact">

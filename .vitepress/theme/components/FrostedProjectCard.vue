@@ -475,7 +475,7 @@ onBeforeUnmount(() => {
 }
 
 .folio-card__media.contain {
-  background: #faf9f6;
+  background: var(--lf-mat-bg, #faf9f6);
 }
 
 .folio-card__media img {
@@ -489,6 +489,7 @@ onBeforeUnmount(() => {
 .folio-card__media.contain img {
   object-fit: contain;
   object-position: center center;
+  mix-blend-mode: multiply;
 }
 
 .folio-card__pocket {
