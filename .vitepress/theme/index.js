@@ -1,10 +1,24 @@
 import DefaultTheme from 'vitepress/theme'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource/dm-sans/400.css'
+import '@fontsource/dm-sans/500.css'
+import '@fontsource/dm-sans/600.css'
+import '@fontsource/dm-sans/700.css'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/500.css'
+import '@fontsource/jetbrains-mono/600.css'
 import 'katex/dist/katex.min.css'
 import './style.css'
 import Layout from './Layout.vue'
 import HomePage from './components/HomePage.vue'
+import LearningBase from './components/LearningBase.vue'
 import ProjectHero from './components/ProjectHero.vue'
 import NoteIndex from './components/NoteIndex.vue'
+import FlutedGlassHero from './components/FlutedGlassHero.vue'
+import FrostedProjectCard from './components/FrostedProjectCard.vue'
+import EclipseThemeToggle from './components/EclipseThemeToggle.vue'
+import LocaleSwitcher from './components/LocaleSwitcher.vue'
 import { data as notes } from './notes.data.js'
 
 // Learning notes are written in English first. When the language menu points
@@ -35,8 +49,13 @@ export default {
   Layout,
   enhanceApp({ app, router }) {
     app.component('HomePage', HomePage)
+    app.component('LearningBase', LearningBase)
     app.component('ProjectHero', ProjectHero)
     app.component('NoteIndex', NoteIndex)
+    app.component('FlutedGlassHero', FlutedGlassHero)
+    app.component('FrostedProjectCard', FrostedProjectCard)
+    app.component('EclipseThemeToggle', EclipseThemeToggle)
+    app.component('LocaleSwitcher', LocaleSwitcher)
 
     router.onBeforeRouteChange = (href) => {
       const target = englishFallback(href)
