@@ -86,6 +86,7 @@ L’étude souligne l’efficacité des réseaux de rivalité et de l’analyse 
 ## Le rapport d’origine (en anglais)
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/Rivalry_Network.pdf#zoom=fitH" 
       type="application/pdf" 
       width="100%" 

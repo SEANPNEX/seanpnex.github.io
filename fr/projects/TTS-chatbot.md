@@ -124,6 +124,7 @@ Le projet montre que les systèmes TTS fondés sur l’apprentissage profond peu
 ## Le rapport d’origine (en anglais)
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/chatbot_report.pdf#zoom=fitH" 
       type="application/pdf" 
       width="100%" 

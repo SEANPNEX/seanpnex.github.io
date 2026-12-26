@@ -86,6 +86,7 @@ The study highlights the effectiveness of rivalry networks and symmetry analysis
 ## The original report
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/Rivalry_Network.pdf#zoom=fitH" 
       type="application/pdf" 
       width="100%" 

@@ -139,6 +139,7 @@ The Wilson-Cowan model with modifications demonstrates that cortical columns can
 ## The original report
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/Wilson_Cowan_Equation.pdf#zoom=fitH" 
       type="application/pdf" 
       width="100%" 

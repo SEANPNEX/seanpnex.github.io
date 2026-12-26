@@ -139,6 +139,7 @@ $$
 ## 元のレポート（英語）
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/Wilson_Cowan_Equation.pdf#zoom=fitH" 
       type="application/pdf" 
       width="100%" 

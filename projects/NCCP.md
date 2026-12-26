@@ -124,6 +124,7 @@ Pre-Helene, counties exhibited varying levels of resiliency based on:
 ## The original slides
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/NCCP_slides.pdf#zoom=fitW" 
       type="application/pdf" 
       width="80%" 

@@ -139,6 +139,7 @@ Le modèle de Wilson-Cowan modifié montre que les colonnes corticales peuvent p
 ## Le rapport d’origine (en anglais)
 <div class="pdf-embed">
   <iframe 
+      loading="lazy" 
       src="/Wilson_Cowan_Equation.pdf#zoom=fitH" 
       type="application/pdf" 
       width="100%" 

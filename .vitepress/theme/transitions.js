@@ -65,11 +65,79 @@ export function installRouteTransitions(router) {
   let lastPath = normalizePath(location.pathname)
   let clickHint = null
   let clickHintTime = 0
+  let isPopstate = false
   let activeVT = null
   let pendingResolve = null
   let safetyTimer = 0
   let needFallbackAnim = false
   let fallbackAnim = null
+  let disarmTopGuard = null
+
+  const SCROLL_KEYS = new Set([
+    'ArrowDown',
+    'ArrowUp',
+    'PageDown',
+    'PageUp',
+    'Home',
+    'End',
+    ' ',
+  ])
+
+  window.addEventListener(
+    'popstate',
+    () => {
+      isPopstate = true
+    },
+    { capture: true },
+  )
+
+  function clearTopGuard() {
+    if (disarmTopGuard) {
+      disarmTopGuard()
+      disarmTopGuard = null
+    }
+  }
+
+  function armTopScrollGuard() {
+    clearTopGuard()
+    let userInteracted = false
+    let timer = 0
+
+    function disarm() {
+      userInteracted = true
+      if (timer) {
+        clearTimeout(timer)
+        timer = 0
+      }
+      window.removeEventListener('wheel', disarm)
+      window.removeEventListener('touchstart', disarm)
+      window.removeEventListener('pointerdown', disarm)
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('scroll', onGuardScroll)
+      disarmTopGuard = null
+    }
+
+    function onKeyDown(e) {
+      if (SCROLL_KEYS.has(e.key)) disarm()
+    }
+
+    function onGuardScroll() {
+      if (userInteracted || window.scrollY === 0) return
+      const active = document.activeElement
+      if (active && active.tagName === 'IFRAME' && typeof active.blur === 'function') {
+        active.blur()
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+
+    window.addEventListener('wheel', disarm, { passive: true })
+    window.addEventListener('touchstart', disarm, { passive: true })
+    window.addEventListener('pointerdown', disarm, { passive: true })
+    window.addEventListener('keydown', onKeyDown, { passive: true })
+    window.addEventListener('scroll', onGuardScroll, { passive: true })
+    timer = window.setTimeout(disarm, 1500)
+    disarmTopGuard = disarm
+  }
 
   // Capture explicit pager direction hints (prev / next) passively
   window.addEventListener(
@@ -153,6 +221,7 @@ export function installRouteTransitions(router) {
   router.onAfterPageLoad = async (href) => {
     if (prevAfterLoad) await prevAfterLoad(href)
 
+    clearTopGuard()
     // Ensure cross-page scroll reset is always instant, never fighting smooth-anchor mode
     document.documentElement.classList.remove('is-smooth-scroll')
 
@@ -221,6 +290,20 @@ export function installRouteTransitions(router) {
   const prevAfterChange = router.onAfterRouteChange ?? router.onAfterRouteChanged
   router.onAfterRouteChange = async (href) => {
     await nextTick()
+
+    const targetUrl = new URL(href, location.origin)
+    const nextPath = normalizePath(targetUrl.pathname)
+    const wasPopstate = isPopstate
+    isPopstate = false
+
+    // Guarantee fresh non-hash forward navigations land cleanly at top of page
+    // and resist late PDF/iframe fragment focus-steal scrolls.
+    if (!targetUrl.hash && !wasPopstate) {
+      document.documentElement.classList.remove('is-smooth-scroll')
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      armTopScrollGuard()
+    }
+
     if (safetyTimer) {
       clearTimeout(safetyTimer)
       safetyTimer = 0
@@ -231,7 +314,6 @@ export function installRouteTransitions(router) {
       fn()
     }
 
-    const nextPath = normalizePath(new URL(href, location.origin).pathname)
     lastPath = nextPath
 
     if (needFallbackAnim && !prefersReducedMotion()) {
