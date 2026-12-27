@@ -442,191 +442,12 @@ html[data-route-transition='fade']::view-transition-new(root) {
   color: var(--lf-ink);
 }
 
-/* Pop-Up Travel-Book Locale Switcher */
-.locale-switcher {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-.locale-switcher__trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--lf-hairline-strong);
-  border-radius: 999px;
-  background: var(--lf-paper);
-  color: var(--lf-ink);
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-out);
-}
-.locale-switcher__trigger:active {
-  transform: scale(0.97);
-}
-.locale-switcher__globe {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  transition: transform 420ms var(--ease-drawer);
-}
-.locale-switcher__trigger[aria-expanded='true'] .locale-switcher__globe {
-  transform: rotate(180deg);
-}
-.locale-switcher__chev {
-  width: 11px;
-  height: 11px;
-  opacity: 0.72;
-  transition: transform 200ms var(--ease-out);
-}
-.locale-switcher__trigger[aria-expanded='true'] .locale-switcher__chev {
-  transform: rotate(180deg);
-}
-
-.locale-switcher__popover {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  z-index: 80;
-  width: min(304px, calc(100vw - 28px));
-  border-radius: 18px;
-  background: var(--lf-paper);
-  border: 1px solid var(--lf-hairline-strong);
-  box-shadow: 0 18px 44px rgba(16, 16, 14, 0.14);
-  transform-origin: top right;
-  animation: locale-popover-in 210ms var(--ease-drawer) both;
-  overflow: hidden;
-}
-.dark .locale-switcher__popover {
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
-}
+/* Pop-Up Travel-Book Locale Switcher (layout hook for mobile nav screen; component styles live in LocaleSwitcher.vue) */
 .studio-screen-chrome .locale-switcher__popover {
   left: 0;
   right: auto;
+  width: min(340px, calc(100vw - 40px));
   transform-origin: top left;
-}
-@keyframes locale-popover-in {
-  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.locale-diorama {
-  position: relative;
-  height: 132px;
-  overflow: hidden;
-  background: var(--lf-panel);
-  border-bottom: 1px solid var(--lf-hairline);
-  perspective: 680px;
-  perspective-origin: 62% 96%;
-}
-.locale-diorama__caption {
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  pointer-events: none;
-}
-.locale-diorama__city {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--lf-l3);
-}
-.locale-diorama__native {
-  font-family: var(--lf-font-display);
-  font-size: 22px;
-  line-height: 1.1;
-  color: var(--lf-ink);
-}
-.morph-chars {
-  display: inline-flex;
-  flex-wrap: nowrap;
-}
-.morph-char {
-  display: inline-block;
-  animation: char-blur-in 240ms var(--ease-out) both;
-  animation-delay: calc(var(--ci, 0) * 16ms);
-}
-@keyframes char-blur-in {
-  from { opacity: 0; transform: translateY(4px); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-.locale-diorama__stage {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.locale-diorama__layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 100%;
-  animation: diorama-unfold 360ms var(--ease-drawer) both;
-}
-.locale-diorama__layer--far { animation-delay: 0ms; opacity: 0.28; }
-.locale-diorama__layer--mid { animation-delay: 55ms; opacity: 0.52; }
-.locale-diorama__layer--fore { animation-delay: 105ms; opacity: 0.86; }
-@keyframes diorama-unfold {
-  from { opacity: 0; transform: rotateX(82deg) translateY(8px); }
-  to { transform: rotateX(0deg) translateY(0); }
-}
-.locale-diorama__vehicle {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 28px;
-  animation: diorama-cruise 620ms var(--ease-drawer) 120ms both;
-}
-@keyframes diorama-cruise {
-  from { opacity: 0; transform: translateX(-28px); }
-  to { opacity: 0.92; transform: translateX(0); }
-}
-
-.locale-switcher__list {
-  display: flex;
-  flex-direction: column;
-  padding: 6px;
-  gap: 2px;
-}
-.locale-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 9px 12px;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--lf-ink);
-  font-size: 13px;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 140ms ease, transform 120ms var(--ease-out);
-}
-.locale-option:active {
-  transform: scale(0.98);
-}
-.locale-option__meta {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  color: var(--lf-l3);
-}
-.locale-option[aria-selected='true'] {
-  background: var(--lf-panel);
-  font-weight: 600;
 }
 
 .VPSidebar { border-right: 1px solid var(--vp-c-divider); }
@@ -1672,8 +1493,6 @@ html[data-route-transition='fade']::view-transition-new(root) {
   .vp-doc .srs-ribbon__cta:hover { background: var(--lf-l1); transform: translate3d(2px, 0, 0); }
   .note-filter__btn[aria-pressed='false']:hover { color: var(--lf-ink); }
   .study-bar__btn:hover { background: var(--lf-l1); }
-  .locale-switcher__trigger:hover { background: var(--lf-panel); }
-  .locale-option:hover { background: var(--lf-panel); }
 }
 
 .card-arrow,
@@ -1743,12 +1562,11 @@ html[data-route-transition='fade']::view-transition-new(root) {
   }
   .learning-card, .folio-card, .folio-card__media img, .card-arrow, .folio-card__cta, .track-card__action b,
   .track-card, .VPDocFooter .pager-link, .note-filter__btn, .note-progress__fill,
-  .study-bar__btn, .eclipse-toggle, .locale-switcher__trigger, .locale-switcher__globe,
-  .locale-switcher__chev, .locale-option, .srs-ribbon__seg, .home-footer-cta__btn,
+  .study-bar__btn, .eclipse-toggle, .srs-ribbon__seg, .home-footer-cta__btn,
   .VPNavBarMenuLink::after, .VPDocAsideOutline .outline-marker {
     transition-duration: 0ms;
   }
-  .tick, .locale-diorama__layer, .locale-diorama__vehicle, .morph-char, .locale-switcher__popover {
+  .tick {
     animation: none;
   }
   .case-hero__eyebrow,
